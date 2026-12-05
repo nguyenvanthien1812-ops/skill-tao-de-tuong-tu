@@ -254,10 +254,11 @@ def main():
         for item in changelog:
             print(f"    ⭐ {item}")
 
-    confirm = input("\n  Cập nhật ngay bây giờ? [Y/n] (Nhấn Enter để đồng ý): ").strip().upper()
-    if confirm and confirm not in ("Y", "YES"):
-        print("  Đã hủy tiến trình cập nhật.")
-        return
+    if not args.force:
+        confirm = input("\n  Cập nhật ngay bây giờ? [Y/n] (Nhấn Enter để đồng ý): ").strip().upper()
+        if confirm and confirm not in ("Y", "YES"):
+            print("  Đã hủy tiến trình cập nhật.")
+            return
 
     # Thực hiện cập nhật
     updated_files, skipped_files = download_zip_and_update(zip_url, SKILL_DIR)
