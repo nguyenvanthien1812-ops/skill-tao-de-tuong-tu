@@ -76,13 +76,25 @@ def clean_junk_in_skill_dir(root: Path) -> list[str]:
 
 
 def verify_scripts_compile(root: Path) -> list[str]:
-    """Biên dịch thử toàn bộ file .py trong scripts/."""
+    """Biên dịch thử toàn bộ file .py trong scripts/ và scripts/tham_dinh/, đồng thời kiểm tra JSON YCCĐ."""
+    import json
     errors = []
-    for py_file in sorted((root / "scripts").glob("*.py")):
+    py_files = list((root / "scripts").glob("*.py"))
+    tham_dinh_dir = root / "scripts" / "tham_dinh"
+    if tham_dinh_dir.exists():
+        py_files.extend(tham_dinh_dir.glob("*.py"))
+    for py_file in sorted(py_files):
         try:
             py_compile.compile(str(py_file), doraise=True)
         except Exception as e:
-            errors.append(f"{py_file.name}: {e}")
+            errors.append(f"{py_file.relative_to(root)}: {e}")
+    yccd_dir = root / "references" / "gdpt2018_yccd"
+    if yccd_dir.exists():
+        for jf in sorted(yccd_dir.glob("*.json")):
+            try:
+                json.loads(jf.read_text(encoding="utf-8"))
+            except Exception as e:
+                errors.append(f"{jf.relative_to(root)}: JSON lỗi — {e}")
     return errors
 
 
@@ -255,6 +267,24 @@ def run_all() -> int:
                 if sv_dst.parent.exists() and sv_dst.resolve() != slide_vid_src.resolve():
                     sync_directory(slide_vid_src, sv_dst, preserve_files={"github_config.json", "license.key"})
                     print(f"  [✓] Đã đồng bộ skill 3-trong-1 (Slide + Video Tương Tác): {sv_dst}")
+
+        # Đồng bộ license_manager.py và nội dung cho các skill khác trong hệ sinh thái
+        for other_skill in [
+            "soan-giao-an-tich-hop-nls",
+            "tham-dinh-sang-kien-kinh-nghiem",
+            "viet-ke-hoach-bai-day-stem",
+            "viet-sang-kien-kinh-nghiem",
+        ]:
+            osrc = WORKSPACE_SKILLS_ROOT / other_skill
+            if not osrc.exists():
+                continue
+            for odst in [
+                GLOBAL_SKILLS_ROOT / other_skill,
+                Path.home() / ".gemini" / "antigravity" / "skills" / other_skill,
+            ]:
+                if odst.parent.exists() and odst.resolve() != osrc.resolve():
+                    sync_directory(osrc, odst, preserve_files={"github_config.json", "license.key"})
+                    print(f"  [✓] Đã đồng bộ {other_skill}: {odst}")
 
     print("=" * 72)
     return 0

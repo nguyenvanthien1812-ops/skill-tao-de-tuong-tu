@@ -37,6 +37,7 @@
 7. **Công thức Toán, Lý, Hóa chuẩn Native OMML**:
    - Sử dụng chuẩn công thức Office Math Markup Language (OMML) của Microsoft PowerPoint, mở lên nhấp đúp chuột sửa trực tiếp được ngay mà không cần cài thêm phần mềm ngoài.
 
-8. **Tích hợp kịch bản lời bình phát thanh viên & Lồng tiếng AI (tùy chọn)**:
+8. **Tích hợp kịch bản lời bình phát thanh viên & Lồng tiếng AI Offline (CIT Voice Studio + Edge-TTS)**:
    - Tự động sinh văn bản lời giảng chi tiết của giáo viên vào ô **Slide Notes**.
-   - Hỗ trợ script `long_tieng_pptx.py` và `xuat_video_pptx.py` để xuất video bài giảng MP4 tự chạy có giọng đọc AI truyền cảm.
+   - Hỗ trợ `cit_voice_bridge.py` + `long_tieng_pptx.py` (tự động đánh thức **CIT Voice Studio Offline** khi cần, hỗ trợ **Giọng Nhân Bản của Thầy/Cô** + **25 giọng 3 miền 48 kHz**, dự phòng Edge-TTS) và `xuat_video_pptx.py` để xuất video bài giảng MP4 tự chạy.
+   - Hỗ trợ giáo viên **nghe thử & chọn giọng trực tiếp ngay trên khung chat Antigravity** (`--preview`, `--preview-json`, `--set-default`, `--open-cit`) hoặc mở nhanh qua **`CHON_GIONG_DOC.bat`**.

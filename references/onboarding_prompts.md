@@ -487,7 +487,7 @@ Agent xuất ngay phản hồi "cầm tay chỉ việc":
 > 
 > #### 1️⃣1️⃣ KHI GIÁO VIÊN NÓI: "tôi muốn thẩm định đề" (hoặc "thẩm định đề thi", "rà soát đề thi", "kiểm tra đề thi và lời giải", "đánh giá chất lượng đề", "kiểm tra ma trận đề"...)
 > Agent xuất ngay phản hồi ân cần, chi tiết:
-> > "Dạ chào Thầy/Cô! Tính năng **Thẩm Định & Rà Soát Đề Kiểm Tra** giúp Thầy/Cô kiểm tra toàn diện đề thi, ma trận đặc tả và hướng dẫn chấm theo **42 tiêu chí chuẩn GDPT 2018** (đối chiếu chéo 3 file, kiểm tra vượt chương trình, bám sát yêu cầu cần đạt, nghiệm đẹp, đáp án duy nhất đúng, công thức MathType OLE, bảng biểu liền nét).
+> > "Dạ chào Thầy/Cô! Tính năng **Thẩm Định & Rà Soát Đề Kiểm Tra** giúp Thầy/Cô kiểm tra toàn diện đề thi, ma trận đặc tả và hướng dẫn chấm theo **45 tiêu chí (8 nhóm A–H) chuẩn CT GDPT 2018** (đối chiếu chéo 3 file, rà soát YCCĐ Bản đặc tả theo CT GDPT 2018 từng môn/lớp, kiểm tra Đúng/Sai & Trả lời ngắn, kênh hình DPI, chống trùng lặp, tự thích ứng N/A, công thức MathType OLE, bảng biểu liền nét).
 > > 
 > > Sau khi rà soát, hệ thống sẽ **xuất Biên bản thẩm định Word + Dashboard Excel**, đồng thời **trình Kế hoạch sửa chữa chi tiết** lên đây; khi Thầy/Cô đồng ý duyệt ("OK"), hệ thống sẽ **tự động sửa lỗi (Auto-fix)** và xuất file `_FIXED.docx` hoàn thiện.
 > > 
@@ -508,15 +508,16 @@ Agent xuất ngay phản hồi "cầm tay chỉ việc":
 > >   - File Đề thi học sinh: "[ten_file_de_thi.docx]"
 > >   - File Hướng dẫn chấm: "[ten_file_huong_dan_cham.docx]"
 > > 
-> >   Em hãy tiến hành THẨM ĐỊNH & RÀ SOÁT TOÀN DIỆN bộ đề kiểm tra này theo 42 tiêu chí chuẩn GDPT 2018 giúp tôi.
+> >   Em hãy tiến hành THẨM ĐỊNH & RÀ SOÁT TOÀN DIỆN bộ đề kiểm tra này theo 45 tiêu chí (8 nhóm A–H) chuẩn CT GDPT 2018 giúp tôi.
 > >   Thông tin bổ sung:
-> >   - Môn: [Toán / Vật lý / Hóa học / KHTN] - Lớp: [6/7/8/9/10/11/12]
+> >   - Môn: [Toán / KHTN / Vật lý / Hóa học / Sinh học / Ngữ văn / Tiếng Anh] - Lớp: [6/7/8/9/10/11/12]
 > >   - Bộ sách: [Kết nối tri thức / Cánh diều / Chân trời sáng tạo]
+> >   - File CT GDPT 2018 / PPCT đính kèm (nếu có): "[ten_file_ct_hoac_ppct.pdf]"
 > >   - Tên trường: [Tên trường - tuỳ chọn]
 > >   - Giáo viên biên soạn: [Tên Thầy/Cô - tuỳ chọn]
 > > 
 > >   Yêu cầu bắt buộc khi thẩm định:
-> >   1. Đối chiếu chéo 100% giữa Ma trận - Đề thi - Hướng dẫn chấm: kiểm tra số lượng câu hỏi, thang điểm từng phần, từng câu có bám sát đúng bài học, đúng mức độ nhận thức (NB/TH/VD/VDC) và Yêu cầu cần đạt hay không. Cảnh báo rõ nếu có câu hỏi vượt quá giới hạn chương trình tại thời điểm kiểm tra.
+> >   1. Đối chiếu chéo 100% giữa Ma trận - Bản đặc tả - Đề thi - Hướng dẫn chấm: kiểm tra số lượng câu hỏi, thang điểm từng phần, và rà soát từng dòng Yêu cầu cần đạt (YCCĐ) trên Bản đặc tả theo Chương trình GDPT 2018 của đúng môn/lớp (đúng mạch kiến thức, đúng động từ mức độ NB/TH/VD/VDC, không vượt chương trình hay lẫn kiến thức CT 2006).
 > >   2. Chuẩn xác khoa học và sư phạm: kiểm tra nghiệm số đẹp, tính duy nhất của đáp án đúng trắc nghiệm, độ phân bổ các phương án A/B/C/D có cân đối không (không thiên lệch quá 60% một phương án), các phương án nhiễu có tính sư phạm không, hình vẽ kỹ thuật có đủ và sắc nét 300 DPI không.
 > >   3. Kiểm tra định dạng kỹ thuật: 100% công thức ở dạng MathType OLE (Equation.DSMT4 13-14pt nhấp đúp sửa được), 0% ký tự $ sót, bảng biểu dựng chuẩn Table Grid liền nét 100% không mất nét viền, cuối đề có dòng kết thúc chuẩn mực.
 > >   4. Xuất đầy đủ 2 tài liệu báo cáo: (1) Biên bản thẩm định Word (.docx) chuẩn mẫu Hội đồng thẩm định có bảng biểu, chữ ký; (2) Dashboard thống kê Excel (.xlsx) trực quan.
@@ -533,7 +534,7 @@ Agent xuất ngay phản hồi "cầm tay chỉ việc":
 > >   - File Đề thi học sinh: "[Dán đường dẫn file Đề thi vừa copy vào đây]"
 > >   - File Hướng dẫn chấm: "[Dán đường dẫn file HDC vừa copy vào đây]"
 > > 
-> >   Em hãy tiến hành THẨM ĐỊNH & RÀ SOÁT TOÀN DIỆN bộ đề kiểm tra này theo 42 tiêu chí chuẩn GDPT 2018 giúp tôi:
+> >   Em hãy tiến hành THẨM ĐỊNH & RÀ SOÁT TOÀN DIỆN bộ đề kiểm tra này theo 45 tiêu chí (8 nhóm A–H) chuẩn CT GDPT 2018 giúp tôi:
 > >   - Môn: [Toán / Vật lý / Hóa học / KHTN] - Lớp: [6/7/8/9/10/11/12]
 > >   - Bộ sách: [Kết nối tri thức / Cánh diều / Chân trời sáng tạo]
 > >   
@@ -897,6 +898,32 @@ Agent xuất ngay phản hồi **hướng dẫn chi tiết từng bước cho c�
 
 > [!IMPORTANT]
 > **CHỈ THỊ BƯỚC TIẾP THEO SAU KHI ĐỔI MẬT KHẨU XONG:** Bất cứ khi nào Agent vừa chạy `update_teacher_password()` đổi mật khẩu xong cho Giáo viên, ở cuối thông báo xác nhận thành công, Agent **BẮT BUỘC PHẢI NHẮC LẠI NGAY 4 BƯỚC CẬP NHẬT LÊN NETLIFY GIỮ NGUYÊN LINK CŨ** (Mở `app.netlify.com` $\to$ bấm vào **tên bài giảng cũ** [không bấm *Add new project*] $\to$ vào tab **`Deploys`** $\to$ kéo thả **CẢ THƯ MỤC** vừa đổi mật khẩu vào khung cập nhật $\to$ bấm `Ctrl + F5` kiểm tra)!
+
+---
+
+#### 1️⃣9️⃣ KHI GIÁO VIÊN MỚI HỎI: "nghe thử giọng" / "cách chọn giọng đọc" / "dùng giọng của tôi" / "hướng dẫn lồng tiếng giọng nói"
+
+**Bước kiểm tra ngầm bắt buộc trước khi trả lời:**
+Agent chạy `python scripts/cit_voice_bridge.py --check` để xem máy giáo viên đã cài **CIT Voice Studio** chưa:
+* **Trường hợp A — Máy CHƯA cài CIT (`"installed": false`):**
+  Agent xuất ngay phản hồi thân thiện, dễ hiểu:
+  > "Dạ chào Thầy/Cô! Hiện máy tính của mình chưa cài bộ phát âm Offline **CIT Voice Studio** (nên tạm thời mới có 2 giọng trực tuyến mặc định là Cô Hoài My và Thầy Nam Minh).
+  >
+  > Để mở khóa **25 giọng phát thanh viên 3 miền Bắc – Trung – Nam (48 kHz)** và tính năng **nhân bản chính giọng thật của Thầy/Cô** (chỉ thu 5–8 giây), Thầy/Cô có 2 cách siêu nhanh:
+  > * **Cách 1 (Khuyên dùng — Nhắn AI cài luôn):** Nhắn lại cho em **'Cài đặt CIT Voice Studio giúp tôi'** — em sẽ tự tải bản chính thức (~350 MB) và cài ngầm hoàn toàn tự động (không cần quyền Admin).
+  > * **Cách 2 (Bấm file 1-Click):** Nhấp đúp file **`CAI_DAT_CIT_VOICE.bat`** trong thư mục bộ công cụ."
+* **Trường hợp B — Máy ĐÃ cài CIT (`"installed": true`):**
+  Agent kiểm tra thêm trường `saved_preference.default_voice` rồi xuất phản hồi hướng dẫn 3 lựa chọn ngắn gọn:
+  > "Dạ chào Thầy/Cô! Bộ giọng đọc AI Offline **CIT Voice Studio** đã sẵn sàng trên máy của mình *(giọng đang ghim: `[Nếu có thì ghi tên, chưa có ghi 'Chưa chọn']`)*. Thầy/Cô muốn trải nghiệm theo cách nào ngay bây giờ ạ?
+  >
+  > 1. 🎧 **Nghe thử theo vùng miền & giới tính ngay trên khung chat:**  
+  >    Nhắn cho em: *'Tôi muốn nghe thử 1 số giọng nữ ở miền Bắc'* (hoặc *'giọng nam miền Nam'*, *'giọng miền Trung'*...) $\to$ Em sẽ xuất ngay loạt file mẫu cho Thầy/Cô bấm nghe và chọn.
+  > 2. 🎙️ **Dùng CHÍNH GIỌNG THẬT của Thầy/Cô:**  
+  >    Nhắn cho em: *'Mở phần thu âm giọng của tôi'* $\to$ Em mở sẵn cửa sổ CIT Voice Studio để Thầy/Cô đọc 1 câu ngắn 5–8 giây, từ đó mọi Slide & Video sẽ đọc bằng chính giọng của Thầy/Cô!
+  > 3. 🌐 **Mở Phòng Nghe Thử toàn bộ 27 giọng trên Web:**  
+  >    Nhấp đúp file **`CHON_GIONG_DOC.bat`** (hoặc nhắn *'Mở phòng nghe thử giọng trên web'*).
+  >
+  > 💡 *Sau khi nghe ưng giọng nào, Thầy/Cô chỉ cần nhắn: **'Chốt chọn giọng [Tên giọng] làm mặc định'** là mọi bài giảng về sau sẽ tự động đọc bằng giọng đó!*"
 
 
 

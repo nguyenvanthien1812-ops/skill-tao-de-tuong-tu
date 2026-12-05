@@ -1,0 +1,62 @@
+{
+  "_version": "1.0.0",
+  "_source": "Thông tư 32/2018/TT-BGDĐT (CT GDPT 2018) & Công văn hướng dẫn xây dựng Ma trận, Bản đặc tả đề kiểm tra",
+  "levels": {
+    "NB": {
+      "label": "Nhận biết",
+      "aliases": ["nhận biết", "biết", "nb", "b"],
+      "verbs": [
+        "nhận biết", "nhận dạng", "nhận ra", "nêu được", "nêu", "kể được", "kể tên",
+        "phát biểu được", "phát biểu", "trình bày được khái niệm", "định nghĩa",
+        "chỉ ra được", "chỉ ra", "xác định được tên", "liệt kê", "ghi nhớ",
+        "viết được công thức", "viết được kí hiệu", "đọc được", "lấy được ví dụ",
+        "mô tả được cấu tạo", "gọi tên được", "nhớ lại"
+      ],
+      "forbidden_primary_verbs": [
+        "vận dụng", "giải quyết được vấn đề", "thiết kế", "đề xuất", "sáng tạo", "chứng minh được"
+      ]
+    },
+    "TH": {
+      "label": "Thông hiểu",
+      "aliases": ["thông hiểu", "hiểu", "th", "h"],
+      "verbs": [
+        "hiểu được", "hiểu và", "thông hiểu", "giải thích được", "giải thích",
+        "mô tả được", "mô tả", "trình bày được", "phân biệt được", "phân biệt",
+        "so sánh được", "so sánh", "phân loại được", "tóm tắt được", "diễn giải",
+        "chuyển đổi được", "biểu diễn được", "tính được", "tính toán được",
+        "tính giá trị", "xác định được", "tìm được", "giải được", "giải hệ",
+        "thực hiện được", "áp dụng được", "rút gọn được", "biến đổi được",
+        "lập được", "vẽ được", "đọc và hiểu", "rút ra được", "liên hệ được",
+        "thiết lập được", "phân tích được"
+      ],
+      "forbidden_primary_verbs": []
+    },
+    "VD": {
+      "label": "Vận dụng",
+      "aliases": ["vận dụng", "vd"],
+      "verbs": [
+        "vận dụng được", "vận dụng", "áp dụng được", "áp dụng", "giải quyết được",
+        "giải được bài toán", "tính được trong tình huống", "thiết lập được",
+        "chứng minh được", "chứng minh", "thực hành", "tiến hành được thí nghiệm",
+        "sử dụng được", "đề xuất được", "phân tích được", "đánh giá được",
+        "lựa chọn được phương án", "biện luận", "tối ưu"
+      ],
+      "forbidden_primary_verbs": [
+        "chỉ ra tên", "kể tên", "định nghĩa"
+      ]
+    },
+    "VDC": {
+      "label": "Vận dụng cao",
+      "aliases": ["vận dụng cao", "vdc"],
+      "verbs": [
+        "vận dụng linh hoạt", "vận dụng tổng hợp", "giải quyết được vấn đề thực tiễn",
+        "đề xuất được giải pháp", "thiết kế được", "sáng tạo", "tổng hợp",
+        "khái quát hóa", "chứng minh tổng quát", "phân tích chuyên sâu",
+        "đánh giá phản biện", "mô hình hóa toán học"
+      ],
+      "forbidden_primary_verbs": [
+        "nhận biết được", "kể tên", "phát biểu được khái niệm"
+      ]
+    }
+  }
+}

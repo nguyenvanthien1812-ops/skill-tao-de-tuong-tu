@@ -323,6 +323,159 @@ def export_cross_exam_comparison_excel(
     return str(Path(output_path).resolve())
 
 
+def balance_and_shuffle_cross_exam_keys(
+    exam_variants: List[Dict[str, Any]],
+    base_seed: int = 42
+) -> List[Dict[str, Any]]:
+    """
+    Cân bằng và hoán vị vị trí đáp án đúng cho chùm đề song song độc lập:
+    1. Đảm bảo phân bố đáp án đúng (A, B, C, D) trong mỗi đề cân bằng (~25%).
+    2. Chống trùng lặp đáp án đúng giữa các đề song song tại cùng một vị trí câu hỏi.
+    3. Hỗ trợ cả 2 định dạng: list choices (correct_idx) và dict options (answer).
+    """
+    import copy
+    import random
+
+    balanced_variants = copy.deepcopy(exam_variants)
+    n_variants = len(balanced_variants)
+    if n_variants == 0:
+        return balanced_variants
+
+    labels = ['A', 'B', 'C', 'D']
+    rng = random.Random(base_seed)
+
+    def get_mc_questions(exam):
+        for key in ('part1', 'part1_mc', 'questions'):
+            if key in exam and isinstance(exam[key], list) and len(exam[key]) > 0:
+                first = exam[key][0]
+                if ('choices' in first and len(first['choices']) == 4) or ('options' in first and len(first['options']) == 4):
+                    return exam[key]
+        return None
+
+    mc_lists = [get_mc_questions(e) for e in balanced_variants]
+    if any(m is None for m in mc_lists):
+        return balanced_variants
+
+    min_q = min(len(m) for m in mc_lists)
+
+    # Chu kỳ phân bổ mục tiêu: [A, B, C, D] lặp lại
+    target_targets = []
+    while len(target_targets) < min_q:
+        chunk = [0, 1, 2, 3]
+        rng.shuffle(chunk)
+        target_targets.extend(chunk)
+
+    for q_idx in range(min_q):
+        for e_idx in range(n_variants):
+            q = mc_lists[e_idx][q_idx]
+            desired_pos = (target_targets[q_idx] + e_idx) % 4
+
+            # Trường hợp 1: q có 'choices' (list) và 'correct_idx' (int)
+            if 'choices' in q and 'correct_idx' in q and len(q['choices']) == 4:
+                curr_idx = q['correct_idx']
+                if curr_idx != desired_pos:
+                    choices = q['choices']
+                    correct_val = choices[curr_idx]
+                    other_choices = [c for i, c in enumerate(choices) if i != curr_idx]
+                    rng.shuffle(other_choices)
+                    
+                    new_choices = []
+                    other_ptr = 0
+                    for pos in range(4):
+                        if pos == desired_pos:
+                            new_choices.append(correct_val)
+                        else:
+                            new_choices.append(other_choices[other_ptr])
+                            other_ptr += 1
+                    q['choices'] = new_choices
+                    q['correct_idx'] = desired_pos
+
+            # Trường hợp 2: q có 'options' (dict) và 'answer'/'correct_option'/'correct_answer'
+            ans_field = 'answer' if 'answer' in q else ('correct_option' if 'correct_option' in q else ('correct_answer' if 'correct_answer' in q else None))
+            if 'options' in q and ans_field is not None and len(q['options']) == 4:
+                curr_label = str(q[ans_field]).strip().upper()
+                curr_idx = labels.index(curr_label) if curr_label in labels else 0
+                if curr_idx != desired_pos:
+                    orig_dict = q['options']
+                    correct_text = orig_dict.get(curr_label, '')
+                    other_texts = [orig_dict[k] for k in labels if k != curr_label]
+                    rng.shuffle(other_texts)
+
+                    new_dict = {}
+                    other_ptr = 0
+                    for pos, lab in enumerate(labels):
+                        if pos == desired_pos:
+                            new_dict[lab] = correct_text
+                        else:
+                            new_dict[lab] = other_texts[other_ptr]
+                            other_ptr += 1
+                    q['options'] = new_dict
+                    q[ans_field] = labels[desired_pos]
+
+    return balanced_variants
+
+
+def export_cross_exam_summary_markdown(
+    matrix_cells: List[Dict[str, Any]],
+    exam_variants: List[Dict[str, Any]],
+    subject: str = "Toán học"
+) -> str:
+    """Xuất bảng đối sánh chùm đề song song dưới dạng Markdown bảng biểu chuẩn GDPT 2018."""
+    n_variants = len(exam_variants)
+    if n_variants == 0:
+        return ""
+    
+    headers = ["Câu", "Phần", "Chủ đề / Đơn vị KT", "Mức độ"]
+    for i, e in enumerate(exam_variants):
+        headers.append(f"Đề {i+1} ({e.get('code', f'Mã {101+i}')})")
+    headers.append("Đánh giá độ độc lập")
+    
+    lines = []
+    lines.append(f"### 📊 BẢNG ĐỐI SÁNH CHÙM ĐỀ SONG SONG ĐỘC LẬP — MÔN {subject.upper()}")
+    lines.append("")
+    lines.append("| " + " | ".join(headers) + " |")
+    lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
+    
+    def extract_flat(exam):
+        flat = []
+        for pk in ('part1', 'part1_mc', 'part2', 'part2_tf', 'part3', 'part3_sa', 'essay'):
+            if pk in exam and isinstance(exam[pk], list):
+                flat.extend(exam[pk])
+        return flat
+
+    exam_flats = [extract_flat(e) for e in exam_variants]
+    min_len = min(len(fl) for fl in exam_flats) if exam_flats else 0
+    
+    for q_i in range(min_len):
+        m_cell = matrix_cells[q_i] if q_i < len(matrix_cells) else {}
+        topic_name = m_cell.get('topic_display', 'Kiến thức chung')
+        part_name = m_cell.get('part', 'Phần I')
+        bloom = "NB" if m_cell.get('nb') else ("TH" if m_cell.get('th') else ("VD" if m_cell.get('vd') else "VDC"))
+        
+        row = [f"Câu {q_i+1}", part_name, topic_name, bloom]
+        stems = []
+        for e_idx in range(n_variants):
+            q_data = exam_flats[e_idx][q_i] if q_i < len(exam_flats[e_idx]) else {}
+            stem = q_data.get('stem') or q_data.get('question', '')
+            stems.append(stem)
+            clean_s = re.sub(r'\$[^$]*\$', ' [CT] ', stem).strip()
+            desc = " ".join(clean_s.split()[:7]) + ("..." if len(clean_s.split()) > 7 else "")
+            row.append(desc or "Ngữ cảnh mới")
+            
+        max_sim = 0.0
+        for i_s in range(len(stems)):
+            for j_s in range(i_s + 1, len(stems)):
+                sim = compute_jaccard_similarity(stems[i_s], stems[j_s])
+                if sim > max_sim:
+                    max_sim = sim
+                    
+        eval_txt = f"✅ Đạt ({int((1-max_sim)*100)}% độc lập)" if max_sim <= 0.25 else f"⚠️ Trùng {int(max_sim*100)}%"
+        row.append(eval_txt)
+        lines.append("| " + " | ".join(row) + " |")
+        
+    return "\n".join(lines)
+
+
 if __name__ == '__main__':
     # Test tự động module
     sample_q1 = "Một người gửi tiết kiệm 100 triệu đồng vào ngân hàng với lãi suất kép 6%/năm."

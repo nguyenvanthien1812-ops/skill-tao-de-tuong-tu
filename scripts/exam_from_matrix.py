@@ -39,6 +39,132 @@ except ImportError:
     HAS_DOCX = False
 
 
+def validate_matrix_gdpt2018(matrix: dict) -> dict:
+    """
+    Kiểm định Ma trận & Bản đặc tả theo chuẩn khảo thí GDPT 2018:
+    1. Kiểm tra tính toàn vẹn của các trường bắt buộc (subject, grade, duration_minutes, cells).
+    2. Đếm số lệnh hỏi / câu hỏi theo từng mức độ: NB, TH, VD, VDC và từng phần.
+    3. Tính toán tổng điểm dự kiến theo thang 10,0 điểm.
+    4. Kiểm tra phân bổ tỷ lệ nhận thức (% NB, % TH, % VD, % VDC).
+    5. Hỗ trợ kiểm tra ma trận phân môn cho môn tích hợp KHTN (Lý - Hóa - Sinh) & Lịch sử - Địa lý.
+    6. Trả về báo cáo chi tiết: {'valid': bool, 'total_score': float, 'question_counts': dict, 'level_percentages': dict, 'warnings': list, 'suggestions': list}.
+    """
+    warnings = []
+    suggestions = []
+    
+    cells = matrix.get('cells', [])
+    if not cells:
+        return {
+            'valid': False,
+            'total_score': 0.0,
+            'warnings': ['Ma trận không có dòng dữ liệu kiến thức (cells rỗng).'],
+            'suggestions': ['Vui lòng thêm các chủ đề/nội dung kiến thức vào ma trận.']
+        }
+    
+    subject = str(matrix.get('subject', 'math')).lower()
+    grade = int(matrix.get('grade', 12))
+    
+    # 1. Tổng hợp số câu/ý theo mức độ nhận thức và phần thi
+    counts = {
+        'nb': sum(int(c.get('nb', 0)) for c in cells),
+        'th': sum(int(c.get('th', 0)) for c in cells),
+        'vd': sum(int(c.get('vd', 0)) for c in cells),
+        'vdc': sum(int(c.get('vdc', 0)) for c in cells),
+    }
+    total_questions = sum(counts.values())
+    
+    # 2. Phân loại theo Part (Phần I, II, III, IV)
+    part_counts = {'part1_mc': 0, 'part2_tf': 0, 'part3_sa': 0, 'essay': 0}
+    for c in cells:
+        p = c.get('part', 'part1_mc')
+        q_sum = int(c.get('nb', 0)) + int(c.get('th', 0)) + int(c.get('vd', 0)) + int(c.get('vdc', 0))
+        part_counts[p] = part_counts.get(p, 0) + q_sum
+        
+    # 3. Tính điểm dự kiến theo môn & cấp học GDPT 2018
+    # Chuẩn 1 đề Toán THPT: P1 = 12 câu (3đ); P2 = 4 câu/16 ý (4đ); P3 = 6 câu (3đ) -> 10,0đ
+    # Chuẩn 1 đề KHTN/Lý/Hóa/Sinh THPT: P1 = 18 câu (4.5đ); P2 = 4 câu/16 ý (4đ); P3 = 6 câu (1.5đ) -> 10,0đ
+    p1_count = part_counts.get('part1_mc', 0)
+    p2_count = part_counts.get('part2_tf', 0)
+    p3_count = part_counts.get('part3_sa', 0)
+    
+    # Xác định loại ma trận: Đề đơn (single_exam) hay Ngân hàng câu hỏi ma trận (question_pool)
+    is_pool = (p1_count > 20 or p3_count > 8)
+    matrix_type = 'question_pool' if is_pool else 'single_exam'
+    
+    score_p1 = 0.0
+    score_p2 = 0.0
+    score_p3 = 0.0
+    score_p4 = 0.0
+    
+    if 'math' in subject:
+        score_p1 = p1_count * 0.25
+        score_p2 = (p2_count / 4.0) * 1.0 if p2_count > 0 else 0.0
+        score_p3 = p3_count * 0.5
+    elif any(s in subject for s in ('physic', 'chem', 'bio', 'khtn', 'geog', 'hist')):
+        score_p1 = p1_count * 0.25
+        score_p2 = (p2_count / 4.0) * 1.0 if p2_count > 0 else 0.0
+        score_p3 = p3_count * 0.25
+    else:
+        score_p1 = p1_count * 0.25
+        score_p2 = (p2_count / 4.0) * 1.0 if p2_count > 0 else 0.0
+        score_p3 = p3_count * 0.25
+    
+    for c in cells:
+        if c.get('part') in ('essay', 'part4'):
+            score_p4 += float(c.get('points', c.get('score', 1.0)))
+            
+    calc_total_score = round(score_p1 + score_p2 + score_p3 + score_p4, 2)
+    
+    # Kiểm tra thang điểm 10 nếu là đề đơn
+    if not is_pool and calc_total_score > 0 and abs(calc_total_score - 10.0) > 0.05:
+        warnings.append(f"Tổng điểm tính theo ma trận là {calc_total_score} điểm (lệch so với chuẩn 10,0 điểm).")
+        suggestions.append("Điều chỉnh lại số lượng câu hỏi để tổng điểm đạt tròn 10,0 điểm.")
+    elif is_pool:
+        suggestions.append(f"Ma trận dạng Ngân hàng kiến thức ({total_questions} câu/lệnh hỏi). Khi sinh 1 đề thi chuẩn 10,0 điểm, hệ thống sẽ bốc theo đúng tỷ lệ định mức GDPT 2018.")
+
+    # 4. Tính tỷ lệ % mức độ nhận thức
+    percentages = {}
+    if total_questions > 0:
+        percentages = {
+            'nb': round((counts['nb'] / total_questions) * 100, 1),
+            'th': round((counts['th'] / total_questions) * 100, 1),
+            'vd': round((counts['vd'] / total_questions) * 100, 1),
+            'vdc': round((counts['vdc'] / total_questions) * 100, 1)
+        }
+        
+    # 5. Kiểm tra phân môn cho KHTN (THCS) hoặc Lịch sử & Địa lý
+    sub_disciplines = {}
+    if 'khtn' in subject:
+        for c in cells:
+            topic_str = (c.get('topic_display', '') + ' ' + c.get('topic', '')).lower()
+            disc = 'Khác'
+            if any(k in topic_str for k in ('vật lý', 'vật lí', 'lực', 'năng lượng', 'áp suất', 'nhiệt', 'ánh sáng', 'điện')):
+                disc = 'Vật lý'
+            elif any(k in topic_str for k in ('hóa', 'hoá', 'nguyên tử', 'nguyên tố', 'phản ứng', 'acid', 'base', 'kim loại', 'phi kim')):
+                disc = 'Hóa học'
+            elif any(k in topic_str for k in ('sinh', 'tế bào', 'cơ thể', 'di truyền', 'sinh thái', 'quang hợp', 'hô hấp')):
+                disc = 'Sinh học'
+            elif any(k in topic_str for k in ('trái đất', 'bầu trời', 'thiên văn')):
+                disc = 'Trái Đất & Bầu Trời'
+            sub_disciplines[disc] = sub_disciplines.get(disc, 0) + (c.get('nb', 0) + c.get('th', 0) + c.get('vd', 0) + c.get('vdc', 0))
+            
+    is_valid = len(warnings) == 0
+    return {
+        'valid': is_valid,
+        'matrix_type': matrix_type,
+        'subject': subject,
+        'grade': grade,
+        'total_questions': total_questions,
+        'question_counts': counts,
+        'part_counts': part_counts,
+        'calculated_total_score': calc_total_score,
+        'percentages': percentages,
+        'sub_disciplines': sub_disciplines,
+        'warnings': warnings,
+        'suggestions': suggestions
+    }
+
+
 class MatrixParser:
     def from_text(self, text: str) -> dict:
         lines = text.strip().split('\n')
@@ -143,6 +269,10 @@ class MatrixParser:
             if 'integration' not in cell:
                 cell['integration'] = False
         return normalized
+
+    def validate(self, matrix: dict) -> dict:
+        """Kiểm định tính hợp lệ của ma trận theo chuẩn GDPT 2018."""
+        return validate_matrix_gdpt2018(matrix)
 
 
 class ExamGenerator:

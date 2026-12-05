@@ -1,0 +1,198 @@
+{
+  "_version": "1.0.0",
+  "_subject": "physics",
+  "_subject_vi": "Vật lí",
+  "_source": "Chương trình GDPT 2018 môn Vật lí (Thông tư 32/2018/TT-BGDĐT)",
+  "grades": {
+    "10": [
+      {
+        "id": "LY10-01",
+        "strand": "Mở đầu & Động học",
+        "topic": "Mở đầu; Sai số; Độ dịch chuyển – Vận tốc – Gia tốc; Chuyển động thẳng biến đổi đều; Rơi tự do; Chuyển động ném",
+        "levels": {
+          "NB": [
+            "Nêu được đối tượng nghiên cứu Vật lí, quy tắc an toàn và các loại sai số phép đo (sai số hệ thống, sai số ngẫu nhiên); phân biệt được quãng đường và độ dịch chuyển, tốc độ và vận tốc; nêu được khái niệm gia tốc, sự rơi tự do."
+          ],
+          "TH": [
+            "Tính được sai số tuyệt đối, sai số tỉ đối; đọc và vẽ được đồ thị (d - t), (v - t); vận dụng được các công thức chuyển động thẳng biến đổi đều và phân tích được chuyển động ném ngang, ném xiên."
+          ],
+          "VD": [
+            "Thiết kế phương án hoặc xử lí số liệu thực nghiệm đo gia tốc rơi tự do; giải quyết bài toán chuyển động ném và giao thông thực tiễn."
+          ]
+        },
+        "keywords": ["sai số", "độ dịch chuyển", "vận tốc", "gia tốc", "biến đổi đều", "rơi tự do", "chuyển động ném"]
+      },
+      {
+        "id": "LY10-02",
+        "strand": "Động lực học",
+        "topic": "Ba định luật Newton; Trọng lực – Lực căng – Lực ma sát – Lực cản; Moment lực – Ngẫu lực",
+        "levels": {
+          "NB": [
+            "Phát biểu được 3 định luật Newton, khái niệm khối lượng (mức quán tính); nêu được đặc điểm trọng lực, lực ma sát, lực cản, lực nâng chất lưu và quy tắc moment lực, ngẫu lực."
+          ],
+          "TH": [
+            "Tổng hợp và phân tích được lực; áp dụng định luật II Newton và điều kiện cân bằng (tổng lực = 0, tổng moment = 0) để tính gia tốc, lực căng, phản lực."
+          ],
+          "VD": [
+            "Vận dụng định luật Newton và moment lực giải quyết bài toán mặt phẳng nghiêng, hệ vật, cân bằng vật rắn trong kĩ thuật."
+          ]
+        },
+        "keywords": ["định luật Newton", "quán tính", "lực ma sát", "lực cản", "moment lực", "ngẫu lực", "cân bằng"]
+      },
+      {
+        "id": "LY10-03",
+        "strand": "Năng lượng – Công – Động lượng – Chuyển động tròn",
+        "topic": "Công, Công suất, Động năng, Thế năng, Cơ năng, Hiệu suất; Động lượng & Va chạm; Chuyển động tròn đều & Biến dạng vật rắn",
+        "levels": {
+          "NB": [
+            "Nêu được biểu thức công, công suất, hiệu suất, động năng, thế năng trọng trường, cơ năng; phát biểu được định nghĩa động lượng, xung lượng của lực và định luật bảo toàn động lượng; nêu được khái niệm radian, tốc độ góc, gia tốc hướng tâm, lực hướng tâm, định luật Hooke."
+          ],
+          "TH": [
+            "Tính được công, công suất, hiệu suất, độ biến thiên động năng, cơ năng; phân biệt được va chạm đàn hồi và va chạm mềm; tính được lực hướng tâm và độ cứng lò xo."
+          ],
+          "VD": [
+            "Vận dụng định luật bảo toàn cơ năng, bảo toàn động lượng và chuyển động tròn đều giải quyết bài toán thực tiễn (đường nghiêng vòng cung, chuyển động phản lực, công suất động cơ)."
+          ]
+        },
+        "keywords": ["công cơ học", "công suất", "hiệu suất", "bảo toàn cơ năng", "động lượng", "va chạm đàn hồi", "va chạm mềm", "lực hướng tâm", "định luật Hooke"]
+      }
+    ],
+    "11": [
+      {
+        "id": "LY11-01",
+        "strand": "Dao động",
+        "topic": "Dao động điều hòa; Con lắc lò xo; Con lắc đơn; Dao động tắt dần – Cưỡng bức – Cộng hưởng",
+        "levels": {
+          "NB": [
+            "Nêu được định nghĩa dao động điều hòa, biên độ, chu kì, tần số, pha ban đầu, độ lệch pha; nêu được biểu thức năng lượng dao động, con lắc lò xo, con lắc đơn, hiện tượng cộng hưởng."
+          ],
+          "TH": [
+            "Đọc được đồ thị (x - t), (v - t), (a - t), đồ thị năng lượng theo thời gian/li độ; viết được phương trình dao động điều hòa và tính được động năng, thế năng, cơ năng."
+          ],
+          "VD": [
+            "Vận dụng kiến thức dao động và cộng hưởng để giải thích hiện tượng thực tiễn (hộp đàn, cầu rung, giảm xóc xe, đo gia tốc trọng trường)."
+          ]
+        },
+        "keywords": ["dao động điều hòa", "pha ban đầu", "đồ thị li độ", "con lắc lò xo", "con lắc đơn", "tắt dần", "cộng hưởng"]
+      },
+      {
+        "id": "LY11-02",
+        "strand": "Sóng",
+        "topic": "Mô tả sóng; Sóng dọc – Sóng ngang; Sóng điện từ; Giao thoa sóng; Sóng dừng",
+        "levels": {
+          "NB": [
+            "Nêu được các đại lượng đặc trưng của sóng (bước sóng, tần số, tốc độ truyền sóng, cường độ sóng), thang sóng điện từ; nêu được điều kiện giao thoa sóng và sóng dừng trên dây."
+          ],
+          "TH": [
+            "Tính được bước sóng, khoảng vân giao thoa ánh sáng Young (i = λD/a), số bụng/nút sóng dừng trên dây; phân biệt được sóng ngang và sóng dọc."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực nghiệm đo bước sóng ánh sáng hoặc tốc độ truyền âm bằng sóng dừng."
+          ]
+        },
+        "keywords": ["bước sóng", "sóng điện từ", "giao thoa", "khe Young", "khoảng vân", "sóng dừng", "bụng sóng", "nút sóng"]
+      },
+      {
+        "id": "LY11-03",
+        "strand": "Trường tĩnh điện & Dòng điện không đổi",
+        "topic": "Định luật Coulomb; Điện trường; Điện thế – Thế năng điện; Tụ điện; Cường độ dòng điện – Định luật Ohm – Nguồn điện – Năng lượng điện",
+        "levels": {
+          "NB": [
+            "Phát biểu được định luật Coulomb, khái niệm cường độ điện trường, điện thế, hiệu điện thế, điện dung tụ điện; nêu được khái niệm suất điện động, điện trở trong của nguồn điện và công, công suất điện."
+          ],
+          "TH": [
+            "Tính được lực tương tác Coulomb, cường độ điện trường, điện dung bộ tụ ghép nối tiếp/song song, năng lượng tụ điện; giải được mạch điện kín chứa nguồn điện."
+          ],
+          "VD": [
+            "Vận dụng kiến thức điện trường, tụ điện và mạch điện nguồn giải quyết tình huống thực tiễn (lọc bụi tĩnh điện, tụ khử rung tim, chọn nguồn/ắc quy)."
+          ]
+        },
+        "keywords": ["định luật Coulomb", "điện trường", "điện thế", "tụ điện", "điện dung", "suất điện động", "định luật Ohm toàn mạch"]
+      }
+    ],
+    "12": [
+      {
+        "id": "LY12-01",
+        "strand": "Vật lí nhiệt",
+        "topic": "Cấu trúc chất & Sự chuyển thể; Nội năng & Định luật I nhiệt động lực học; Nhiệt dung riêng, Nhiệt nóng chảy riêng, Nhiệt hóa hơi riêng",
+        "levels": {
+          "NB": [
+            "Nêu được mô hình động học phân tử, thang nhiệt độ Kelvin và Celsius (T = t + 273); phát biểu được định luật I nhiệt động lực học (ΔU = A + Q) và khái niệm nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hóa hơi riêng."
+          ],
+          "TH": [
+            "Tính được nhiệt lượng trao đổi Q = m.c.ΔT, Q = λ.m, Q = L.m và độ biến thiên nội năng theo định luật I NĐLH; phân tích được đồ thị quá trình nóng chảy/sôi."
+          ],
+          "VD": [
+            "Thiết kế hoặc xử lí số liệu thực nghiệm đo nhiệt dung riêng của nước, nhiệt nóng chảy riêng của nước đá; giải thích ứng dụng trao đổi nhiệt thực tiễn."
+          ]
+        },
+        "keywords": ["nhiệt động lực học", "nội năng", "thang Kelvin", "nhiệt dung riêng", "nhiệt nóng chảy riêng", "nhiệt hóa hơi riêng"]
+      },
+      {
+        "id": "LY12-02",
+        "strand": "Khí lí tưởng",
+        "topic": "Mô hình động học phân tử chất khí; Định luật Boyle; Định luật Charles; Phương trình trạng thái khí lí tưởng; Áp suất khí theo mô hình động học phân tử",
+        "levels": {
+          "NB": [
+            "Nêu được các giả thiết của mô hình khí lí tưởng; phát biểu được định luật Boyle (đẳng nhiệt), định luật Charles (đẳng áp) và phương trình trạng thái pV/T = const (hay pV = nRT); nêu được biểu thức p = (1/3)μmv² và động năng tịnh tiến trung bình."
+          ],
+          "TH": [
+            "Vẽ và đọc được các đường đẳng quá trình trong hệ tọa độ (p,V), (V,T), (p,T); tính được các thông số trạng thái khí, số mol khí và tốc độ căn quân phương."
+          ],
+          "VD": [
+            "Vận dụng phương trình trạng thái khí lí tưởng giải quyết bài toán thực tiễn (bơm xe, lốp ô tô, khinh khí cầu, bình nén khí, lặn biển)."
+          ]
+        },
+        "keywords": ["khí lí tưởng", "định luật Boyle", "định luật Charles", "pV = nRT", "động năng phân tử", "đẳng nhiệt", "đẳng áp"]
+      },
+      {
+        "id": "LY12-03",
+        "strand": "Từ trường",
+        "topic": "Từ trường & Cảm ứng từ; Lực từ tác dụng lên dây dẫn mang dòng điện; Cảm ứng điện từ & Suất điện động cảm ứng; Dòng điện xoay chiều & Máy biến áp",
+        "levels": {
+          "NB": [
+            "Nêu được định nghĩa cảm ứng từ B (T), quy tắc bàn tay trái xác định lực từ F = BIl sinα; phát biểu được định nghĩa từ thông, định luật Faraday và định luật Lenz về cảm ứng điện từ; nêu được các đại lượng đặc trưng của dòng điện xoay chiều (giá trị hiệu dụng, tần số) và nguyên tắc máy biến áp, truyền tải điện năng."
+          ],
+          "TH": [
+            "Tính được lực từ, từ thông, suất điện động cảm ứng; viết được biểu thức dòng điện xoay chiều và tính toán công suất hao phí trên đường dây, tỉ số máy biến áp."
+          ],
+          "VD": [
+            "Vận dụng hiện tượng cảm ứng điện từ và truyền tải điện năng giải thích ứng dụng thực tế (bếp từ, đàn guitar điện, máy phát điện, trạm biến áp)."
+          ]
+        },
+        "keywords": ["cảm ứng từ", "lực từ", "từ thông", "định luật Lenz", "Faraday", "dòng điện xoay chiều", "máy biến áp", "sóng điện từ"]
+      },
+      {
+        "id": "LY12-04",
+        "strand": "Vật lí hạt nhân",
+        "topic": "Cấu trúc hạt nhân; Năng lượng liên kết; Phản ứng hạt nhân (Phân hạch & Nhiệt hạch); Hiện tượng phóng xạ & An toàn bức xạ",
+        "levels": {
+          "NB": [
+            "Nêu được kí hiệu hạt nhân, đồng vị, lực hạt nhân, độ hụt khối, năng lượng liên kết riêng; phân biệt được phản ứng phân hạch và tổng hợp hạt nhân; nêu được bản chất tia α, β, γ, chu kì bán rã và quy tắc an toàn phóng xạ."
+          ],
+          "TH": [
+            "Viết được phương trình phản ứng hạt nhân bảo toàn A và Z; tính được năng lượng liên kết riêng, năng lượng tỏa/thu của phản ứng hạt nhân và số hạt/độ phóng xạ theo thời gian."
+          ],
+          "VD": [
+            "Vận dụng định luật phóng xạ giải quyết bài toán định tuổi cổ vật (C-14), y học hạt nhân, điện hạt nhân và đánh giá liều lượng an toàn bức xạ."
+          ]
+        },
+        "keywords": ["hạt nhân", "độ hụt khối", "năng lượng liên kết", "phân hạch", "nhiệt hạch", "phóng xạ", "chu kì bán rã", "an toàn phóng xạ"]
+      }
+    ]
+  },
+  "removed_or_shifted_from_2006": [
+    {
+      "grade": 12,
+      "topic": "Mạch RLC nối tiếp cộng hưởng phức tạp / Giản đồ Fresnel cực trị",
+      "patterns": ["mạch rlc", "giản đồ fresnel", "cực trị điện xoay chiều"],
+      "reason": "CT GDPT 2018 chuyển Dao động & Sóng về lớp 11; lớp 12 chỉ học Dòng điện xoay chiều cơ bản gắn với cảm ứng điện từ"
+    },
+    {
+      "grade": 12,
+      "topic": "Dao động cơ và Sóng cơ",
+      "patterns": ["con lắc lò xo", "con lắc đơn", "giao thoa sóng cơ", "sóng dừng trên dây"],
+      "reason": "CT GDPT 2018 chuyển sang Vật lí 11"
+    }
+  ]
+}

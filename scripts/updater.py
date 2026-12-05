@@ -323,6 +323,14 @@ def main():
         pass
 
     
+    # Tự động đồng bộ bản mới và license.key sang Google Antigravity Global (config + antigravity)
+    try:
+        import license_manager as _lm_sync
+        _lm_sync.sync_skill_to_antigravity(_lm_sync.get_license_token())
+        print("  [✓] Đã đồng bộ bản cập nhật và bản quyền vào Google Antigravity Global!")
+    except Exception:
+        pass
+
     if skipped_files:
         print(f"[i] Bảo toàn an toàn {len(skipped_files)} tệp dữ liệu cá nhân & bản quyền:")
         for f in skipped_files:

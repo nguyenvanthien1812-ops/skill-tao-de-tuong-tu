@@ -52,16 +52,59 @@ def shuffle_choices(question, seed):
 
 def shuffle_questions(questions, seed, keep_first=0):
     """
-    Hoán vị thứ tự câu hỏi trong một phần.
+    Hoán vị thứ tự câu hỏi trong một phần, có bảo toàn chùm câu hỏi ngữ cảnh (Cluster-aware Shuffle).
     - keep_first: số câu đầu KHÔNG hoán vị (giữ nguyên thứ tự).
-    Trả về list câu hỏi đã hoán vị kèm ánh xạ vị trí mới.
+    - Tự động gom các câu có chung `group_id`, `context_id` hoặc `shared_passage` thành một khối (cluster)
+      để khi xáo trộn, các câu hỏi trong cùng một đoạn văn/tình huống thực tế luôn nằm liền kề nhau.
     """
+    if not questions:
+        return []
+
+    # Gom cụm các câu hỏi liên tiếp có chung group_id / context_id / passage_id
+    clusters = []
+    current_cluster = []
+    current_group_id = None
+
+    for q in questions:
+        gid = q.get('group_id') or q.get('context_id') or q.get('passage_id')
+        if gid is not None:
+            if current_group_id == gid:
+                current_cluster.append(q)
+            else:
+                if current_cluster:
+                    clusters.append(current_cluster)
+                current_cluster = [q]
+                current_group_id = gid
+        else:
+            if current_cluster:
+                clusters.append(current_cluster)
+                current_cluster = []
+                current_group_id = None
+            clusters.append([q])
+
+    if current_cluster:
+        clusters.append(current_cluster)
+
+    # Đếm số cluster tương ứng với keep_first câu đầu
+    fixed_clusters = []
+    to_shuffle_clusters = []
+    count = 0
+    for cl in clusters:
+        if count < keep_first:
+            fixed_clusters.append(cl)
+            count += len(cl)
+        else:
+            to_shuffle_clusters.append(cl)
+
     rng = random.Random(seed)
-    fixed = questions[:keep_first]
-    to_shuffle = questions[keep_first:]
-    shuffled = copy.deepcopy(to_shuffle)
-    rng.shuffle(shuffled)
-    return fixed + shuffled
+    shuffled_clusters = copy.deepcopy(to_shuffle_clusters)
+    rng.shuffle(shuffled_clusters)
+
+    # Trải phẳng lại danh sách câu hỏi
+    res = []
+    for cl in (fixed_clusters + shuffled_clusters):
+        res.extend(cl)
+    return res
 
 
 def generate_exam_variant(base_exam, variant_code, base_seed=42):
@@ -91,9 +134,9 @@ def generate_exam_variant(base_exam, variant_code, base_seed=42):
         variant['part1'] = [shuffle_choices(q, seed=seed + i)
                             for i, q in enumerate(part1_shuffled)]
 
-    # Phần II: KHÔNG hoán vị câu (vì các ý a, b, c, d liên kết nhau)
+    # Phần II (Đúng/Sai): Hoán vị thứ tự giữa các câu lớn, bảo toàn 100% logic các ý a, b, c, d
     if 'part2' in base_exam:
-        variant['part2'] = copy.deepcopy(base_exam['part2'])
+        variant['part2'] = shuffle_questions(base_exam['part2'], seed=seed + 50)
 
     # Phần III: hoán vị thứ tự câu (các câu độc lập)
     if 'part3' in base_exam:

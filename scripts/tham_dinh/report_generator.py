@@ -41,6 +41,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tham_dinh.exam_validator import ValidationReport, FindingItem, SEVERITY_ERROR, SEVERITY_WARNING
 from tham_dinh.exam_extractor  import ExamData
+from tham_dinh.yccd_checker    import get_subject_display, resolve_subject_key
 
 try:
     import docx
@@ -123,7 +124,7 @@ def generate_word_report(
     header_tbl.style = 'Table Grid'
     lc = header_tbl.cell(0, 0)
     rc = header_tbl.cell(0, 1)
-    lc.text = f"TRƯỜNG THCS {school_name.upper() if school_name else '.....................'}\nTỔ TOÁN – TIN"
+    lc.text = f"TRƯỜNG THCS/THPT {school_name.upper() if school_name else '.....................'}\nTỔ CHUYÊN MÔN ({exam_subject.upper()})"
     rc.text = "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc Lập – Tự Do – Hạnh Phúc\n─────────────────────"
     for cell in [lc, rc]:
         for p in cell.paragraphs:
@@ -192,7 +193,7 @@ def generate_word_report(
 
     col_widths_cm = [2.0, 4.5, 5.5, 4.5]
 
-    failures = [f for f in rpt.findings if f.status != "PASS"]
+    failures = [f for f in rpt.findings if f.status not in ("PASS", "NA")]
     passes   = [f for f in rpt.findings if f.status == "PASS"]
 
     # Chỉ ghi các mục LỖI/CẢNH BÁO (PASS không cần in ra)
@@ -221,11 +222,47 @@ def generate_word_report(
     # Thống kê
     p_stat = doc.add_paragraph()
     p_stat.add_run(
-        f"Tổng tiêu chí kiểm tra: {rpt.total}  |  "
+        f"Tổng tiêu chí kiểm tra: {rpt.total} (Áp dụng: {rpt.applicable_total}, N/A: {rpt.not_applicable})  |  "
         f"✅ Đạt: {rpt.passed}  |  "
         f"❌ Lỗi bắt buộc: {rpt.failed_critical}  |  "
         f"⚠️ Cảnh báo: {rpt.failed_warning}"
     ).font.size = Pt(11)
+
+    # ── Tóm tắt rà soát YCCĐ Bản đặc tả theo CT GDPT 2018 ───────────────────
+    audit = getattr(data, "spec_audit", {}) or {}
+    spec_rows = audit.get("rows", [])
+    if spec_rows:
+        doc.add_paragraph()
+        p_y = doc.add_paragraph()
+        r_y = p_y.add_run(
+            f"ĐỐI CHIẾU YÊU CẦU CẦN ĐẠT BẢN ĐẶC TẢ THEO CT GDPT 2018 ({exam_subject.upper()} {exam_grade}):"
+        )
+        r_y.bold = True
+        r_y.font.name = 'Times New Roman'
+        r_y.font.size = Pt(12)
+
+        y_tbl = doc.add_table(rows=1, cols=5)
+        y_tbl.style = 'Table Grid'
+        y_headers = ["Dòng / Bài học", "Mức độ", "YCCĐ Bản đặc tả", "YCCĐ chuẩn CT GDPT 2018", "Đánh giá"]
+        for i, yh in enumerate(y_headers):
+            cell = y_tbl.cell(0, i)
+            _set_cell_bg(cell, "1B4F72")
+            _add_cell_text(cell, yh, bold=True, size=10, color_hex="FFFFFF", align='center')
+
+        for sr in spec_rows:
+            r_row = y_tbl.add_row()
+            is_ok = (sr.yccd_status == "PASS" and sr.bloom_status == "PASS")
+            bg = "D5F5E3" if is_ok else ("FADBD8" if (sr.yccd_status == "FAIL" or sr.bloom_status == "FAIL") else "FEF9E7")
+            _set_cell_bg(r_row.cells[0], bg)
+            _add_cell_text(r_row.cells[0], f"#{sr.row_index}: {sr.noi_dung or sr.chu_de}", size=9.5)
+            _add_cell_text(r_row.cells[1], sr.muc_do, size=9.5, align='center')
+            _add_cell_text(r_row.cells[2], (sr.spec_yccd[:160] + "...") if len(sr.spec_yccd) > 160 else sr.spec_yccd, size=9.5)
+            _add_cell_text(
+                r_row.cells[3],
+                ((sr.matched_yccd[:160] + "...") if len(sr.matched_yccd) > 160 else sr.matched_yccd) or "—",
+                size=9.5,
+            )
+            _add_cell_text(r_row.cells[4], f"{sr.yccd_status} ({int(sr.yccd_similarity*100)}%)\n{sr.overall_note}", size=9.5)
 
     # Phần ký duyệt
     doc.add_paragraph()
@@ -266,6 +303,7 @@ def generate_excel_report(
     err_fill  = PatternFill("solid", fgColor="FADBD8")
     warn_fill = PatternFill("solid", fgColor="FEF9E7")
     pass_fill = PatternFill("solid", fgColor="D5F5E3")
+    na_fill   = PatternFill("solid", fgColor="EAECEE")
     center    = Alignment(horizontal='center', vertical='center', wrap_text=True)
     left      = Alignment(horizontal='left',   vertical='center', wrap_text=True)
     thin_border = Border(
@@ -299,15 +337,21 @@ def generate_excel_report(
             item.group,
             item.criterion,
             item.result,
-            "✅ ĐẠT"  if item.status == "PASS"
-                else ("❌ LỖI" if item.severity == SEVERITY_ERROR else "⚠️ CẢNH BÁO"),
+            "⚪ N/A" if item.status == "NA" else (
+                "✅ ĐẠT" if item.status == "PASS"
+                else ("❌ LỖI" if item.severity == SEVERITY_ERROR else "⚠️ CẢNH BÁO")
+            ),
             item.severity,
             "✅ Có" if item.fixable else "—",
             item.suggestion
         ]
         ws.append(row_data)
 
-        fill = pass_fill if item.status == "PASS" else (err_fill if item.severity == SEVERITY_ERROR else warn_fill)
+        fill = (
+            na_fill if item.status == "NA"
+            else (pass_fill if item.status == "PASS"
+                  else (err_fill if item.severity == SEVERITY_ERROR else warn_fill))
+        )
         for col_idx in range(1, len(row_data) + 1):
             cell = ws.cell(row=r_idx, column=col_idx)
             cell.fill   = fill
@@ -318,12 +362,58 @@ def generate_excel_report(
     # Summary row
     ws.append([])
     ws.append(["TỔNG KẾT", "", "",
-                f"✅ Đạt: {rpt.passed}/{rpt.total}  |  "
+                f"✅ Đạt: {rpt.passed}/{rpt.applicable_total} (N/A: {rpt.not_applicable})  |  "
                 f"❌ Lỗi bắt buộc: {rpt.failed_critical}  |  "
                 f"⚠️ Cảnh báo: {rpt.failed_warning}",
                 "XUẤT SẮC" if rpt.overall_pass and rpt.failed_warning == 0
                     else ("ĐẠT" if rpt.overall_pass else "CHƯA ĐẠT"),
                 "", "", rpt.summary])
+
+    # Sheet 2: Đối chiếu YCCĐ Bản đặc tả theo CT GDPT 2018
+    audit = getattr(data, "spec_audit", {}) or {}
+    spec_rows = audit.get("rows", [])
+    if spec_rows:
+        ws2 = wb.create_sheet("Đối chiếu YCCĐ GDPT 2018")
+        y_headers = [
+            "Dòng", "Chủ đề / Nội dung", "Mức độ", "Mã câu hỏi",
+            "YCCĐ Bản đặc tả", "YCCĐ chuẩn CT GDPT 2018",
+            "Độ khớp (%)", "Trạng thái YCCĐ", "Động từ mức độ", "Ghi chú"
+        ]
+        ws2.append(y_headers)
+        for col_idx, _ in enumerate(y_headers, 1):
+            cell = ws2.cell(row=1, column=col_idx)
+            cell.font = hdr_font
+            cell.fill = hdr_fill
+            cell.alignment = center
+            cell.border = thin_border
+
+        widths2 = [8, 28, 14, 14, 42, 42, 12, 14, 14, 34]
+        for idx_w, w_val in enumerate(widths2, 1):
+            col_letter = openpyxl.utils.get_column_letter(idx_w)
+            ws2.column_dimensions[col_letter].width = w_val
+
+        for r_idx, sr in enumerate(spec_rows, 2):
+            row_vals = [
+                sr.row_index,
+                f"{sr.chu_de}\n→ {sr.noi_dung}" if sr.noi_dung else sr.chu_de,
+                sr.muc_do,
+                ", ".join(sr.question_ids) or "—",
+                sr.spec_yccd,
+                sr.matched_yccd or "—",
+                round(sr.yccd_similarity * 100, 1),
+                sr.yccd_status,
+                sr.bloom_status,
+                sr.overall_note,
+            ]
+            ws2.append(row_vals)
+            is_ok = (sr.yccd_status == "PASS" and sr.bloom_status == "PASS")
+            fill = pass_fill if is_ok else (err_fill if (sr.yccd_status == "FAIL" or sr.bloom_status == "FAIL") else warn_fill)
+            for col_idx in range(1, len(row_vals) + 1):
+                c = ws2.cell(row=r_idx, column=col_idx)
+                c.fill = fill
+                c.border = thin_border
+                c.alignment = center if col_idx in (1, 3, 7, 8, 9) else left
+                c.font = Font(name='Times New Roman', size=10)
 
     wb.save(out_path)
     print(f"[Report] ✓ Đã xuất dashboard Excel: {out_path}")
@@ -352,7 +442,7 @@ def generate_correction_plan(rpt: ValidationReport, data: ExamData) -> str:
         f"## 📋 KẾ HOẠCH SỬA CHỮA ĐỀ KIỂM TRA (MÃ ĐỀ {data.exam_code or '???'})",
         "",
         f"> **Kết quả tổng hợp:** {rpt.summary}",
-        f"> **Tiêu chí đạt:** {rpt.passed}/{rpt.total}  |  "
+        f"> **Tiêu chí đạt:** {rpt.passed}/{rpt.applicable_total} (N/A: {rpt.not_applicable})  |  "
         f"**Lỗi bắt buộc:** {rpt.failed_critical}  |  "
         f"**Cảnh báo:** {rpt.failed_warning}",
         "",
@@ -414,15 +504,24 @@ def run_full_report(
     output_dir: str,
     school_name: str = "",
     teacher_name: str = "",
-    exam_grade: str = "8"
+    exam_grade: str = "8",
+    exam_subject: str = "math",
 ) -> dict:
     os.makedirs(output_dir, exist_ok=True)
     code = data.exam_code or "XXX"
+    subj_key = resolve_subject_key(exam_subject)
+    subj_vi = get_subject_display(subj_key)
+    subj_slug_map = {
+        "math": "Toan", "khtn": "KHTN", "physics": "VatLi",
+        "chemistry": "HoaHoc", "biology": "SinhHoc",
+        "literature": "NguVan", "english": "TiengAnh",
+    }
+    subj_slug = subj_slug_map.get(subj_key, subj_key.title())
 
-    word_path  = os.path.join(output_dir, f"Bien_ban_tham_dinh_Toan{exam_grade}_Ma{code}.docx")
-    excel_path = os.path.join(output_dir, f"Dashboard_tham_dinh_Toan{exam_grade}_Ma{code}.xlsx")
+    word_path  = os.path.join(output_dir, f"Bien_ban_tham_dinh_{subj_slug}{exam_grade}_Ma{code}.docx")
+    excel_path = os.path.join(output_dir, f"Dashboard_tham_dinh_{subj_slug}{exam_grade}_Ma{code}.xlsx")
 
-    generate_word_report(rpt, data, word_path, school_name, teacher_name, "Toán", exam_grade)
+    generate_word_report(rpt, data, word_path, school_name, teacher_name, subj_vi, exam_grade)
     generate_excel_report(rpt, data, excel_path)
     correction_md = generate_correction_plan(rpt, data)
 

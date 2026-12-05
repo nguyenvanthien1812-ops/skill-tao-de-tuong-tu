@@ -1,0 +1,130 @@
+{
+  "_version": "1.0.0",
+  "_subject": "chemistry",
+  "_subject_vi": "Hóa học",
+  "_source": "Chương trình GDPT 2018 môn Hóa học (Thông tư 32/2018/TT-BGDĐT)",
+  "grades": {
+    "10": [
+      {
+        "id": "HOA10-01",
+        "strand": "Cấu tạo nguyên tử & Bảng tuần hoàn & Liên kết hóa học",
+        "topic": "Thành phần nguyên tử; Orbital (AO) & Cấu hình electron; Bảng tuần hoàn các nguyên tố; Liên kết ion, cộng hóa trị, hydrogen & tương tác van der Waals",
+        "levels": {
+          "NB": [
+            "Nêu được thành phần nguyên tử, đồng vị, nguyên tử khối trung bình, khái niệm orbital nguyên tử (AO s, p, d, f); nêu được nguyên tắc sắp xếp bảng tuần hoàn; nêu được quy tắc octet, liên kết ion, liên kết cộng hóa trị, liên kết hydrogen và tương tác van der Waals."
+          ],
+          "TH": [
+            "Viết được cấu hình electron theo lớp, phân lớp, ô orbital; giải thích được xu hướng biến đổi tuần hoàn bán kính nguyên tử, độ âm điện, tính kim loại/phi kim; viết được công thức Lewis và giải thích ảnh hưởng của liên kết hydrogen đến nhiệt độ sôi/độ tan."
+          ],
+          "VD": [
+            "Vận dụng vị trí nguyên tố trong bảng tuần hoàn dự đoán tính chất hóa học của đơn chất, oxide và hydroxide tương ứng."
+          ]
+        },
+        "keywords": ["orbital", "cấu hình electron", "bảng tuần hoàn", "độ âm điện", "octet", "công thức Lewis", "liên kết hydrogen", "van der Waals"]
+      },
+      {
+        "id": "HOA10-02",
+        "strand": "Phản ứng oxi hóa – khử, Năng lượng hóa học, Tốc độ phản ứng & Halogen",
+        "topic": "Phản ứng oxi hóa – khử; Biến thiên enthalpy (ΔrH°298); Tốc độ phản ứng; Nhóm Halogen (VIIA)",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm số oxi hóa, phản ứng oxi hóa – khử; nêu được khái niệm phản ứng tỏa nhiệt/thu nhiệt, biến thiên enthalpy chuẩn ΔrH°298; nêu được các yếu tố ảnh hưởng đến tốc độ phản ứng; nêu được tính chất vật lí, hóa học cơ bản của đơn chất halogen và hydrogen halide, ion halide."
+          ],
+          "TH": [
+            "Lập được PTHH oxi hóa – khử theo phương pháp thăng bằng electron; tính được ΔrH°298 theo nhiệt tạo thành chuẩn và theo năng lượng liên kết; viết được PTHH phân biệt các ion F⁻, Cl⁻, Br⁻, I⁻."
+          ],
+          "VD": [
+            "Vận dụng kiến thức enthalpy và tốc độ phản ứng giải thích các vấn đề thực tiễn (nhiên liệu, bảo quản thực phẩm, nồi áp suất); giải bài toán oxi hóa – khử và nhóm halogen."
+          ]
+        },
+        "keywords": ["số oxi hóa", "thăng bằng electron", "enthalpy", "nhiệt tạo thành", "năng lượng liên kết", "tốc độ phản ứng", "halogen", "halide"]
+      }
+    ],
+    "11": [
+      {
+        "id": "HOA11-01",
+        "strand": "Cân bằng hóa học & Nitrogen – Sulfur",
+        "topic": "Cân bằng hóa học (Kc, Le Chatelier); Thuyết Brønsted–Lowry & pH, Chuẩn độ acid–base; Nitrogen, Ammonia, Muối ammonium, Nitric acid, Hiện tượng phú dưỡng; Sulfur & Sulfuric acid",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm phản ứng thuận nghịch, hằng số cân bằng Kc, nguyên lí chuyển dịch cân bằng Le Chatelier; nêu được khái niệm acid/base theo thuyết Brønsted – Lowry và ý nghĩa của pH; nêu được tính chất của N2, NH3, NOx, HNO3, S, SO2, H2SO4 đặc/loãng và hiện tượng phú dưỡng, mưa acid."
+          ],
+          "TH": [
+            "Tính được hằng số Kc và pH của dung dịch acid/base mạnh; giải thích được sự chuyển dịch cân bằng (nhiệt độ, áp suất, nồng độ); viết được PTHH của hợp chất nitrogen và sulfur; trình bày được phương pháp chuẩn độ acid – base."
+          ],
+          "VD": [
+            "Vận dụng nguyên lí Le Chatelier tối ưu hóa quy trình sản xuất công nghiệp (tổng hợp NH3, H2SO4); giải quyết bài toán chuẩn độ và bảo vệ môi trường (mưa acid, phú dưỡng)."
+          ]
+        },
+        "keywords": ["cân bằng hóa học", "Kc", "Le Chatelier", "Brønsted", "pH", "chuẩn độ", "ammonia", "phú dưỡng", "mưa acid", "sulfuric acid"]
+      },
+      {
+        "id": "HOA11-02",
+        "strand": "Hóa học hữu cơ (Đại cương & Hydrocarbon & Dẫn xuất)",
+        "topic": "Đại cương hóa hữu cơ (Phổ IR, Phổ khối MS, Đồng phân, Danh pháp IUPAC); Alkane; Hydrocarbon không no (Alkene, Alkyne); Arene; Dẫn xuất halogen; Alcohol – Phenol; Aldehyde – Ketone – Carboxylic acid",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm nhóm chức, phổ hồng ngoại (IR), phổ khối lượng (MS), đồng đẳng, đồng phân; gọi được tên thay thế theo danh pháp IUPAC các hydrocarbon, dẫn xuất halogen, alcohol, phenol, aldehyde, ketone, carboxylic acid."
+          ],
+          "TH": [
+            "Xác định được phân tử khối qua phổ MS và nhóm chức qua phổ IR; viết được PTHH đặc trưng (thế halogen vào alkane, cộng Markovnikov vào alkene/alkyne, thế vào vòng arene, tách H2O/HX, oxi hóa alcohol, phản ứng tráng bạc Tollens, tạo iodoform, phản ứng ester hóa)."
+          ],
+          "VD": [
+            "Thiết lập được công thức phân tử và công thức cấu tạo từ kết quả phân tích nguyên tố, phổ MS, phổ IR; giải quyết bài toán ứng dụng về nhiên liệu, chỉ số octane, độ cồn, axit hữu cơ."
+          ]
+        },
+        "keywords": ["phổ IR", "phổ MS", "IUPAC", "alkane", "alkene", "alkyne", "arene", "alcohol", "phenol", "aldehyde", "ketone", "carboxylic acid", "Tollens"]
+      }
+    ],
+    "12": [
+      {
+        "id": "HOA12-01",
+        "strand": "Hóa học hữu cơ lớp 12",
+        "topic": "Ester – Lipid & Xà phòng – Chất giặt rửa; Carbohydrate (Glucose, Fructose, Saccharose, Maltose, Tinh bột, Cellulose); Amine – Amino acid – Peptide – Protein – Enzyme; Polymer",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm, đặc điểm cấu tạo, danh pháp của ester, chất béo, xà phòng/chất giặt rửa, carbohydrate, amine, amino acid, peptide, protein, polymer (chất dẻo, tơ, cao su, vật liệu composite)."
+          ],
+          "TH": [
+            "Viết được PTHH thủy phân ester/chất béo, phản ứng tráng bạc/thuốc thử Tollens/Cu(OH)2 của carbohydrate, tính chất lưỡng tính và tạo peptide của amino acid, phản ứng trùng hợp/trùng ngưng tạo polymer; giải thích được sự điện di của amino acid theo pH."
+          ],
+          "VD": [
+            "Vận dụng tính toán hiệu suất điều chế ester, xà phòng hóa chất béo, thủy phân tinh bột/cellulose/peptide và giải thích ứng dụng, tái chế polymer giảm ô nhiễm nhựa."
+          ]
+        },
+        "keywords": ["ester", "lipid", "xà phòng hóa", "glucose", "fructose", "saccharose", "maltose", "tinh bột", "cellulose", "amine", "amino acid", "peptide", "protein", "polymer"]
+      },
+      {
+        "id": "HOA12-02",
+        "strand": "Pin điện & Điện phân & Đại cương Kim loại",
+        "topic": "Thế điện cực chuẩn & Pin điện hóa; Điện phân; Đại cương kim loại (Cấu tạo, Tính chất, Tách kim loại, Hợp kim, Ăn mòn kim loại); Nguyên tố nhóm IA, IIA; Sơ lược dãy kim loại chuyển tiếp thứ nhất & Phức chất",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm cặp oxi hóa – khử, thế điện cực chuẩn E°, cấu tạo pin Galvani và sức điện động chuẩn của pin; nêu được nguyên tắc điện phân nóng chảy/dung dịch, tái chế kim loại, ăn mòn hóa học/điện hóa; nêu được tính chất đặc trưng của kim loại nhóm IA, IIA, nước cứng và khái niệm phức chất (nguyên tử trung tâm, phối tử)."
+          ],
+          "TH": [
+            "Tính được sức điện động chuẩn E°pin = E°cathode - E°anode và dự đoán chiều phản ứng oxi hóa – khử; viết được bán phản ứng tại điện cực khi điện phân; giải thích được cách làm mềm nước cứng, bảo vệ kim loại bằng phương pháp điện hóa và nhận biết dạng hình học/số phối trí của phức chất đơn giản."
+          ],
+          "VD": [
+            "Vận dụng định luật Faraday hoặc cân bằng phản ứng giải bài toán điện phân, chuẩn độ Fe2+ bằng KMnO4, tách kim loại và xử lí nước cứng trong thực tiễn."
+          ]
+        },
+        "keywords": ["thế điện cực chuẩn", "pin điện hóa", "điện phân", "ăn mòn điện hóa", "nhóm IA", "nhóm IIA", "nước cứng", "kim loại chuyển tiếp", "phức chất", "phối tử"]
+      }
+    ]
+  },
+  "removed_or_shifted_from_2006": [
+    {
+      "grade": 11,
+      "topic": "Danh pháp tiếng Việt cũ (Ankan, Anken, Ankin, Axit cacboxylic...)",
+      "patterns": ["ankan", "anken", "ankin", "ancol", "anđehit", "xeton", "axit cacboxylic"],
+      "reason": "CT GDPT 2018 bắt buộc dùng danh pháp IUPAC tiếng Anh (Alkane, Alkene, Alkyne, Alcohol, Aldehyde, Ketone, Carboxylic acid...)"
+    },
+    {
+      "grade": 12,
+      "topic": "Danh pháp cũ Este / Cacbohiđrat / Amin / Polime",
+      "patterns": ["cacbohiđrat", "saccarozơ", "glucozơ", "fructozơ", "xenlulozơ", "polime"],
+      "reason": "CT GDPT 2018 dùng danh pháp IUPAC (Carbohydrate, Saccharose, Glucose, Fructose, Cellulose, Polymer)"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "_version": "1.0.0",
+  "_subject": "literature",
+  "_subject_vi": "Ngữ văn",
+  "_source": "Chương trình GDPT 2018 môn Ngữ văn (Thông tư 32/2018/TT-BGDĐT) & Công văn 3175/BGDĐT-GDTrH",
+  "grades": {
+    "6": [
+      {
+        "id": "VAN6-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Truyện truyền thuyết, cổ tích, đồng thoại; Thơ lục bát; Kí (hồi kí, du kí); Văn bản nghị luận & Văn bản thông tin thuật lại sự kiện",
+        "levels": {
+          "NB": [
+            "Nhận biết được cốt truyện, nhân vật, người kể chuyện ngôi thứ nhất/ngôi thứ ba, thể thơ lục bát, từ đơn/từ phức, biện pháp tu từ so sánh, nhân hóa, ẩn dụ."
+          ],
+          "TH": [
+            "Phân tích được chi tiết tiêu biểu, tác dụng của biện pháp tu từ, thông điệp chính của văn bản ngoài SGK."
+          ],
+          "VD": [
+            "Viết được bài văn kể lại một trải nghiệm, trình bày ý kiến về một hiện tượng đời sống và rút ra bài học ứng xử."
+          ]
+        },
+        "keywords": ["truyền thuyết", "cổ tích", "lục bát", "hồi kí", "ngôi kể", "kể trải nghiệm"]
+      }
+    ],
+    "7": [
+      {
+        "id": "VAN7-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Truyện ngắn & Tiểu thuyết; Thơ 4 chữ, 5 chữ; Tản văn & Tùy bút; Truyện ngụ ngôn & Tục ngữ; Nghị luận phân tích đặc điểm nhân vật",
+        "levels": {
+          "NB": [
+            "Nhận biết được đề tài, chi tiết, tính cách nhân vật, vần/nhịp thơ bốn chữ, năm chữ, số từ, phó từ, biện pháp nói quá, nói giảm nói tránh."
+          ],
+          "TH": [
+            "Giải thích được nghĩa của thành ngữ/tục ngữ, tác dụng của biện pháp tu từ và thông điệp từ văn bản."
+          ],
+          "VD": [
+            "Viết được bài văn phân tích đặc điểm nhân vật, bài văn biểu cảm về con người/sự việc, đoạn văn nghị luận xã hội."
+          ]
+        },
+        "keywords": ["thơ bốn chữ", "thơ năm chữ", "ngụ ngôn", "tùy bút", "tản văn", "phân tích nhân vật"]
+      }
+    ],
+    "8": [
+      {
+        "id": "VAN8-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Truyện lịch sử; Thơ Đường luật (Thất ngôn bát cú, Tứ tuyệt); Hài kịch & Truyện cười; Văn bản nghị luận xã hội & Văn bản thông tin giải thích hiện tượng tự nhiên",
+        "levels": {
+          "NB": [
+            "Nhận biết được bối cảnh lịch sử, xung đột hài kịch, luật bằng trắc/niêm/đối trong thơ Đường luật, trợ từ, thán từ, câu hỏi tu từ, đảo ngữ."
+          ],
+          "TH": [
+            "Phân tích được tác dụng của nghệ thuật trào phúng, biện pháp tu từ và luận điểm, lí lẽ, bằng chứng trong văn bản nghị luận."
+          ],
+          "VD": [
+            "Viết được đoạn văn phân tích tác phẩm văn học, bài văn nghị luận về một vấn đề đời sống và bài văn thuyết minh giải thích hiện tượng tự nhiên."
+          ]
+        },
+        "keywords": ["truyện lịch sử", "thơ Đường luật", "hài kịch", "truyện cười", "hiện tượng tự nhiên"]
+      }
+    ],
+    "9": [
+      {
+        "id": "VAN9-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Truyện truyền kì & Truyện thơ Nôm; Thơ song thất lục bát & Thơ tự do 8 chữ; Bi kịch; Văn bản nghị luận & Văn bản thông tin giới thiệu danh lam thắng cảnh",
+        "levels": {
+          "NB": [
+            "Nhận biết được yếu tố kì ảo trong truyện truyền kì, thể thơ song thất lục bát, xung đột bi kịch, điển tích điển cố, cách dẫn trực tiếp/gián tiếp, câu rút gọn/câu đặc biệt."
+          ],
+          "TH": [
+            "Phân tích được sự kết hợp giữa yếu tố hiện thực và kì ảo, tác dụng của biện pháp tu từ và mối quan hệ giữa luận điểm – lí lẽ – bằng chứng."
+          ],
+          "VD": [
+            "Viết được đoạn/bài văn nghị luận văn học phân tích tác phẩm và đoạn/bài văn nghị luận xã hội về một vấn đề cần giải quyết trong đời sống."
+          ]
+        },
+        "keywords": ["truyện truyền kì", "song thất lục bát", "truyện thơ Nôm", "bi kịch", "nghị luận văn học", "nghị luận xã hội"]
+      }
+    ],
+    "10": [
+      {
+        "id": "VAN10-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Thần thoại & Sử thi; Chèo/Tuồng; Thơ Đường luật & Thơ tự do; Truyện ngắn; Văn bản nghị luận & Thông tin tổng hợp",
+        "levels": {
+          "NB": [
+            "Nhận biết được không gian, thời gian sử thi, nhân vật thần thoại, kịch bản chèo/tuồng, lỗi dùng từ, lỗi trật tự từ."
+          ],
+          "TH": [
+            "Phân tích được hình tượng nhân vật sử thi, giá trị thẩm mĩ của ngôn từ thơ và quan điểm của người viết trong văn bản nghị luận."
+          ],
+          "VD": [
+            "Viết được bài văn nghị luận phân tích đánh giá một tác phẩm truyện/thơ và bài nghị luận thuyết phục người khác từ bỏ một thói quen/quan niệm."
+          ]
+        },
+        "keywords": ["thần thoại", "sử thi", "chèo", "tuồng", "nghị luận thuyết phục"]
+      }
+    ],
+    "11": [
+      {
+        "id": "VAN11-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Truyện thơ; Thơ có yếu tố tượng trưng; Truyện ngắn hiện đại; Kí (Tùy bút, Tản văn, Truyện kí); Bi kịch; Văn bản nghị luận & Thông tin đa phương thức",
+        "levels": {
+          "NB": [
+            "Nhận biết được sự kết hợp giữa tự sự và trữ tình trong tùy bút/tản văn, yếu tố tượng trưng trong thơ, hiện tượng phá vỡ quy tắc ngôn ngữ thông thường."
+          ],
+          "TH": [
+            "Phân tích được ý nghĩa biểu tượng, tâm lí nhân vật và cách lập luận của văn bản nghị luận xã hội/văn học."
+          ],
+          "VD": [
+            "Viết được bài văn nghị luận về một vấn đề xã hội và bài nghị luận phân tích tác phẩm văn học (truyện, thơ, kịch)."
+          ]
+        },
+        "keywords": ["truyện thơ", "yếu tố tượng trưng", "tùy bút", "bi kịch", "phá vỡ quy tắc ngôn ngữ"]
+      }
+    ],
+    "12": [
+      {
+        "id": "VAN12-01",
+        "strand": "Đọc hiểu & Thực hành Tiếng Việt & Viết",
+        "topic": "Truyện truyền kì & Tiểu thuyết hiện đại; Thơ có yếu tố siêu thực; Hài kịch; Phóng sự – Nhật kí – Hồi kí; Văn bản nghị luận & Thông tin",
+        "levels": {
+          "NB": [
+            "Nhận biết được phong cách cổ điển/hiện thực/lãng mạn, yếu tố siêu thực trong thơ, điểm nhìn trần thuật, lỗi logic/mơ hồ trong câu, phương tiện giao tiếp phi ngôn ngữ."
+          ],
+          "TH": [
+            "Phân tích được giá trị nhận thức, giáo dục, thẩm mĩ của tác phẩm và đánh giá độ tin cậy, quan điểm của văn bản thông tin/nghị luận ngoài SGK."
+          ],
+          "VD": [
+            "Viết được đoạn/bài nghị luận văn học so sánh hoặc phân tích tác phẩm và bài nghị luận xã hội về một vấn đề có liên quan đến tuổi trẻ."
+          ]
+        },
+        "keywords": ["phong cách sáng tác", "siêu thực", "tiểu thuyết hiện đại", "phóng sự", "so sánh hai tác phẩm", "ngữ liệu ngoài SGK"]
+      }
+    ]
+  }
+}

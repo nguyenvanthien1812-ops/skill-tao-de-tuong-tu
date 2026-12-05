@@ -200,12 +200,158 @@ def _fix_standardize_mathtype(docx_path: str, out_path: str) -> str:
         return f"❌ Lỗi khi chuẩn hóa MathType: {e}"
 
 
+def _fix_table_borders(docx_path: str, out_path: str) -> str:
+    """Kẻ lại viền bảng liền nét 100% (w:tblBorders + w:tcBorders cho mọi ô kể cả vMerge)."""
+    try:
+        import docx
+        from docx.oxml import parse_xml
+        from docx.oxml.ns import qn
+
+        doc = docx.Document(docx_path)
+        fixed_tables = 0
+        for tbl in doc.tables:
+            if len(tbl.rows) < 2:
+                continue
+            first_txt = " ".join(c.text.strip().lower() for c in tbl.rows[0].cells)
+            if len(tbl.rows) <= 2 and any(k in first_txt for k in ('cộng hòa', 'độc lập', 'a.', 'b.')):
+                continue
+            tblPr = tbl._tbl.tblPr
+            for old_b in tblPr.findall(qn('w:tblBorders')):
+                tblPr.remove(old_b)
+            tblPr.append(parse_xml(
+                '<w:tblBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '</w:tblBorders>'
+            ))
+            for tr in tbl._tbl.tr_lst:
+                for tc in tr.tc_lst:
+                    tcPr = tc.get_or_add_tcPr()
+                    for old_cb in tcPr.findall(qn('w:tcBorders')):
+                        tcPr.remove(old_cb)
+                    tcPr.append(parse_xml(
+                        '<w:tcBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                        '<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                        '<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                        '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                        '<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                        '</w:tcBorders>'
+                    ))
+            fixed_tables += 1
+        doc.save(out_path)
+        return f"✅ Đã kẻ viền liền nét 100% cho {fixed_tables} bảng → {os.path.basename(out_path)}"
+    except Exception as e:
+        return f"❌ Lỗi khi kẻ viền bảng: {e}"
+
+
+def _fix_decimal_commas(docx_path: str, out_path: str) -> str:
+    """Chuẩn hóa dấu chấm thập phân (3.5 → 3,5) trên text run chuẩn Việt Nam, bảo toàn 100% OLE."""
+    try:
+        import docx
+        doc = docx.Document(docx_path)
+        pat = re.compile(r'(?<![\w.])(\d+)\.(\d+)(?![\w.])')
+        replaced = 0
+
+        def _fix_para(p):
+            nonlocal replaced
+            for run in p.runs:
+                if run.text and '.' in run.text:
+                    new_txt, n = pat.subn(r'\1,\2', run.text)
+                    if n > 0:
+                        run.text = new_txt
+                        replaced += n
+
+        for p in doc.paragraphs:
+            _fix_para(p)
+        for tbl in doc.tables:
+            for row in tbl.rows:
+                for cell in row.cells:
+                    for p in cell.paragraphs:
+                        _fix_para(p)
+        doc.save(out_path)
+        return f"✅ Đã chuẩn hóa {replaced} số thập phân sang dấu phẩy → {os.path.basename(out_path)}"
+    except Exception as e:
+        return f"❌ Lỗi khi chuẩn hóa dấu thập phân: {e}"
+
+
+def _fix_standardize_yccd(matrix_path: str, matrix_out: str, data: ExamData) -> str:
+    """
+    Chuẩn hóa câu chữ Yêu cầu cần đạt (YCCĐ) trong bảng Bản đặc tả
+    theo nguyên văn gần nhất từ Chương trình GDPT 2018.
+    """
+    try:
+        import docx
+        from docx.shared import Pt
+
+        if not matrix_path or not os.path.exists(matrix_path):
+            return "⚠️ Không tìm thấy file Ma trận/Bản đặc tả đầu vào để chuẩn hóa YCCĐ."
+
+        audit = getattr(data, "spec_audit", {}) or {}
+        spec_rows = audit.get("rows", [])
+        targets = [
+            sr for sr in spec_rows
+            if getattr(sr, "safe_autofix", False) and sr.matched_yccd
+        ]
+        if not targets:
+            shutil.copy2(matrix_path, matrix_out)
+            return "ℹ️ Các dòng YCCĐ Bản đặc tả đã đạt chuẩn hoặc chưa có bản đối chiếu thay thế."
+
+        doc = docx.Document(matrix_path)
+        replaced = 0
+        for tbl in doc.tables:
+            if len(tbl.rows) < 4:
+                continue
+            hdr_blob = " ".join(
+                c.text.strip().lower() for r in tbl.rows[:3] for c in r.cells
+            )
+            if "yêu cầu cần đạt" not in hdr_blob and "yccđ" not in hdr_blob:
+                continue
+
+            col_yccd = None
+            for c in range(len(tbl.columns)):
+                col_txt = " ".join(
+                    tbl.rows[r].cells[c].text.strip().lower()
+                    for r in range(min(3, len(tbl.rows)))
+                )
+                if "yêu cầu cần đạt" in col_txt or "yccđ" in col_txt:
+                    col_yccd = c
+                    break
+            if col_yccd is None:
+                continue
+
+            for row in tbl.rows[1:]:
+                cell = row.cells[col_yccd]
+                cur_txt = cell.text.strip()
+                for sr in targets:
+                    if sr.spec_yccd and sr.spec_yccd.strip() == cur_txt:
+                        cell.text = ""
+                        p = cell.paragraphs[0]
+                        run = p.add_run(f"- {sr.matched_yccd}")
+                        run.font.name = "Times New Roman"
+                        run.font.size = Pt(11)
+                        replaced += 1
+                        break
+            break
+
+        doc.save(matrix_out)
+        if replaced > 0:
+            return f"✅ Đã chuẩn hóa {replaced} dòng YCCĐ theo CT GDPT 2018 → {os.path.basename(matrix_out)}"
+        return "ℹ️ Không có dòng YCCĐ nào cần ghi đè thêm."
+    except Exception as e:
+        return f"❌ Lỗi khi chuẩn hóa YCCĐ: {e}"
+
+
 def run_auto_fix(
     approved_items: list,       # [FindingItem] đã được GV phê duyệt
     data: ExamData,
     exam_path: str,
     rubric_path: str,
-    output_dir: str
+    output_dir: str,
+    matrix_path: str = "",
 ) -> dict:
     """
     Thực thi auto-fix cho các FindingItem được phê duyệt.
@@ -218,6 +364,11 @@ def run_auto_fix(
     rubric_base = os.path.splitext(os.path.basename(rubric_path))[0]
     exam_out    = os.path.join(output_dir, exam_base   + "_FIXED.docx")
     rubric_out  = os.path.join(output_dir, rubric_base + "_FIXED.docx")
+    matrix_out  = ""
+    if matrix_path and os.path.exists(matrix_path):
+        matrix_base = os.path.splitext(os.path.basename(matrix_path))[0]
+        matrix_out  = os.path.join(output_dir, matrix_base + "_FIXED.docx")
+        shutil.copy2(matrix_path, matrix_out)
 
     # Copy file gốc làm nền để sửa
     shutil.copy2(exam_path,   exam_out)
@@ -243,6 +394,25 @@ def run_auto_fix(
             res = _fix_add_rubric_note(rubric_out, rubric_out)
             results.append(f"**[{code}]** {res}")
 
+        elif code == "H02":   # Chuẩn hóa YCCĐ Bản đặc tả theo CT GDPT 2018
+            if matrix_out:
+                res = _fix_standardize_yccd(matrix_out, matrix_out, data)
+            else:
+                res = "⚠️ Chưa truyền đường dẫn file Ma trận/Bản đặc tả (matrix_path) để xuất bản sửa."
+            results.append(f"**[{code}]** {res}")
+
+        elif code == "E05":   # Kẻ lại viền bảng liền nét 100%
+            b_iss = getattr(data, "border_issues", {}) or {}
+            if b_iss.get("matrix", 0) > 0 and matrix_out:
+                results.append(f"**[E05 – Ma trận]** {_fix_table_borders(matrix_out, matrix_out)}")
+            if b_iss.get("exam", 0) > 0:
+                results.append(f"**[E05 – Đề thi]** {_fix_table_borders(exam_out, exam_out)}")
+            if b_iss.get("rubric", 0) > 0:
+                results.append(f"**[E05 – HDC]** {_fix_table_borders(rubric_out, rubric_out)}")
+
+        elif code == "E07":   # Chuẩn hóa dấu phẩy thập phân chuẩn Việt Nam
+            results.append(f"**[E07 – Đề thi]** {_fix_decimal_commas(exam_out, exam_out)}")
+
         elif code in ("E03", "E04"):   # Chuẩn hóa cỡ chữ & phân số MathType
             # Chỉ chạy một lần cho mỗi file dù cả E03 lẫn E04 cùng được duyệt
             if not _mathtype_exam_fixed:
@@ -260,6 +430,7 @@ def run_auto_fix(
     return {
         "exam_fixed":   exam_out,
         "rubric_fixed": rubric_out,
+        "matrix_fixed": matrix_out,
         "results":      results,
         "summary":      f"Đã xử lý {len(approved_items)} hạng mục auto-fix. "
                         f"File đã sửa lưu tại: {output_dir}"

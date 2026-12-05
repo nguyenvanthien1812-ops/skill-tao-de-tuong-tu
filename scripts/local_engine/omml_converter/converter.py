@@ -22,6 +22,16 @@ from .mtef import make_equation_native
 from .ole import make_ole
 from .omml_to_mathml import omml_to_mathml
 
+try:
+    import os as _os, sys as _sys
+    _cur_p = _os.path.dirname(_os.path.abspath(__file__))
+    _local_engine_p = _os.path.dirname(_cur_p)
+    if _local_engine_p not in _sys.path:
+        _sys.path.insert(0, _local_engine_p)
+    from mathtype_ole_builder import make_mathtype_ole
+except Exception:
+    make_mathtype_ole = None
+
 logger = logging.getLogger(__name__)
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
@@ -102,7 +112,7 @@ def _make_ole_xml(
           <w:r>
             <w:object ...>
               <v:shape ... o:ole=""/>
-              <o:OLEObject ProgID="Equation.DSMT6" ... r:id="..."/>
+              <o:OLEObject ProgID="Equation.DSMT4" ... r:id="..."/>
             </w:object>
           </w:r>
         </mc:Choice>
@@ -141,7 +151,7 @@ def _make_ole_xml(
 
     oleobj = etree.SubElement(wobj, _o("OLEObject"))
     oleobj.set("Type", "Embed")
-    oleobj.set("ProgID", "Equation.DSMT6")
+    oleobj.set("ProgID", "Equation.DSMT4")
     oleobj.set("ShapeID", shape_id)
     oleobj.set("DrawAspect", "Content")
     oleobj.set("ObjectID", obj_id)
@@ -275,8 +285,14 @@ def convert(input_path: str, output_path: str) -> ConversionSummary:
             # 3. MTEF → Equation Native stream
             native_stream = make_equation_native(eq_bytes)
 
-            # 4. Equation Native stream → OLE compound file
-            ole_bin = make_ole(native_stream)
+            # 4. Equation Native stream → OLE compound file (ưu tiên 4-stream make_mathtype_ole chuẩn)
+            if make_mathtype_ole is not None:
+                try:
+                    ole_bin = make_mathtype_ole(native_stream)
+                except Exception:
+                    ole_bin = make_ole(native_stream)
+            else:
+                ole_bin = make_ole(native_stream)
 
             # 5. Store .bin in docx embeddings
             bin_name = f"word/embeddings/oleObject{ole_index}.bin"

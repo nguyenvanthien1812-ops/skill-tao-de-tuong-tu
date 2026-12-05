@@ -1,11 +1,16 @@
 {
   "name": "tao-de-toan-tuong-tu",
-  "version": "6.6.2",
-  "release_date": "2026-11-06",
-  "description": "Siêu Skill Toàn Năng GDPT 2018 (8-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp (đa ngữ cảnh & phân nhánh dạng con mọi môn học) + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE 100% Offline + Tạo đề & thẩm định 44 tiêu chí + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Video Veo 3 + Video Tương Tác E-Learning.",
+  "version": "6.7.0",
+  "release_date": "2026-11-22",
+  "description": "Siêu Skill Toàn Năng GDPT 2018 (8-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp (đa ngữ cảnh & phân nhánh dạng con mọi môn học) + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE 100% Offline + Tạo đề & thẩm định 45 tiêu chí (8 nhóm A–H, đối chiếu YCCĐ CT GDPT 2018) + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline (Nhân bản giọng Thầy/Cô + 25 giọng 3 miền + Nghe thử trực tiếp trong chat) + Video Veo 3 + Video Tương Tác E-Learning.",
   "author": "Antigravity Assistant & Thầy Cô Giáo",
   "github_repo": "nguyenvanthien1812-ops/skill-tao-de-tuong-tu",
   "changelog": {
+    "6.7.0": [
+      "TÍCH HỢP CIT VOICE STUDIO OFFLINE 100% + CÁCH 3 TỰ ĐỘNG ĐÁNH THỨC KHI CẦN (scripts/cit_voice_bridge.py & scripts/long_tieng_pptx.py): Tự động đánh thức CIT Voice Studio chạy ngầm khi lồng tiếng slide/video, hỗ trợ Giọng Nhân Bản của chính Thầy/Cô (thu âm 5-8s) + 25 giọng phát thanh viên 3 miền (48 kHz) và tự dự phòng Edge-TTS nếu máy chưa cài CIT.",
+      "NGHE THỬ & CHỌN GIỌNG TRỰC TIẾP TRÊN KHUNG CHAT ANTIGRAVITY (--preview, --preview-batch --gender/--region, --set-default, --open-cit) & PHÒNG NGHE THỬ WEB (CHON_GIONG_DOC.bat): Giáo viên chỉ cần nhắn 'nghe thử 1 số giọng nữ ở miền bắc' hoặc 'nghe thử giọng Trúc Ly' ngay trên chat để nghe thử, lọc giới tính/vùng miền và ghim giọng mặc định.",
+      "CÀI ĐẶT 1-CLICK TỪ GITHUB (CAI_DAT_CIT_VOICE.bat): Tải và cài đặt tự động CIT Voice Studio từ GitHub Releases chính thức mà không làm nặng dung lượng kho mã nguồn."
+    ],
     "6.6.0": [
       "TÍCH HỢP CƠ CHẾ CHÙM ĐỀ SONG SONG ĐỘC LẬP HOÀN TOÀN (NON-OVERLAPPING PARALLEL EXAMS v6.6.0 - scripts/parallel_exam_generator.py & references/thiet_ke_va_kiem_dinh.md): Giải quyết triệt để phản ánh của giáo viên khi tạo từ 2 đến nhiều đề: xóa bỏ hoàn toàn hiện tượng chỉ đảo câu, đảo phương án trả lời hay thay số liệu cơ học.",
       "CHUẨN HÓA 3 CHẾ ĐỘ KHẢO THÍ SƯ PHẠM GDPT 2018: (1) Chế độ 1: Đề song sinh luyện tập (Parametric Twin - đổi số đẹp); (2) Chế độ 2: Trộn bộ 4 mã đề phòng thi (Exam Shuffler - hoán vị trong 1 phòng thi); (3) Chế độ 3: Chùm đề song song độc lập hoàn toàn (Non-overlapping Parallel Exams - 100% khác biệt ngữ cảnh thực tế, hiện tượng khoa học, kênh biểu diễn dữ liệu và phân nhánh dạng bài con độc lập giữa các đề; chỉ số tương đồng liên đề <= 20%).",

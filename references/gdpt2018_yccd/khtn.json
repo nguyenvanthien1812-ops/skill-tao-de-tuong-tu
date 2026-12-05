@@ -1,0 +1,261 @@
+{
+  "_version": "1.0.0",
+  "_subject": "khtn",
+  "_subject_vi": "Khoa học tự nhiên",
+  "_source": "Chương trình GDPT 2018 môn Khoa học tự nhiên (Thông tư 32/2018/TT-BGDĐT)",
+  "grades": {
+    "6": [
+      {
+        "id": "KHTN6-M1",
+        "strand": "Mở đầu & Chất và sự biến đổi của chất",
+        "topic": "Mở đầu KHTN; Các phép đo; Các thể của chất; Oxygen & Không khí; Một số vật liệu/nhiên liệu/lương thực; Hỗn hợp và tách chất",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm Khoa học tự nhiên, quy định an toàn trong phòng thực hành; nhận biết được các dụng cụ đo chiều dài, khối lượng, thời gian, nhiệt độ.",
+            "Nêu được các thể (rắn, lỏng, khí) của chất, thành phần của không khí; nêu được khái niệm chất tinh khiết, hỗn hợp, dung dịch."
+          ],
+          "TH": [
+            "Trình bày được sự chuyển thể của chất (nóng chảy, đông đặc, bay hơi, ngưng tụ, sôi); giải thích được vai trò của oxygen và cách bảo vệ môi trường không khí; phân biệt được hỗn hợp đồng nhất, không đồng nhất."
+          ],
+          "VD": [
+            "Thực hiện được các phép đo đúng kĩ thuật; đề xuất và thực hiện được phương pháp tách chất đơn giản (lọc, cô cạn, chiết) trong thực tiễn."
+          ]
+        },
+        "keywords": ["phòng thực hành", "kính lúp", "kính hiển vi", "ba thể của chất", "chuyển thể", "oxygen", "không khí", "hỗn hợp", "tách chất", "cô cạn", "lọc", "chiết"]
+      },
+      {
+        "id": "KHTN6-S1",
+        "strand": "Vật sống",
+        "topic": "Tế bào; Từ tế bào đến cơ thể; Đa dạng thế giới sống",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm tế bào, chức năng cơ bản và nhận biết được các thành phần chính của tế bào nhân sơ, nhân thực, tế bào động vật, thực vật.",
+            "Nêu được các cấp độ tổ chức trong cơ thể đa bào; nhận biết được 5 giới sinh vật, virus, vi khuẩn, nguyên sinh vật, nấm, thực vật, động vật."
+          ],
+          "TH": [
+            "Phân biệt được tế bào nhân sơ và nhân thực, tế bào thực vật và động vật; trình bày được vai trò và tác hại của virus, vi khuẩn, nấm và vai trò của đa dạng sinh học."
+          ],
+          "VD": [
+            "Xây dựng được khóa lưỡng phân đơn giản phân loại sinh vật; đề xuất được biện pháp phòng chống bệnh do virus, vi khuẩn gây ra và bảo vệ đa dạng sinh học."
+          ]
+        },
+        "keywords": ["tế bào", "nhân sơ", "nhân thực", "lục lạp", "khóa lưỡng phân", "virus", "vi khuẩn", "nguyên sinh vật", "đa dạng sinh học"]
+      },
+      {
+        "id": "KHTN6-N1",
+        "strand": "Năng lượng và sự biến đổi",
+        "topic": "Lực và chuyển động; Năng lượng và cuộc sống",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm lực, lực tiếp xúc và lực không tiếp xúc, lực ma sát, trọng lực; nhận biết được đơn vị đo lực (N) và các dạng năng lượng cơ bản."
+          ],
+          "TH": [
+            "Biểu diễn được lực bằng mũi tên; phân biệt được khối lượng và trọng lượng; giải thích được tác dụng cản trở hoặc thúc đẩy chuyển động của lực ma sát và sự chuyển hóa năng lượng."
+          ],
+          "VD": [
+            "Đề xuất được cách làm tăng/giảm ma sát trong đời sống; giải thích được biện pháp tiết kiệm năng lượng và sử dụng năng lượng tái tạo."
+          ]
+        },
+        "keywords": ["lực", "lực tiếp xúc", "lực ma sát", "trọng lực", "trọng lượng", "năng lượng", "bảo toàn năng lượng", "năng lượng tái tạo"]
+      },
+      {
+        "id": "KHTN6-T1",
+        "strand": "Trái Đất và bầu trời",
+        "topic": "Chuyển động nhìn thấy của Mặt Trời, Mặt Trăng; Hệ Mặt Trời; Ngân Hà",
+        "levels": {
+          "NB": [
+            "Nêu được cấu tạo Hệ Mặt Trời; nhận biết được các hình dạng nhìn thấy của Mặt Trăng trong tuần trăng."
+          ],
+          "TH": [
+            "Giải thích được định tính chuyển động nhìn thấy của Mặt Trời hằng ngày và hiện tượng mọc/lặn do Trái Đất tự quay quanh trục."
+          ],
+          "VD": [
+            "Giải thích được một số hiện tượng tự nhiên liên quan đến Mặt Trăng và Hệ Mặt Trời."
+          ]
+        },
+        "keywords": ["Hệ Mặt Trời", "Mặt Trời", "Mặt Trăng", "tuần trăng", "Ngân Hà"]
+      }
+    ],
+    "7": [
+      {
+        "id": "KHTN7-C1",
+        "strand": "Chất và sự biến đổi của chất",
+        "topic": "Nguyên tử; Nguyên tố hóa học; Sơ lược bảng tuần hoàn; Phân tử & Liên kết hóa học",
+        "levels": {
+          "NB": [
+            "Trình bày được mô hình nguyên tử Rutherford – Bohr; nêu được khối lượng nguyên tử theo đơn vị amu; viết được kí hiệu hóa học của 20 nguyên tố đầu tiên.",
+            "Nêu được nguyên tắc sắp xếp bảng tuần hoàn (chu kì, nhóm); nêu được khái niệm phân tử, đơn chất, hợp chất, hóa trị."
+          ],
+          "TH": [
+            "Xác định được số hạt p, n, e; phân loại được kim loại, phi kim, khí hiếm trên bảng tuần hoàn; mô tả được sự hình thành liên kết ion và liên kết cộng hóa trị; lập được công thức hóa học dựa vào quy tắc hóa trị và phần trăm nguyên tố."
+          ],
+          "VD": [
+            "Vận dụng hóa trị và công thức hóa học để tính phần trăm khối lượng nguyên tố trong hợp chất và giải thích tính chất một số chất quen thuộc."
+          ]
+        },
+        "keywords": ["nguyên tử", "amu", "proton", "neutron", "electron", "nguyên tố hóa học", "bảng tuần hoàn", "liên kết ion", "cộng hóa trị", "hóa trị"]
+      },
+      {
+        "id": "KHTN7-N1",
+        "strand": "Năng lượng và sự biến đổi",
+        "topic": "Tốc độ; Âm thanh; Ánh sáng; Từ",
+        "levels": {
+          "NB": [
+            "Nêu được ý nghĩa vật lí của tốc độ và đơn vị đo (m/s, km/h); nêu được nguồn âm, biên độ, tần số, độ to, độ cao của âm; nêu được định luật phản xạ ánh sáng; nhận biết được nam châm, từ trường, đường sức từ."
+          ],
+          "TH": [
+            "Tính được tốc độ v = s/t, đọc và vẽ được đồ thị quãng đường – thời gian; giải thích được sự truyền âm và chống ô nhiễm tiếng ồn; vẽ được tia phản xạ và giải thích ảnh tạo bởi gương phẳng; mô tả được từ trường Trái Đất."
+          ],
+          "VD": [
+            "Vận dụng công thức tốc độ giải bài toán an toàn giao thông (khoảng cách an toàn); chế tạo được nam châm điện đơn giản và giải thích ứng dụng trong đời sống."
+          ]
+        },
+        "keywords": ["tốc độ", "đồ thị quãng đường thời gian", "âm thanh", "tần số", "biên độ", "phản xạ ánh sáng", "gương phẳng", "từ trường", "nam châm điện"]
+      },
+      {
+        "id": "KHTN7-S1",
+        "strand": "Vật sống",
+        "topic": "Trao đổi chất và chuyển hóa năng lượng; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật",
+        "levels": {
+          "NB": [
+            "Phát biểu được khái niệm trao đổi chất và chuyển hóa năng lượng, quang hợp, hô hấp tế bào; nêu được khái niệm cảm ứng, tập tính, sinh trưởng, phát triển, sinh sản vô tính và hữu tính."
+          ],
+          "TH": [
+            "Viết được phương trình quang hợp và hô hấp tế bào dạng chữ; giải thích được vai trò của nước, chất khoáng và con đường vận chuyển nước, muối khoáng trong cây; giải thích được cơ chế điều hòa đóng mở khí khổng và thụ phấn, thụ tinh."
+          ],
+          "VD": [
+            "Vận dụng kiến thức trao đổi chất, quang hợp, sinh sản vô tính (giâm, chiết, ghép) vào trồng trọt, chăm sóc cây trồng và sức khỏe con người."
+          ]
+        },
+        "keywords": ["quang hợp", "hô hấp tế bào", "khí khổng", "mạch gỗ", "mạch rây", "cảm ứng", "tập tính", "sinh trưởng", "sinh sản vô tính", "thụ phấn"]
+      }
+    ],
+    "8": [
+      {
+        "id": "KHTN8-C1",
+        "strand": "Chất và sự biến đổi của chất",
+        "topic": "Biến đổi vật lí & hóa học; Phản ứng hóa học; Mol & Tỉ khối; Dung dịch & Nồng độ; Tốc độ phản ứng; Acid – Base – Oxide – Muối – pH – Phân bón",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm biến đổi vật lí, biến đổi hóa học, phản ứng hóa học, định luật bảo toàn khối lượng; nêu được khái niệm mol, khối lượng mol, thể tích mol chất khí ở ĐKC (24,79 L/mol), độ tan, nồng độ phần trăm, nồng độ mol.",
+            "Nêu được khái niệm acid, base, oxide, muối, thang pH (0–14) và các loại phân bón hóa học thường dùng (đạm, lân, kali)."
+          ],
+          "TH": [
+            "Lập được phương trình hóa học; tính được số mol, tỉ khối chất khí, nồng độ dung dịch C% và CM, hiệu suất phản ứng; giải thích được các yếu tố ảnh hưởng đến tốc độ phản ứng; viết được PTHH minh họa tính chất hóa học của acid, base, oxide, muối."
+          ],
+          "VD": [
+            "Vận dụng định luật bảo toàn khối lượng và phương trình hóa học để tính lượng chất tham gia, sản phẩm (có hiệu suất); vận dụng kiến thức về pH, acid, base, muối và phân bón giải quyết vấn đề thực tiễn (cải tạo đất chua, trung hòa acid, bảo quản phân bón)."
+          ]
+        },
+        "keywords": ["biến đổi hóa học", "bảo toàn khối lượng", "mol", "24,79", "ĐKC", "nồng độ phần trăm", "nồng độ mol", "tốc độ phản ứng", "acid", "base", "pH", "oxide", "muối", "phân bón"]
+      },
+      {
+        "id": "KHTN8-N1",
+        "strand": "Năng lượng và sự biến đổi",
+        "topic": "Khối lượng riêng & Áp suất; Tác dụng làm quay (Moment lực) & Đòn bẩy; Điện; Nhiệt",
+        "levels": {
+          "NB": [
+            "Nêu được định nghĩa khối lượng riêng, áp suất, áp suất chất lỏng, áp suất khí quyển, lực đẩy Archimedes; nêu được moment lực; nhận biết được sự nhiễm điện do cọ xát, dòng điện, các tác dụng của dòng điện và các hình thức truyền nhiệt (dẫn nhiệt, đối lưu, bức xạ nhiệt)."
+          ],
+          "TH": [
+            "Tính được khối lượng riêng D = m/V, áp suất p = F/S, lực đẩy Archimedes FA = d.V; giải thích được điều kiện vật nổi/chìm, quy tắc đòn bẩy; vẽ được sơ đồ mạch điện đơn giản, đọc được số chỉ ampe kế/vôn kế; phân biệt được chất dẫn nhiệt tốt/kém."
+          ],
+          "VD": [
+            "Vận dụng công thức khối lượng riêng, áp suất, đòn bẩy và hiểu biết về điện – nhiệt để giải thích và thiết kế giải pháp an toàn trong đời sống (an toàn điện, giữ nhiệt, dùng đòn bẩy)."
+          ]
+        },
+        "keywords": ["khối lượng riêng", "áp suất", "Archimedes", "moment lực", "đòn bẩy", "nhiễm điện", "mạch điện", "ampe kế", "vôn kế", "truyền nhiệt", "nở vì nhiệt"]
+      },
+      {
+        "id": "KHTN8-S1",
+        "strand": "Vật sống",
+        "topic": "Sinh học cơ thể người (Vận động, Tiêu hóa, Tuần hoàn, Hô hấp, Bài tiết, Thần kinh, Nội tiết, Da, Sinh sản); Sinh thái học (Quần thể, Quần xã, Hệ sinh thái, Sinh quyển)",
+        "levels": {
+          "NB": [
+            "Nêu được tên, cấu tạo và chức năng chính của các hệ cơ quan trong cơ thể người (vận động, tiêu hóa, tuần hoàn, hô hấp, bài tiết, thần kinh, giác quan, nội tiết, da, sinh sản); nhận biết được khái niệm môi trường sống, nhân tố sinh thái, quần thể, quần xã, hệ sinh thái, chuỗi và lưới thức ăn."
+          ],
+          "TH": [
+            "Trình bày được cơ chế tiêu hóa, trao đổi khí, lưu thông máu, phản xạ, điều hòa thân nhiệt và truyền máu theo nhóm máu ABO; giải thích được mối quan hệ dinh dưỡng trong chuỗi/lưới thức ăn và cân bằng tự nhiên."
+          ],
+          "VD": [
+            "Vận dụng kiến thức sơ cứu gãy xương, hô hấp nhân tạo, dinh dưỡng hợp lí, phòng chống bệnh học đường và bảo vệ hệ sinh thái vào thực tiễn."
+          ]
+        },
+        "keywords": ["hệ vận động", "tiêu hóa", "tuần hoàn", "nhóm máu", "hô hấp", "bài tiết", "thần kinh", "nội tiết", "quần thể", "quần xã", "hệ sinh thái", "chuỗi thức ăn"]
+      }
+    ],
+    "9": [
+      {
+        "id": "KHTN9-N1",
+        "strand": "Năng lượng và sự biến đổi",
+        "topic": "Cơ năng – Công – Công suất; Quang học (Khúc xạ, Phản xạ toàn phần, Lăng kính, Thấu kính); Điện học (Định luật Ohm, Đoạn mạch nối tiếp/song song, Công & Công suất điện); Cảm ứng điện từ",
+        "levels": {
+          "NB": [
+            "Nêu được biểu thức động năng, thế năng, cơ năng, công cơ học, công suất; phát biểu được định luật khúc xạ ánh sáng, hiện tượng phản xạ toàn phần, tán sắc ánh sáng; phát biểu được định luật Ohm và công thức điện trở, công suất điện, dòng điện xoay chiều."
+          ],
+          "TH": [
+            "Tính được động năng, thế năng, công, công suất; vẽ được ảnh của vật tạo bởi thấu kính hội tụ/phân kì và xác định được tính chất ảnh; tính được điện trở tương đương, cường độ dòng điện, hiệu điện thế và công suất tiêu thụ của đoạn mạch nối tiếp/song song; giải thích được hiện tượng cảm ứng điện từ."
+          ],
+          "VD": [
+            "Vận dụng định luật bảo toàn cơ năng, kiến thức thấu kính (kính lúp, tật của mắt) và mạch điện (tiết kiệm điện năng, hóa đơn tiền điện) để giải quyết bài toán tổng hợp thực tiễn."
+          ]
+        },
+        "keywords": ["động năng", "thế năng", "cơ năng", "công cơ học", "công suất", "khúc xạ", "phản xạ toàn phần", "lăng kính", "thấu kính", "định luật Ohm", "điện trở", "công suất điện", "cảm ứng điện từ", "dòng điện xoay chiều"]
+      },
+      {
+        "id": "KHTN9-C1",
+        "strand": "Chất và sự biến đổi của chất",
+        "topic": "Kim loại – Phi kim – Dãy hoạt động hóa học; Hydrocarbon (Alkane, Alkene); Nhiên liệu; Ethylic alcohol & Acetic acid; Lipid – Carbohydrate – Protein – Polymer; Khai thác tài nguyên vỏ Trái Đất",
+        "levels": {
+          "NB": [
+            "Nêu được tính chất vật lí, hóa học chung của kim loại, dãy hoạt động hóa học của kim loại, sự khác biệt giữa kim loại và phi kim; nêu được khái niệm hợp chất hữu cơ, alkane, alkene, ethylic alcohol, acetic acid, lipid, carbohydrate (glucose, saccharose, tinh bột, cellulose), protein, polymer."
+          ],
+          "TH": [
+            "Viết được công thức cấu tạo thu gọn và PTHH minh họa tính chất của kim loại, methane, ethylene, ethylic alcohol, acetic acid, phản ứng ester hóa, xà phòng hóa và lên men; giải thích được ý nghĩa dãy hoạt động hóa học và quy trình sản xuất gang, thép, nhôm."
+          ],
+          "VD": [
+            "Vận dụng viết PTHH, bảo toàn và độ rượu để giải quyết bài toán hóa học vô cơ – hữu cơ thực tiễn (độ cồn, nồng độ giấm ăn, lên men glucose, tách/tinh chế kim loại, bảo vệ môi trường)."
+          ]
+        },
+        "keywords": ["dãy hoạt động hóa học", "hợp chất hữu cơ", "alkane", "alkene", "methane", "ethylene", "ethylic alcohol", "acetic acid", "ester", "glucose", "tinh bột", "protein", "polymer", "vỏ Trái Đất"]
+      },
+      {
+        "id": "KHTN9-S1",
+        "strand": "Vật sống",
+        "topic": "Di truyền học Mendel; Nucleic acid (DNA, RNA) & Gene; Đột biến; Di truyền nhiễm sắc thể (Nguyên phân, Giảm phân, Giới tính); Di truyền học người; Tiến hóa",
+        "levels": {
+          "NB": [
+            "Nêu được khái niệm di truyền, biến dị, các quy luật di truyền của Mendel (phân li, phân li độc lập); nêu được cấu trúc hóa học và chức năng của DNA, RNA, protein, đột biến gene và đột biến nhiễm sắc thể."
+          ],
+          "TH": [
+            "Viết được sơ đồ lai một cặp và hai cặp tính trạng của Mendel; mô tả được quá trình nhân đôi DNA, phiên mã, dịch mã, nguyên phân, giảm phân và cơ chế xác định giới tính; giải thích được nguyên nhân phát sinh và hậu quả của đột biến."
+          ],
+          "VD": [
+            "Vận dụng quy luật di truyền giải thích các vấn đề di truyền học người (bệnh, tật di truyền, hôn nhân cận huyết), ứng dụng công nghệ gene và cơ chế chọn lọc tự nhiên trong tiến hóa."
+          ]
+        },
+        "keywords": ["Mendel", "allele", "DNA", "RNA", "tái bản", "phiên mã", "dịch mã", "đột biến", "nhiễm sắc thể", "nguyên phân", "giảm phân", "tiến hóa", "chọn lọc tự nhiên"]
+      }
+    ]
+  },
+  "removed_or_shifted_from_2006": [
+    {
+      "grade": 8,
+      "topic": "Điều kiện tiêu chuẩn 22,4 L/mol",
+      "patterns": ["22,4", "22.4", "điều kiện tiêu chuẩn"],
+      "reason": "CT GDPT 2018 dùng Điều kiện chuẩn (ĐKC: 25°C, 1 bar) với thể tích mol chất khí = 24,79 L/mol"
+    },
+    {
+      "grade": 8,
+      "topic": "Danh pháp tiếng Việt cũ (Axit / Bazơ / Oxit)",
+      "patterns": ["axit ", "bazơ", "oxit", "hiđroxit", "sunfat", "clorua"],
+      "reason": "CT GDPT 2018 dùng danh pháp IUPAC tiếng Anh (Acid, Base, Oxide, Hydroxide, Sulfate, Chloride...)"
+    },
+    {
+      "grade": 9,
+      "topic": "Công thức thấu kính đại số 1/f = 1/d + 1/d'",
+      "patterns": ["1/f = 1/d", "công thức thấu kính"],
+      "reason": "CT GDPT 2018 ở KHTN 9 chủ yếu dựng ảnh hình học và tính theo tam giác đồng dạng"
+    }
+  ]
+}

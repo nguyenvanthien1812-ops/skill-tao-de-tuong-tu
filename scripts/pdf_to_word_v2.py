@@ -25,9 +25,6 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 # ── CẤU HÌNH ──────────────────────────────────────────────────
-PDF_PATH   = r"D:\Co-Trang\KHBD HÓA HỌC 11\67-77.pdf"
-OUT_DIR    = r"D:\Co-Trang\KHBD HÓA HỌC 11"
-BASENAME   = "67-77_v2"
 API_OLE    = "https://latex2mathtypeweb.onrender.com/api/convert-docx"
 API_IMG2LA = "https://mathtype-latex-api.onrender.com/v1/img2latex"
 
@@ -35,6 +32,14 @@ RENDER_DPI = 300          # DPI render trang → đủ sắc nét khi in A4
 MAX_IMG_CM = 15.0         # Chiều rộng tối đa hình trong Word (cm)
 TABLE_AS_IMAGE = True     # True = bảng → ảnh 300DPI (không lệch)
                           # False = bảng → Word Table (có thể lệch nhưng edit được)
+
+_scripts_dir = os.path.dirname(os.path.abspath(__file__))
+if _scripts_dir not in sys.path:
+    sys.path.insert(0, _scripts_dir)
+try:
+    from license_manager import require_valid_license
+except ImportError:
+    require_valid_license = None
 
 # ── TIỆN ÍCH ─────────────────────────────────────────────────
 
@@ -355,30 +360,46 @@ def convert_pdf_to_word(
     size_kb = raw_path.stat().st_size // 1024
     print(f"\n✅ Đã lưu Word thô: {raw_path.name} ({size_kb} KB)")
 
-    # Gửi lên Backend MathType OLE server
+    # Chuyển đổi công thức sang MathType OLE (Ưu tiên Local Engine 100% Offline)
     ole_path = out_d / f"{basename}_MATHTYPE_OLE.docx"
     eq_path  = out_d / f"{basename}_WORD_EQ.docx"
-    print(f"\n🚀 Đang kết nối Backend MathType OLE Server...")
+    print(f"\n🚀 Đang chuyển đổi sang MathType OLE (Ưu tiên Local Engine 100% Offline)...")
 
     ole_success = False
     try:
-        with open(raw_path, 'rb') as f:
-            resp = requests.post(
-                api_ole,
-                files={"file": (raw_path.name, f,
-                       "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
-                timeout=240
-            )
-        if resp.status_code == 200 and len(resp.content) > 5000:
-            ole_path.write_bytes(resp.content)
-            print(f"✅ MathType OLE thành công: {ole_path.name} ({len(resp.content)//1024} KB)")
-            ole_success = True
+        try:
+            from docx_math_builder import convert_to_mathtype_ole
+        except ImportError:
+            from .docx_math_builder import convert_to_mathtype_ole
+        ole_success = convert_to_mathtype_ole(str(raw_path), str(ole_path), api_url=api_ole, timeout=240)
+        if ole_success and ole_path.exists():
+            print(f"✅ MathType OLE thành công (Local Engine): {ole_path.name} ({ole_path.stat().st_size//1024} KB)")
         else:
-            print(f"⚠️ Backend trả về mã {resp.status_code} — Tạo bản Word Equation dự phòng")
-            shutil.copy(raw_path, str(eq_path))
+            ole_success = False
     except Exception as e:
-        print(f"⚠️ Lỗi kết nối Backend MathType: {e}")
-        shutil.copy(raw_path, str(eq_path))
+        print(f"⚠️ Thử Local Engine gặp sự cố: {e}")
+        ole_success = False
+
+    if not ole_success:
+        print(f"[*] Fallback sang Backend MathType OLE Server...")
+        try:
+            with open(raw_path, 'rb') as f:
+                resp = requests.post(
+                    api_ole,
+                    files={"file": (raw_path.name, f,
+                           "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+                    timeout=240
+                )
+            if resp.status_code == 200 and len(resp.content) > 5000:
+                ole_path.write_bytes(resp.content)
+                print(f"✅ Backend MathType OLE thành công: {ole_path.name} ({len(resp.content)//1024} KB)")
+                ole_success = True
+            else:
+                print(f"⚠️ Backend trả về mã {resp.status_code} — Tạo bản Word Equation dự phòng")
+                shutil.copy(raw_path, str(eq_path))
+        except Exception as e:
+            print(f"⚠️ Lỗi kết nối Backend MathType: {e}")
+            shutil.copy(raw_path, str(eq_path))
 
     return {
         "success": True,
@@ -396,8 +417,8 @@ def main():
         pdf_path = sys.argv[1]
         out_dir  = sys.argv[2] if len(sys.argv) >= 3 else str(pathlib.Path(pdf_path).parent)
     else:
-        pdf_path = PDF_PATH
-        out_dir  = OUT_DIR
+        print("Sử dụng: python pdf_to_word_v2.py <duong_dan_file_pdf> [thu_muc_xuat]")
+        sys.exit(1)
 
     res = convert_pdf_to_word(pdf_path, out_dir)
     print("\n" + "=" * 50)

@@ -15,7 +15,7 @@ exam_reviewer_cli.py  —  BỘ CÔNG CỤ THẨM ĐỊNH ĐỀ KIỂM TRA TOÁN
 
 Hệ thống sẽ:
   1. Đọc và phân tích 3 file
-  2. Chạy toàn bộ 42 tiêu chí kiểm tra
+  2. Chạy trọn bộ 45 tiêu chí kiểm tra (8 nhóm A–H, 100% có code kiểm tra + tự thích ứng N/A)
   3. Xuất Biên bản thẩm định Word + Dashboard Excel
   4. Trình Kế hoạch sửa chữa trong terminal
   5. Hỏi GV có muốn Auto-fix không → nếu đồng ý, sửa file và lưu bản FIXED
@@ -64,24 +64,27 @@ from tham_dinh.auto_fixer       import run_auto_fix, parse_approved_items
 
 BANNER = """
 ╔══════════════════════════════════════════════════════════════════╗
-║      BỘ CÔNG CỤ THẨM ĐỊNH ĐỀ KIỂM TRA MÔN TOÁN (GDPT 2018)   ║
-║      Phiên bản 1.0 | Ưu tiên môn Toán THCS lớp 6–9             ║
+║      BỘ CÔNG CỤ THẨM ĐỊNH ĐỀ KIỂM TRA ĐA MÔN (GDPT 2018)        ║
+║      Đối chiếu YCCĐ CT GDPT 2018 • Toán, KHTN, Lý, Hóa, Sinh... ║
 ╚══════════════════════════════════════════════════════════════════╝
 """
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Thẩm định đề kiểm tra Toán chuẩn GDPT 2018"
+        description="Thẩm định đề kiểm tra & đối chiếu YCCĐ Bản đặc tả chuẩn CT GDPT 2018"
     )
-    parser.add_argument('--matrix',  required=True,  help='Đường dẫn file Ma trận & Bản đặc tả (.docx)')
-    parser.add_argument('--exam',    required=True,  help='Đường dẫn file Đề thi học sinh (.docx)')
-    parser.add_argument('--rubric',  required=True,  help='Đường dẫn file Hướng dẫn chấm (.docx)')
-    parser.add_argument('--output',  default='',     help='Thư mục lưu báo cáo đầu ra')
-    parser.add_argument('--grade',   default='8',    help='Khối lớp (6/7/8/9/10/11/12), mặc định 8')
-    parser.add_argument('--school',  default='',     help='Tên trường (tuỳ chọn)')
-    parser.add_argument('--teacher', default='',     help='Tên giáo viên ra đề (tuỳ chọn)')
-    parser.add_argument('--no-fix',  action='store_true', help='Bỏ qua bước hỏi Auto-fix')
+    parser.add_argument('--matrix',     required=True,  help='Đường dẫn file Ma trận & Bản đặc tả (.docx)')
+    parser.add_argument('--exam',       required=True,  help='Đường dẫn file Đề thi học sinh (.docx)')
+    parser.add_argument('--rubric',     required=True,  help='Đường dẫn file Hướng dẫn chấm (.docx)')
+    parser.add_argument('--output',     default='',     help='Thư mục lưu báo cáo đầu ra')
+    parser.add_argument('--subject',    default='math', help='Môn học (math/khtn/physics/chemistry/biology/literature/english)')
+    parser.add_argument('--grade',      default='8',    help='Khối lớp (6/7/8/9/10/11/12), mặc định 8')
+    parser.add_argument('--curriculum', default=None,   help='File Chương trình GDPT 2018 môn học (.pdf/.docx) tuỳ chọn')
+    parser.add_argument('--ppct',       default=None,   help='File PPCT/Phụ lục III (.docx/.pdf) để kiểm tra giới hạn bài học')
+    parser.add_argument('--school',     default='',     help='Tên trường (tuỳ chọn)')
+    parser.add_argument('--teacher',    default='',     help='Tên giáo viên ra đề (tuỳ chọn)')
+    parser.add_argument('--no-fix',     action='store_true', help='Bỏ qua bước hỏi Auto-fix')
     args = parser.parse_args()
 
     print(BANNER)
@@ -112,7 +115,13 @@ def main():
     print("=" * 65)
     print("BƯỚC 2: KIỂM TRA BỘ TIÊU CHÍ THẨM ĐỊNH (CHUẨN GDPT 2018)")
     print("=" * 65)
-    rpt = run_all_checks(data)
+    rpt = run_all_checks(
+        data,
+        subject=args.subject,
+        grade=args.grade,
+        curriculum_path=args.curriculum,
+        ppct_path=args.ppct,
+    )
 
     # ── BƯỚC 3: XUẤT BÁO CÁO ─────────────────────────────────────────────────
     print()
@@ -123,7 +132,8 @@ def main():
         rpt, data, output_dir,
         school_name=args.school,
         teacher_name=args.teacher,
-        exam_grade=args.grade
+        exam_grade=args.grade,
+        exam_subject=args.subject,
     )
     print(f"  → Biên bản Word: {report_result['word_path']}")
     print(f"  → Dashboard Excel: {report_result['excel_path']}")
@@ -170,7 +180,8 @@ def main():
                     data=data,
                     exam_path=args.exam,
                     rubric_path=args.rubric,
-                    output_dir=output_dir
+                    output_dir=output_dir,
+                    matrix_path=args.matrix,
                 )
                 print()
                 print("Kết quả Auto-fix:")
@@ -178,8 +189,10 @@ def main():
                     clean_res = res.replace("**", "")
                     print(f"  {clean_res}")
                 print()
-                print(f"  → Đề thi đã sửa: {fix_result['exam_fixed']}")
-                print(f"  → HDC đã sửa:    {fix_result['rubric_fixed']}")
+                print(f"  → Đề thi đã sửa:  {fix_result['exam_fixed']}")
+                print(f"  → HDC đã sửa:     {fix_result['rubric_fixed']}")
+                if fix_result.get('matrix_fixed'):
+                    print(f"  → Đặc tả đã sửa:  {fix_result['matrix_fixed']}")
             else:
                 print("[AutoFix] Không nhận ra lệnh. Bỏ qua bước Auto-fix.")
         else:

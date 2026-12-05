@@ -1,0 +1,713 @@
+{
+  "_version": "1.0.0",
+  "_subject": "math",
+  "_subject_vi": "Toán",
+  "_source": "Chương trình GDPT 2018 môn Toán (Thông tư 32/2018/TT-BGDĐT)",
+  "grades": {
+    "6": [
+      {
+        "id": "TOAN6-S1",
+        "strand": "Số và Đại số",
+        "topic": "Số tự nhiên",
+        "levels": {
+          "NB": [
+            "Nhận biết được tập hợp các số tự nhiên và thứ tự trong tập hợp số tự nhiên.",
+            "Nhận biết được phép tính lũy thừa với số mũ tự nhiên; nhận biết được số nguyên tố, hợp số, ước và bội."
+          ],
+          "TH": [
+            "Thực hiện được các phép tính cộng, trừ, nhân, chia, nâng lên lũy thừa với số mũ tự nhiên; áp dụng thứ tự thực hiện các phép tính.",
+            "Xác định được ƯCLN, BCNN của hai hoặc ba số tự nhiên bằng cách phân tích ra thừa số nguyên tố."
+          ],
+          "VD": [
+            "Vận dụng được kiến thức về chia hết, ƯCLN, BCNN để giải quyết các bài toán thực tiễn (chia nhóm, chia phần, lập lịch chu kì)."
+          ]
+        },
+        "keywords": ["số tự nhiên", "tập hợp", "lũy thừa", "chia hết", "số nguyên tố", "ước chung lớn nhất", "bội chung nhỏ nhất"]
+      },
+      {
+        "id": "TOAN6-S2",
+        "strand": "Số và Đại số",
+        "topic": "Số nguyên",
+        "levels": {
+          "NB": [
+            "Nhận biết được số nguyên âm, tập hợp các số nguyên; biểu diễn được số nguyên trên trục số; nhận biết được số đối và thứ tự trong tập số nguyên."
+          ],
+          "TH": [
+            "Thực hiện được các phép tính cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên; vận dụng tính chất giao hoán, kết hợp, phân phối và quy tắc dấu ngoặc."
+          ],
+          "VD": [
+            "Vận dụng được kiến thức số nguyên để giải quyết bài toán thực tiễn (nhiệt độ, độ cao, công nợ, lợi nhuận)."
+          ]
+        },
+        "keywords": ["số nguyên", "số nguyên âm", "trục số", "số đối", "quy tắc dấu ngoặc", "chia hết trong Z"]
+      },
+      {
+        "id": "TOAN6-S3",
+        "strand": "Số và Đại số",
+        "topic": "Phân số và Số thập phân",
+        "levels": {
+          "NB": [
+            "Nhận biết được phân số với tử số, mẫu số là số nguyên; nhận biết được hai phân số bằng nhau, hỗn số dương, số thập phân âm và số đối của số thập phân."
+          ],
+          "TH": [
+            "So sánh được hai phân số, hai số thập phân; thực hiện được các phép tính với phân số và số thập phân; làm tròn và ước lượng số thập phân."
+          ],
+          "VD": [
+            "Giải quyết được các bài toán thực tiễn về tìm giá trị phân số của một số, tìm một số biết giá trị phân số, tỉ số và tỉ số phần trăm."
+          ]
+        },
+        "keywords": ["phân số", "số thập phân", "hỗn số", "tỉ số phần trăm", "làm tròn số"]
+      },
+      {
+        "id": "TOAN6-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Các hình phẳng trong thực tiễn & Tính đối xứng",
+        "levels": {
+          "NB": [
+            "Nhận dạng được tam giác đều, hình vuông, lục giác đều, hình chữ nhật, hình thoi, hình bình hành, hình thang cân; nhận biết được hình có trục đối xứng và hình có tâm đối xứng."
+          ],
+          "TH": [
+            "Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của các hình phẳng và vẽ được chúng bằng dụng cụ học tập; tính được chu vi và diện tích các hình."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn gắn với tính chu vi, diện tích (lát gạch, rào vườn, cắt ghép hình) và nhận biết tính đối xứng trong tự nhiên, nghệ thuật."
+          ]
+        },
+        "keywords": ["tam giác đều", "lục giác đều", "hình thoi", "hình bình hành", "hình thang cân", "trục đối xứng", "tâm đối xứng", "chu vi", "diện tích"]
+      },
+      {
+        "id": "TOAN6-H2",
+        "strand": "Hình học và Đo lường",
+        "topic": "Các hình hình học cơ bản",
+        "levels": {
+          "NB": [
+            "Nhận biết được điểm, đường thẳng, tia, đoạn thẳng, trung điểm của đoạn thẳng, góc và các loại góc (nhọn, vuông, tù, bẹt)."
+          ],
+          "TH": [
+            "Sử dụng được thước đo độ dài và thước đo góc để vẽ, đo độ dài đoạn thẳng và số đo góc."
+          ],
+          "VD": [
+            "Giải thích được quan hệ điểm nằm giữa, tính chất trung điểm đoạn thẳng trong các bài toán hình học đơn giản."
+          ]
+        },
+        "keywords": ["điểm", "đường thẳng", "tia", "đoạn thẳng", "trung điểm", "góc", "thước đo góc"]
+      },
+      {
+        "id": "TOAN6-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Thu thập, biểu diễn dữ liệu & Xác suất thực nghiệm",
+        "levels": {
+          "NB": [
+            "Nhận biết được dữ liệu và tính hợp lí của dữ liệu; đọc được dữ liệu từ bảng thống kê, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép."
+          ],
+          "TH": [
+            "Biểu diễn được dữ liệu vào bảng, biểu đồ cột, biểu đồ cột kép; tính được xác suất thực nghiệm của một sự kiện trong trò chơi đơn giản."
+          ],
+          "VD": [
+            "Phân tích dữ liệu từ biểu đồ để rút ra nhận xét và giải quyết bài toán thực tiễn."
+          ]
+        },
+        "keywords": ["biểu đồ tranh", "biểu đồ cột", "biểu đồ cột kép", "dữ liệu", "xác suất thực nghiệm"]
+      }
+    ],
+    "7": [
+      {
+        "id": "TOAN7-S1",
+        "strand": "Số và Đại số",
+        "topic": "Số hữu tỉ và Số thực",
+        "levels": {
+          "NB": [
+            "Nhận biết được số hữu tỉ, số đối, thứ tự trên trục số; nhận biết được căn bậc hai số học, số vô tỉ, số thực và giá trị tuyệt đối của số thực."
+          ],
+          "TH": [
+            "Thực hiện được các phép tính cộng, trừ, nhân, chia, lũy thừa với số mũ tự nhiên trong tập hợp số hữu tỉ; áp dụng quy tắc chuyển vế và thứ tự thực hiện phép tính; làm tròn số với độ chính xác cho trước."
+          ],
+          "VD": [
+            "Vận dụng được các tính chất phép tính, lũy thừa và làm tròn số để giải quyết bài toán tính hợp lí, tìm x và bài toán thực tiễn."
+          ]
+        },
+        "keywords": ["số hữu tỉ", "quy tắc chuyển vế", "lũy thừa", "số vô tỉ", "căn bậc hai số học", "số thực", "giá trị tuyệt đối"]
+      },
+      {
+        "id": "TOAN7-S2",
+        "strand": "Số và Đại số",
+        "topic": "Tỉ lệ thức và Đại lượng tỉ lệ",
+        "levels": {
+          "NB": [
+            "Nhận biết được tỉ lệ thức và các tính chất của tỉ lệ thức, dãy tỉ số bằng nhau; nhận biết được đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch."
+          ],
+          "TH": [
+            "Áp dụng được tính chất của dãy tỉ số bằng nhau để tìm các giá trị chưa biết; xác định được hệ số tỉ lệ thuận, tỉ lệ nghịch."
+          ],
+          "VD": [
+            "Giải được các bài toán thực tiễn về đại lượng tỉ lệ thuận, tỉ lệ nghịch (chia thưởng, năng suất, thời gian chuyển động)."
+          ]
+        },
+        "keywords": ["tỉ lệ thức", "dãy tỉ số bằng nhau", "tỉ lệ thuận", "tỉ lệ nghịch"]
+      },
+      {
+        "id": "TOAN7-S3",
+        "strand": "Số và Đại số",
+        "topic": "Biểu thức đại số & Đa thức một biến",
+        "levels": {
+          "NB": [
+            "Nhận biết được biểu thức số, biểu thức đại số, đa thức một biến, bậc, hệ số cao nhất, hệ số tự do và nghiệm của đa thức một biến."
+          ],
+          "TH": [
+            "Tính được giá trị của biểu thức đại số; thực hiện được phép cộng, trừ, nhân, chia đa thức một biến (chia hết và chia có dư)."
+          ],
+          "VD": [
+            "Vận dụng được phép tính đa thức một biến và tìm nghiệm để giải quyết bài toán đại số và bài toán thực tiễn."
+          ]
+        },
+        "keywords": ["biểu thức đại số", "đa thức một biến", "bậc của đa thức", "nghiệm của đa thức", "chia đa thức"]
+      },
+      {
+        "id": "TOAN7-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Hình học trực quan (Hình hộp chữ nhật, Hình lập phương, Lăng trụ đứng)",
+        "levels": {
+          "NB": [
+            "Nhận biết được hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác và các yếu tố đỉnh, cạnh, mặt."
+          ],
+          "TH": [
+            "Tính được diện tích xung quanh và thể tích của hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn gắn với diện tích xung quanh, thể tích (bể nước, hộp quà, mái nhà, sơn tường)."
+          ]
+        },
+        "keywords": ["hình hộp chữ nhật", "hình lập phương", "lăng trụ đứng", "diện tích xung quanh", "thể tích"]
+      },
+      {
+        "id": "TOAN7-H2",
+        "strand": "Hình học và Đo lường",
+        "topic": "Góc và đường thẳng song song; Tam giác bằng nhau",
+        "levels": {
+          "NB": [
+            "Nhận biết được hai góc kề bù, đối đỉnh, tia phân giác của góc; nhận biết được dấu hiệu nhận biết hai đường thẳng song song, tiên đề Euclid; nhận biết được tổng ba góc trong tam giác và các trường hợp bằng nhau của tam giác."
+          ],
+          "TH": [
+            "Giải thích được các tính chất hai đường thẳng song song, tính được số đo góc; chứng minh được hai tam giác bằng nhau, tam giác cân và các đường đồng quy trong tam giác (trung tuyến, phân giác, trung trực, đường cao)."
+          ],
+          "VD": [
+            "Vận dụng được các trường hợp bằng nhau của tam giác, quan hệ giữa góc và cạnh đối diện, bất đẳng thức tam giác để chứng minh hình học tổng hợp."
+          ]
+        },
+        "keywords": ["góc kề bù", "đối đỉnh", "tiên đề Euclid", "song song", "tam giác bằng nhau", "tam giác cân", "đường trung trực", "trọng tâm"]
+      },
+      {
+        "id": "TOAN7-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Biểu đồ hình quạt tròn, Biểu đồ đoạn thẳng & Xác suất biến cố",
+        "levels": {
+          "NB": [
+            "Đọc và mô tả được dữ liệu từ biểu đồ hình quạt tròn và biểu đồ đoạn thẳng; nhận biết được biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên."
+          ],
+          "TH": [
+            "Biểu diễn được dữ liệu vào biểu đồ; tính được xác suất của một biến cố ngẫu nhiên đơn giản trong trò chơi đồng khả năng."
+          ],
+          "VD": [
+            "Phân tích, giải thích thông tin từ biểu đồ quạt tròn/đoạn thẳng và tính xác suất trong tình huống thực tế."
+          ]
+        },
+        "keywords": ["biểu đồ hình quạt tròn", "biểu đồ đoạn thẳng", "biến cố ngẫu nhiên", "xác suất"]
+      }
+    ],
+    "8": [
+      {
+        "id": "TOAN8-S1",
+        "strand": "Số và Đại số",
+        "topic": "Đa thức nhiều biến & Hằng đẳng thức đáng nhớ",
+        "levels": {
+          "NB": [
+            "Nhận biết được đơn thức, đa thức nhiều biến, đơn thức đồng dạng; nhận biết được 7 hằng đẳng thức đáng nhớ."
+          ],
+          "TH": [
+            "Thực hiện được phép cộng, trừ, nhân đa thức nhiều biến, chia đa thức cho đơn thức; vận dụng hằng đẳng thức để khai triển, rút gọn biểu thức."
+          ],
+          "VD": [
+            "Phân tích được đa thức thành nhân tử bằng phương pháp đặt nhân tử chung, dùng hằng đẳng thức, nhóm hạng tử; tìm GTLN/GTNN của biểu thức bậc hai."
+          ]
+        },
+        "keywords": ["đơn thức", "đa thức nhiều biến", "hằng đẳng thức", "phân tích đa thức thành nhân tử"]
+      },
+      {
+        "id": "TOAN8-S2",
+        "strand": "Số và Đại số",
+        "topic": "Phân thức đại số",
+        "levels": {
+          "NB": [
+            "Nhận biết được phân thức đại số, tử thức, mẫu thức, điều kiện xác định và hai phân thức bằng nhau."
+          ],
+          "TH": [
+            "Thực hiện được quy đồng mẫu thức, rút gọn và các phép tính cộng, trừ, nhân, chia phân thức đại số."
+          ],
+          "VD": [
+            "Vận dụng biến đổi biểu thức hữu tỉ để tính giá trị phân thức, tìm giá trị nguyên hoặc giải quyết bài toán thực tiễn."
+          ]
+        },
+        "keywords": ["phân thức đại số", "điều kiện xác định", "rút gọn phân thức", "quy đồng"]
+      },
+      {
+        "id": "TOAN8-S3",
+        "strand": "Số và Đại số",
+        "topic": "Hàm số bậc nhất & Phương trình bậc nhất một ẩn",
+        "levels": {
+          "NB": [
+            "Nhận biết được khái niệm hàm số, tọa độ điểm trên mặt phẳng tọa độ Oxy, hàm số bậc nhất y = ax + b (a ≠ 0), hệ số góc của đường thẳng; nhận biết được phương trình bậc nhất một ẩn."
+          ],
+          "TH": [
+            "Vẽ được đồ thị hàm số bậc nhất y = ax + b; xác định được giao điểm, vị trí tương đối (song song, cắt nhau) của hai đường thẳng; giải được phương trình bậc nhất một ẩn."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn bằng cách lập phương trình bậc nhất một ẩn hoặc mô hình hóa bằng hàm số bậc nhất (giá cước, chuyển động, năng suất)."
+          ]
+        },
+        "keywords": ["hàm số bậc nhất", "hệ số góc", "đồ thị", "phương trình bậc nhất một ẩn", "lập phương trình"]
+      },
+      {
+        "id": "TOAN8-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Hình chóp tam giác đều, Hình chóp tứ giác đều & Định lí Pythagore",
+        "levels": {
+          "NB": [
+            "Nhận biết được hình chóp tam giác đều, hình chóp tứ giác đều; phát biểu được định lí Pythagore và định lí Pythagore đảo."
+          ],
+          "TH": [
+            "Tính được diện tích xung quanh, thể tích của hình chóp tam giác đều và hình chóp tứ giác đều; tính được độ dài cạnh tam giác vuông theo định lí Pythagore."
+          ],
+          "VD": [
+            "Vận dụng định lí Pythagore và công thức hình chóp đều để giải quyết bài toán thực tiễn (chiều cao thang, lều trại, mái chóp)."
+          ]
+        },
+        "keywords": ["hình chóp tam giác đều", "hình chóp tứ giác đều", "định lí Pythagore", "trung đoạn"]
+      },
+      {
+        "id": "TOAN8-H2",
+        "strand": "Hình học và Đo lường",
+        "topic": "Tứ giác, Định lí Thalès & Tam giác đồng dạng",
+        "levels": {
+          "NB": [
+            "Nhận biết được định nghĩa, tính chất và dấu hiệu nhận biết hình thang cân, hình bình hành, hình chữ nhật, hình thoi, hình vuông; nhận biết được đoạn thẳng tỉ lệ, định lí Thalès, đường trung bình và đường phân giác trong tam giác; nhận biết được hai tam giác đồng dạng."
+          ],
+          "TH": [
+            "Chứng minh được các loại tứ giác đặc biệt; tính được độ dài đoạn thẳng bằng định lí Thalès và tính chất đường trung bình, đường phân giác; chứng minh được hai tam giác đồng dạng."
+          ],
+          "VD": [
+            "Vận dụng định lí Thalès và tam giác đồng dạng để đo gián tiếp chiều cao, khoảng cách trong thực tiễn và chứng minh hệ thức hình học."
+          ]
+        },
+        "keywords": ["tứ giác", "hình bình hành", "hình chữ nhật", "hình thoi", "hình vuông", "định lí Thalès", "đường trung bình", "tam giác đồng dạng"]
+      },
+      {
+        "id": "TOAN8-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Phân tích dữ liệu & Xác suất lí thuyết/thực nghiệm",
+        "levels": {
+          "NB": [
+            "Nhận biết được mối liên hệ giữa xác suất thực nghiệm và xác suất của biến cố; lựa chọn được dạng biểu đồ phù hợp để biểu diễn dữ liệu."
+          ],
+          "TH": [
+            "Tính được xác suất của biến cố bằng tỉ số giữa số kết quả thuận lợi và tổng số kết quả có thể."
+          ],
+          "VD": [
+            "Phân tích dữ liệu thống kê và ước lượng xác suất trong các bài toán thực tế."
+          ]
+        },
+        "keywords": ["xác suất của biến cố", "kết quả thuận lợi", "xác suất thực nghiệm", "phân tích dữ liệu"]
+      }
+    ],
+    "9": [
+      {
+        "id": "TOAN9-S1",
+        "strand": "Số và Đại số",
+        "topic": "Phương trình quy về bậc nhất, Hệ hai phương trình bậc nhất hai ẩn & Bất phương trình bậc nhất một ẩn",
+        "levels": {
+          "NB": [
+            "Nhận biết được phương trình tích, phương trình chứa ẩn ở mẫu, phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn; nhận biết được bất đẳng thức và bất phương trình bậc nhất một ẩn."
+          ],
+          "TH": [
+            "Giải được phương trình tích, phương trình chứa ẩn ở mẫu, hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế hoặc cộng đại số; giải được bất phương trình bậc nhất một ẩn."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn bằng cách lập hệ hai phương trình bậc nhất hai ẩn hoặc lập bất phương trình bậc nhất một ẩn."
+          ]
+        },
+        "keywords": ["hệ phương trình bậc nhất hai ẩn", "phương trình tích", "chứa ẩn ở mẫu", "bất đẳng thức", "bất phương trình bậc nhất một ẩn"]
+      },
+      {
+        "id": "TOAN9-S2",
+        "strand": "Số và Đại số",
+        "topic": "Căn bậc hai và Căn bậc ba",
+        "levels": {
+          "NB": [
+            "Nhận biết được khái niệm căn bậc hai, căn thức bậc hai, căn bậc ba, căn thức bậc ba và điều kiện xác định của căn thức bậc hai."
+          ],
+          "TH": [
+            "Thực hiện được các phép biến đổi đơn giản biểu thức chứa căn thức bậc hai (đưa thừa số ra ngoài/vào trong dấu căn, trục căn thức ở mẫu, rút gọn)."
+          ],
+          "VD": [
+            "Vận dụng rút gọn biểu thức chứa căn để giải phương trình, tìm giá trị nguyên, tìm GTLN/GTNN."
+          ]
+        },
+        "keywords": ["căn bậc hai", "căn thức bậc hai", "căn bậc ba", "trục căn thức ở mẫu"]
+      },
+      {
+        "id": "TOAN9-S3",
+        "strand": "Số và Đại số",
+        "topic": "Hàm số y = ax^2, Phương trình bậc hai một ẩn & Định lí Viète",
+        "levels": {
+          "NB": [
+            "Nhận biết được hàm số y = ax^2 (a ≠ 0) và tính chất đối xứng của đồ thị Parabol; nhận biết được phương trình bậc hai một ẩn và công thức nghiệm, định lí Viète."
+          ],
+          "TH": [
+            "Vẽ được đồ thị hàm số y = ax^2; giải được phương trình bậc hai một ẩn bằng công thức nghiệm; áp dụng định lí Viète tính tổng, tích hai nghiệm và nhẩm nghiệm."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn gắn với phương trình bậc hai, định lí Viète (tìm tham số m) và tương giao đường thẳng – parabol."
+          ]
+        },
+        "keywords": ["y = ax^2", "parabol", "phương trình bậc hai", "công thức nghiệm", "định lí Viète"]
+      },
+      {
+        "id": "TOAN9-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Hệ thức lượng trong tam giác vuông & Đường tròn",
+        "levels": {
+          "NB": [
+            "Nhận biết được tỉ số lượng giác của góc nhọn (sin, cos, tan, cot); nhận biết được đường tròn, vị trí tương đối của đường thẳng và đường tròn, tiếp tuyến, góc ở tâm, góc nội tiếp, tứ giác nội tiếp, đường tròn ngoại tiếp và nội tiếp tam giác."
+          ],
+          "TH": [
+            "Tính được độ dài cạnh và số đo góc trong tam giác vuông bằng tỉ số lượng giác; tính được độ dài cung tròn, diện tích hình quạt tròn, hình vành khuyên; chứng minh được tiếp tuyến và tứ giác nội tiếp."
+          ],
+          "VD": [
+            "Vận dụng tỉ số lượng giác để đo đạc chiều cao, khoảng cách thực tế; chứng minh bài toán hình học tổng hợp liên quan đến đường tròn và tứ giác nội tiếp."
+          ]
+        },
+        "keywords": ["tỉ số lượng giác", "sin", "cos", "tan", "cot", "tiếp tuyến", "góc nội tiếp", "tứ giác nội tiếp", "hình quạt tròn", "vành khuyên"]
+      },
+      {
+        "id": "TOAN9-H2",
+        "strand": "Hình học và Đo lường",
+        "topic": "Hình trụ, Hình nón, Hình cầu",
+        "levels": {
+          "NB": [
+            "Nhận biết được các yếu tố cơ bản của hình trụ, hình nón, hình cầu (bán kính, chiều cao, đường sinh)."
+          ],
+          "TH": [
+            "Tính được diện tích xung quanh, diện tích toàn phần và thể tích của hình trụ, hình nón, hình cầu."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn về diện tích, thể tích vật thể ghép từ hình trụ, hình nón, hình cầu."
+          ]
+        },
+        "keywords": ["hình trụ", "hình nón", "hình cầu", "đường sinh", "diện tích mặt cầu", "thể tích"]
+      },
+      {
+        "id": "TOAN9-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Bảng tần số, Tần số tương đối & Xác suất biến cố đồng khả năng",
+        "levels": {
+          "NB": [
+            "Nhận biết được bảng tần số, tần số tương đối, biểu đồ tần số ghép nhóm; nhận biết được không gian mẫu và phép thử ngẫu nhiên."
+          ],
+          "TH": [
+            "Lập được bảng tần số, tần số tương đối; mô tả được không gian mẫu và tính được xác suất của biến cố trong phép thử đơn giản."
+          ],
+          "VD": [
+            "Phân tích dữ liệu từ bảng tần số ghép nhóm và giải bài toán xác suất gắn với tình huống thực tiễn."
+          ]
+        },
+        "keywords": ["tần số", "tần số tương đối", "ghép nhóm", "không gian mẫu", "phép thử ngẫu nhiên", "xác suất"]
+      }
+    ],
+    "10": [
+      {
+        "id": "TOAN10-S1",
+        "strand": "Số và Đại số",
+        "topic": "Mệnh đề & Tập hợp",
+        "levels": {
+          "NB": [
+            "Nhận biết được mệnh đề, mệnh đề phủ định, mệnh đề đảo, mệnh đề tương đương và kí hiệu với mọi, tồn tại; nhận biết được các khái niệm tập hợp, tập con."
+          ],
+          "TH": [
+            "Thực hiện được các phép toán giao, hợp, hiệu, phần bù trên các tập hợp và biểu diễn trên trục số."
+          ],
+          "VD": [
+            "Vận dụng biểu đồ Ven và phép toán tập hợp để giải quyết bài toán đếm trong thực tiễn."
+          ]
+        },
+        "keywords": ["mệnh đề", "tập hợp", "giao", "hợp", "hiệu", "biểu đồ Ven"]
+      },
+      {
+        "id": "TOAN10-S2",
+        "strand": "Số và Đại số",
+        "topic": "Bất phương trình và Hệ bất phương trình bậc nhất hai ẩn",
+        "levels": {
+          "NB": [
+            "Nhận biết được bất phương trình và hệ bất phương trình bậc nhất hai ẩn."
+          ],
+          "TH": [
+            "Biểu diễn được miền nghiệm của bất phương trình và hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ."
+          ],
+          "VD": [
+            "Vận dụng hệ bất phương trình bậc nhất hai ẩn để giải quyết bài toán tối ưu (quy hoạch tuyến tính đơn giản: tối đa lợi nhuận, tối thiểu chi phí)."
+          ]
+        },
+        "keywords": ["bất phương trình bậc nhất hai ẩn", "miền nghiệm", "tối ưu", "lợi nhuận"]
+      },
+      {
+        "id": "TOAN10-S3",
+        "strand": "Số và Đại số",
+        "topic": "Hàm số, Hàm số bậc hai & Dấu tam thức bậc hai",
+        "levels": {
+          "NB": [
+            "Nhận biết được tập xác định, tập giá trị, tính đồng biến/nghịch biến của hàm số; nhận biết được hàm số bậc hai và đỉnh, trục đối xứng của Parabol; nhận biết được định lí về dấu của tam thức bậc hai."
+          ],
+          "TH": [
+            "Vẽ được đồ thị hàm số bậc hai; giải được bất phương trình bậc hai một ẩn và phương trình quy về phương trình bậc hai (chứa căn thức)."
+          ],
+          "VD": [
+            "Vận dụng hàm số bậc hai và bất phương trình bậc hai giải quyết bài toán thực tiễn (quỹ đạo ném, cổng parabol, tối đa doanh thu)."
+          ]
+        },
+        "keywords": ["hàm số bậc hai", "tam thức bậc hai", "bất phương trình bậc hai", "parabol"]
+      },
+      {
+        "id": "TOAN10-S4",
+        "strand": "Số và Đại số",
+        "topic": "Đại số tổ hợp",
+        "levels": {
+          "NB": [
+            "Nhận biết được quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp và công thức khai triển nhị thức Newton (a + b)^4, (a + b)^5."
+          ],
+          "TH": [
+            "Tính được số các hoán vị, chỉnh hợp, tổ hợp và khai triển được nhị thức Newton với số mũ n = 4 hoặc n = 5."
+          ],
+          "VD": [
+            "Vận dụng quy tắc đếm, chỉnh hợp, tổ hợp để giải quyết bài toán đếm và tính xác suất cổ điển."
+          ]
+        },
+        "keywords": ["quy tắc cộng", "quy tắc nhân", "hoán vị", "chỉnh hợp", "tổ hợp", "nhị thức Newton"]
+      },
+      {
+        "id": "TOAN10-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Hệ thức lượng trong tam giác, Vectơ & Phương pháp tọa độ trong mặt phẳng Oxy",
+        "levels": {
+          "NB": [
+            "Nhận biết được định lí côsin, định lí sin trong tam giác; nhận biết được khái niệm vectơ, tổng/hiệu hai vectơ, tích vectơ với một số, tích vô hướng; nhận biết được tọa độ vectơ, phương trình đường thẳng, đường tròn và ba đường conic (elip, hypebol, parabol)."
+          ],
+          "TH": [
+            "Giải được tam giác, tính diện tích tam giác; thực hiện được các phép toán vectơ theo tọa độ; viết được phương trình tham số, tổng quát của đường thẳng, phương trình đường tròn và xác định được các yếu tố của đường conic."
+          ],
+          "VD": [
+            "Vận dụng hệ thức lượng, vectơ và tọa độ Oxy giải quyết bài toán thực tiễn (đo đạc khoảng cách, tổng hợp lực, gương parabol, quỹ đạo elip)."
+          ]
+        },
+        "keywords": ["định lí côsin", "định lí sin", "vectơ", "tích vô hướng", "Oxy", "đường thẳng", "đường tròn", "elip", "hypebol", "parabol"]
+      },
+      {
+        "id": "TOAN10-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Số gần đúng, Các số đặc trưng đo xu thế trung tâm/độ phân tán & Xác suất cổ điển",
+        "levels": {
+          "NB": [
+            "Nhận biết được số gần đúng, sai số, số trung bình, trung vị, tứ phân vị, mốt, khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn; nhận biết được biến cố đối."
+          ],
+          "TH": [
+            "Tính được các số đặc trưng của mẫu số liệu không ghép nhóm; tính được xác suất biến cố theo định nghĩa cổ điển và biến cố đối."
+          ],
+          "VD": [
+            "Sử dụng phương sai, độ lệch chuẩn, tứ phân vị để phát hiện giá trị bất thường và đánh giá độ ổn định của dữ liệu thực tế."
+          ]
+        },
+        "keywords": ["tứ phân vị", "phương sai", "độ lệch chuẩn", "giá trị bất thường", "xác suất cổ điển", "biến cố đối"]
+      }
+    ],
+    "11": [
+      {
+        "id": "TOAN11-S1",
+        "strand": "Số và Đại số",
+        "topic": "Hàm số lượng giác & Phương trình lượng giác",
+        "levels": {
+          "NB": [
+            "Nhận biết được góc lượng giác, giá trị lượng giác của góc lượng giác, các công thức lượng giác (cộng, nhân đôi, biến đổi tích thành tổng và tổng thành tích); nhận biết được hàm số sin, cos, tan, cot."
+          ],
+          "TH": [
+            "Giải được phương trình lượng giác cơ bản (sin x = m, cos x = m, tan x = m, cot x = m) và nhận biết tính chẵn lẻ, tuần hoàn, tập giá trị của hàm lượng giác."
+          ],
+          "VD": [
+            "Vận dụng hàm số và phương trình lượng giác để mô tả hiện tượng tuần hoàn trong thực tiễn (thủy triều, vòng quay đu quay, dao động điều hòa)."
+          ]
+        },
+        "keywords": ["góc lượng giác", "công thức lượng giác", "hàm số lượng giác", "phương trình lượng giác cơ bản"]
+      },
+      {
+        "id": "TOAN11-S2",
+        "strand": "Số và Đại số",
+        "topic": "Dãy số, Cấp số cộng & Cấp số nhân",
+        "levels": {
+          "NB": [
+            "Nhận biết được dãy số tăng/giảm, bị chặn; nhận biết được cấp số cộng, công sai, cấp số nhân, công bội."
+          ],
+          "TH": [
+            "Xác định được số hạng tổng quát và tổng n số hạng đầu của cấp số cộng, cấp số nhân."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn về tăng trưởng, lãi kép, xếp hàng ghế theo cấp số cộng hoặc cấp số nhân."
+          ]
+        },
+        "keywords": ["dãy số", "cấp số cộng", "công sai", "cấp số nhân", "công bội"]
+      },
+      {
+        "id": "TOAN11-S3",
+        "strand": "Số và Đại số",
+        "topic": "Giới hạn, Hàm số liên tục, Hàm số mũ & Lôgarit, Đạo hàm",
+        "levels": {
+          "NB": [
+            "Nhận biết được giới hạn dãy số, giới hạn hàm số, hàm số liên tục tại một điểm; nhận biết được lũy thừa số mũ thực, lôgarit, hàm số mũ và hàm số lôgarit; nhận biết được khái niệm đạo hàm, ý nghĩa hình học của đạo hàm và công thức đạo hàm cấp một, cấp hai."
+          ],
+          "TH": [
+            "Tính được giới hạn, xét tính liên tục; giải được phương trình, bất phương trình mũ và lôgarit cơ bản; tính được đạo hàm của hàm hợp và viết phương trình tiếp tuyến."
+          ],
+          "VD": [
+            "Vận dụng hàm mũ/lôgarit (tính pH, độ lớn động đất, lãi kép, phân rã phóng xạ) và đạo hàm (vận tốc tức thời, tốc độ biến thiên) vào bài toán thực tiễn."
+          ]
+        },
+        "keywords": ["giới hạn", "liên tục", "lũy thừa số mũ thực", "lôgarit", "hàm số mũ", "đạo hàm", "tiếp tuyến", "đạo hàm cấp hai"]
+      },
+      {
+        "id": "TOAN11-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Quan hệ song song & Quan hệ vuông góc trong không gian",
+        "levels": {
+          "NB": [
+            "Nhận biết được hai đường thẳng chéo nhau, đường thẳng song song mặt phẳng, hai mặt phẳng song song, phép chiếu song song; nhận biết được đường thẳng vuông góc mặt phẳng, góc giữa đường thẳng và mặt phẳng, góc nhị diện, hai mặt phẳng vuông góc, hình chóp cụt đều."
+          ],
+          "TH": [
+            "Chứng minh được quan hệ song song và vuông góc trong không gian; tính được góc giữa đường thẳng và mặt phẳng, số đo góc nhị diện, khoảng cách từ điểm đến đường thẳng/mặt phẳng, khoảng cách giữa hai đường thẳng chéo nhau và thể tích khối chóp, lăng trụ, chóp cụt đều."
+          ],
+          "VD": [
+            "Giải quyết được bài toán thực tiễn gắn với khoảng cách, góc nhị diện và thể tích khối đa diện (mái nhà, độ dốc cầu đường, kim tự tháp cụt)."
+          ]
+        },
+        "keywords": ["song song trong không gian", "vuông góc", "góc nhị diện", "khoảng cách", "hình chóp cụt đều", "lăng trụ"]
+      },
+      {
+        "id": "TOAN11-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Mẫu số liệu ghép nhóm & Quy tắc tính xác suất",
+        "levels": {
+          "NB": [
+            "Nhận biết được các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm; nhận biết được biến cố hợp, biến cố giao, biến cố độc lập và công thức cộng, công thức nhân xác suất."
+          ],
+          "TH": [
+            "Tính được số trung bình, trung vị, tứ phân vị, mốt của mẫu số liệu ghép nhóm; tính được xác suất bằng quy tắc cộng và quy tắc nhân xác suất."
+          ],
+          "VD": [
+            "Giải quyết được bài toán xác suất biến cố hợp/giao và phân tích bảng số liệu ghép nhóm thực tế."
+          ]
+        },
+        "keywords": ["mẫu số liệu ghép nhóm", "biến cố hợp", "biến cố giao", "biến cố độc lập", "công thức nhân xác suất"]
+      }
+    ],
+    "12": [
+      {
+        "id": "TOAN12-S1",
+        "strand": "Giải tích",
+        "topic": "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+        "levels": {
+          "NB": [
+            "Nhận biết được tính đơn điệu, điểm cực trị, giá trị cực trị, giá trị lớn nhất/nhỏ nhất, đường tiệm cận (ngang, đứng, xiên) từ bảng biến thiên hoặc đồ thị hàm số."
+          ],
+          "TH": [
+            "Xét được tính đơn điệu, tìm cực trị, GTLN/GTNN trên đoạn, tìm tiệm cận đứng/ngang/xiên và nhận dạng đồ thị hàm bậc ba, phân thức bậc nhất/bậc nhất, bậc hai/bậc nhất."
+          ],
+          "VD": [
+            "Vận dụng đạo hàm và GTLN/GTNN để giải quyết các bài toán tối ưu trong kinh tế, kỹ thuật, hình học."
+          ]
+        },
+        "keywords": ["đơn điệu", "cực trị", "tiệm cận xiên", "bảng biến thiên", "GTLN", "GTNN", "tối ưu"]
+      },
+      {
+        "id": "TOAN12-S2",
+        "strand": "Giải tích",
+        "topic": "Nguyên hàm và Tích phân",
+        "levels": {
+          "NB": [
+            "Nhận biết được khái niệm nguyên hàm, bảng nguyên hàm các hàm số cơ bản và khái niệm tích phân, tính chất tích phân."
+          ],
+          "TH": [
+            "Tính được nguyên hàm và tích phân của các hàm số sơ cấp; tính được diện tích hình phẳng và thể tích khối tròn xoay."
+          ],
+          "VD": [
+            "Vận dụng tích phân để giải quyết bài toán thực tiễn (quãng đường chuyển động, công cơ học, diện tích cổng/cánh hoa, thể tích bồn chứa)."
+          ]
+        },
+        "keywords": ["nguyên hàm", "tích phân", "diện tích hình phẳng", "thể tích khối tròn xoay"]
+      },
+      {
+        "id": "TOAN12-H1",
+        "strand": "Hình học và Đo lường",
+        "topic": "Vectơ và Phương pháp tọa độ trong không gian Oxyz",
+        "levels": {
+          "NB": [
+            "Nhận biết được tọa độ của điểm, vectơ trong không gian Oxyz; nhận biết được phương trình mặt phẳng, đường thẳng và mặt cầu trong không gian Oxyz."
+          ],
+          "TH": [
+            "Thực hiện được các phép toán tọa độ vectơ (tích vô hướng, góc); viết được phương trình mặt phẳng, đường thẳng (tham số, chính tắc) và mặt cầu; tính được góc giữa hai đường thẳng, đường thẳng với mặt phẳng, hai mặt phẳng."
+          ],
+          "VD": [
+            "Vận dụng tọa độ Oxyz để mô hình hóa và giải quyết bài toán thực tiễn (radar, vệ tinh, cáp treo, mái vòm, robot định vị)."
+          ]
+        },
+        "keywords": ["Oxyz", "mặt phẳng", "đường thẳng trong không gian", "mặt cầu", "góc trong không gian"]
+      },
+      {
+        "id": "TOAN12-T1",
+        "strand": "Thống kê và Xác suất",
+        "topic": "Số đặc trưng đo mức độ phân tán ghép nhóm & Xác suất có điều kiện",
+        "levels": {
+          "NB": [
+            "Nhận biết được khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm; nhận biết được khái niệm xác suất có điều kiện."
+          ],
+          "TH": [
+            "Tính được các số đặc trưng đo độ phân tán của mẫu số liệu ghép nhóm; tính được xác suất có điều kiện, áp dụng công thức xác suất toàn phần và công thức Bayes."
+          ],
+          "VD": [
+            "Vận dụng công thức xác suất toàn phần và công thức Bayes trong các bài toán y tế, kiểm định chất lượng, bảo hiểm."
+          ]
+        },
+        "keywords": ["phương sai ghép nhóm", "độ lệch chuẩn ghép nhóm", "xác suất có điều kiện", "xác suất toàn phần", "công thức Bayes"]
+      }
+    ]
+  },
+  "removed_or_shifted_from_2006": [
+    {
+      "grade": 12,
+      "topic": "Số phức",
+      "patterns": ["số phức", "môđun của số phức", "số phức liên hợp", "phần ảo"],
+      "reason": "Đã bỏ khỏi CT GDPT 2018 môn Toán lớp 12"
+    },
+    {
+      "grade": 12,
+      "topic": "Tích phân từng phần / đổi biến phức tạp",
+      "patterns": ["tích phân từng phần", "đổi biến số phức tạp"],
+      "reason": "CT GDPT 2018 giảm tải tích phân từng phần/đổi biến phức tạp, không còn là nội dung thi bắt buộc"
+    },
+    {
+      "grade": 12,
+      "topic": "Hàm số trùng phương y = ax^4 + bx^2 + c",
+      "patterns": ["hàm số trùng phương", "hàm trùng phương"],
+      "reason": "CT GDPT 2018 khảo sát hàm bậc ba, phân thức 1/1 và 2/1; không còn khảo sát hàm trùng phương là chuyên đề trọng tâm"
+    },
+    {
+      "grade": 10,
+      "topic": "Giải hệ phương trình bậc hai hai ẩn / Bất đẳng thức Cô-si nâng cao",
+      "patterns": ["hệ phương trình bậc hai hai ẩn", "bất đẳng thức cô-si", "bất đẳng thức cauchy"],
+      "reason": "CT GDPT 2018 chuyển trọng tâm sang Bất phương trình & Hệ BPT bậc nhất hai ẩn"
+    }
+  ]
+}

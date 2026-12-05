@@ -173,13 +173,14 @@ Khi giáo viên chưa có sẵn video bài giảng (hoặc muốn nội dung vid
 - Agent sử dụng [`scripts/tao_slide_chuan.py`](../scripts/tao_slide_chuan.py) dựng file `[TenBai]_ChuanSuPham.pptx` (tỉ lệ 16:9, font `Times New Roman`, công thức Toán/Lý/Hóa chuẩn Native OMML không đè chữ, chèn hình ảnh gốc từ `extracted_lesson/images/` hoặc hình vẽ Matplotlib 300 DPI).
 - Tiếp theo, Agent dùng [`scripts/them_loi_binh_pptx.py`](../scripts/them_loi_binh_pptx.py) ghi lời giảng chi tiết, thân thiện như thầy cô đang giảng bài trên lớp vào ô **Notes** của từng slide (xuất ra `[TenBai]_CoLoiBinh.pptx`).
 
-#### 🔹 Bước A4: Lồng tiếng AI chuẩn phát thanh viên & Đo chính xác mốc giây từng Slide (`_SlideTimeline.json`)
-- Agent chạy công cụ lồng tiếng tự động (Microsoft Edge Neural TTS miễn phí):
+#### 🔹 Bước A4: Lồng tiếng AI chuẩn phát thanh viên (CIT Offline 48kHz / Giọng Thầy Cô + Edge-TTS) & Đo chính xác mốc giây từng Slide (`_SlideTimeline.json`)
+- Agent chạy công cụ lồng tiếng tự động (tự động đánh thức **CIT Voice Studio Offline** nếu đã cài; ưu tiên giọng nhân bản của Thầy/Cô hoặc 25 giọng 3 miền; dự phòng Edge-TTS nếu chưa cài CIT):
   ```bash
-  # --voice 1: Cô Hoài My (Nữ miền Bắc nhẹ nhàng, truyền cảm)
-  # --voice 2: Thầy Nam Minh (Nam miền Bắc dõng dạc, trầm ấm)
-  python scripts/long_tieng_pptx.py "<duong_dan_CoLoiBinh.pptx>" --voice 1
+  # --voice auto: Ưu tiên giọng ưa thích đã ghim / Giọng Nhân Bản của Thầy Cô / CIT Offline (Cách 3)
+  # Hoặc truyền tên giọng cụ thể: --voice "Hải Đăng", --voice "Trúc Ly", hoặc --voice 1 / 2 (Edge-TTS)
+  python scripts/long_tieng_pptx.py "<duong_dan_CoLoiBinh.pptx>" --voice auto
   ```
+- Nếu giáo viên chưa chọn được giọng ưng ý, hướng dẫn mở **`CHON_GIONG_DOC.bat`** (hoặc `python scripts/cit_voice_bridge.py --web-ui`) để nghe thử từng giọng & thu âm giọng thật 5–8 giây trước khi lồng tiếng.
 - Script tự động:
   1. Chuyển toàn bộ lời giảng ở từng slide thành giọng đọc AI truyền cảm và nhúng trực tiếp vào PowerPoint (`[TenBai]_CoLoiBinh_DaLongTieng.pptx`).
   2. Tự động đặt thời gian chuyển trang khớp khít với độ dài giọng đọc của từng slide.
@@ -220,8 +221,8 @@ Khi giáo viên đã có sẵn file trình chiếu `.pptx` và chọn **Mẫu 5*
 2. **Bước C2 — Lồng tiếng AI phát thanh viên & Xuất bảng mốc giây từng Slide (`long_tieng_pptx.py`):**
    - Agent chạy:
      ```bash
-     # --voice 1: Cô Hoài My (Nữ miền Bắc) | --voice 2: Thầy Nam Minh (Nam miền Bắc)
-     python scripts/long_tieng_pptx.py "<duong_dan_CoLoiBinh.pptx>" --voice 1
+     # --voice auto: Tự động đánh thức CIT Voice Studio (Giọng Thầy Cô / 25 giọng 3 miền), dự phòng Edge-TTS
+     python scripts/long_tieng_pptx.py "<duong_dan_CoLoiBinh.pptx>" --voice auto
      ```
    - Thu được file `<TenFile>_CoLoiBinh_DaLongTieng.pptx` và bảng mốc giây **`<TenFile>_CoLoiBinh_DaLongTieng_SlideTimeline.json`** ghi rõ `end_sec` & `end_mmss` của từng slide.
 3. **Bước C3 — Kết xuất ra file Video bài giảng Full HD 1080p (`xuat_video_pptx.py`):**

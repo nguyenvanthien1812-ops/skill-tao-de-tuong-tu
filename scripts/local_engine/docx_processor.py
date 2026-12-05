@@ -2888,14 +2888,14 @@ def convert_docx_latex_to_mathtype(input_path: str, output_path: str, template_p
                     pass
 
             if not _skip_locked_ole:
-                try:
-                    from omml_to_mtef import latex_to_mathtype_ole_offline
-                    ole_bin = latex_to_mathtype_ole_offline(latex_formula)
-                except Exception:
-                    if idx in lo_ole_binaries:
-                        _lo_b = lo_ole_binaries[idx]
-                        ole_bin = _lo_b if _lo_b.startswith(b'\xd0\xcf\x11\xe0') else make_mathtype_ole(_lo_b)
-                    else:
+                if idx in lo_ole_binaries:
+                    _lo_b = lo_ole_binaries[idx]
+                    ole_bin = _lo_b if _lo_b.startswith(b'\xd0\xcf\x11\xe0') else make_mathtype_ole(_lo_b)
+                else:
+                    try:
+                        from omml_to_mtef import latex_to_mathtype_ole_offline
+                        ole_bin = latex_to_mathtype_ole_offline(latex_formula)
+                    except Exception:
                         native_stream = make_equation_native_stream(mtef_bytes)
                         ole_bin = make_mathtype_ole(native_stream)
             # 🔒 END LOCKED (priority: LibreOffice bin trước, omml fallback sau)
@@ -3357,14 +3357,14 @@ def convert_docx_latex_to_mathtype(input_path: str, output_path: str, template_p
                 w_emu, h_emu = 914400, 457200
                 _bf = _calc_math_bf(latex_formula, h_emu)
 
-                try:
-                    from omml_to_mtef import latex_to_mathtype_ole_offline
-                    ole_bin = latex_to_mathtype_ole_offline(latex_formula)
-                except Exception:
-                    if idx in lo_ole_binaries:
-                        _lo_b = lo_ole_binaries[idx]
-                        ole_bin = _lo_b if _lo_b.startswith(b'\xd0\xcf\x11\xe0') else make_mathtype_ole(_lo_b)
-                    else:
+                if idx in lo_ole_binaries:
+                    _lo_b = lo_ole_binaries[idx]
+                    ole_bin = _lo_b if _lo_b.startswith(b'\xd0\xcf\x11\xe0') else make_mathtype_ole(_lo_b)
+                else:
+                    try:
+                        from omml_to_mtef import latex_to_mathtype_ole_offline
+                        ole_bin = latex_to_mathtype_ole_offline(latex_formula)
+                    except Exception:
                         if mtef_bytes is None:
                             raise RuntimeError("no LO bin and no mtef_bytes")
                         ole_bin = make_mathtype_ole(make_equation_native_stream(mtef_bytes))

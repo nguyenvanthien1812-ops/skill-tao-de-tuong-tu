@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Hệ Thống Tự Động Lồng Tiếng AI Chuẩn Phát Thanh Viên Cho Slide PowerPoint
+Hệ Thống Tự Động Lồng Tiếng AI Chuẩn Phát Thanh Viên Cho Slide PowerPoint (Hybrid Offline CIT + Edge-TTS)
 Tác giả: Thầy Nguyễn Văn Thiện - THCS Ứng Hòe
 - Đọc nội dung lời giảng trong phần Notes của từng slide
-- Sử dụng giọng đọc AI tiếng Việt chất lượng cao của Microsoft (Edge-TTS):
-  + vi-VN-HoaiMyNeural (Cô Hoài My - Giọng nữ miền Bắc nhẹ nhàng, truyền cảm)
-  + vi-VN-NamMinhNeural (Thầy Nam Minh - Giọng nam miền Bắc dõng dạc, trầm ấm)
+- Ưu tiên 1 (Offline 100% - Cách 3 Tự động đánh thức): CIT Voice Studio (Giọng Nhân Bản của chính Thầy/Cô + 25 giọng 3 miền 48 kHz)
+- Dự phòng (Online): Microsoft Edge Neural TTS (Cô Hoài My & Thầy Nam Minh)
 - Đo chính xác 100% thời lượng từng file âm thanh MP3 (qua mutagen + bộ đọc khung MPEG dự phòng)
 - Tạo kịch bản PowerShell lưu chuẩn UTF-8 BOM (utf-8-sig) + chuỗi đơn an toàn tuyệt đối với tên file tiếng Việt có dấu
 - Tự động đặt thời gian chuyển slide (AdvanceTime) và xuất bảng mốc giây _SlideTimeline.json phục vụ Video Tương Tác!
@@ -59,40 +58,50 @@ except ImportError:
     subprocess.run([sys.executable, "-m", "pip", "install", "edge-tts", "--quiet"])
     import edge_tts
 
+try:
+    import cit_voice_bridge
+except ImportError:
+    cit_voice_bridge = None
 
-VOICE_MAP = {
-    "1": ("vi-VN-HoaiMyNeural", "Cô Hoài My (Nữ miền Bắc - Nhẹ nhàng, truyền cảm)"),
-    "2": ("vi-VN-NamMinhNeural", "Thầy Nam Minh (Nam miền Bắc - Dõng dạc, trầm ấm)"),
-    "hoaimy": ("vi-VN-HoaiMyNeural", "Cô Hoài My (Nữ miền Bắc)"),
-    "namminh": ("vi-VN-NamMinhNeural", "Thầy Nam Minh (Nam miền Bắc)"),
+
+EDGE_VOICE_MAP = {
+    "1": ("vi-VN-HoaiMyNeural", "Cô Hoài My (Edge-TTS · Nữ miền Bắc)"),
+    "2": ("vi-VN-NamMinhNeural", "Thầy Nam Minh (Edge-TTS · Nam miền Bắc)"),
+    "hoaimy": ("vi-VN-HoaiMyNeural", "Cô Hoài My (Edge-TTS · Nữ miền Bắc)"),
+    "namminh": ("vi-VN-NamMinhNeural", "Thầy Nam Minh (Edge-TTS · Nam miền Bắc)"),
+    "vi-vn-hoaimyneural": ("vi-VN-HoaiMyNeural", "Cô Hoài My (Edge-TTS · Nữ miền Bắc)"),
+    "vi-vn-namminhneural": ("vi-VN-NamMinhNeural", "Thầy Nam Minh (Edge-TTS · Nam miền Bắc)"),
 }
 
 
-def clean_text_for_tts(raw_text: str) -> str:
-    """Làm sạch nhẹ các ký tự trang trí Markdown để giọng đọc AI phát âm tự nhiên, không đọc ký hiệu lạ."""
+def clean_text_for_tts(raw_text: str, preserve_cit_tags: bool = True) -> str:
+    """Làm sạch nhẹ các ký tự trang trí Markdown để giọng đọc AI phát âm tự nhiên."""
     txt = str(raw_text).strip()
     txt = re.sub(r"[*_`#]+", "", txt)
     txt = txt.replace("->", ", ").replace("→", ", ").replace("⇒", " suy ra ")
+    if not preserve_cit_tags:
+        # Nếu dùng Edge-TTS: xóa các thẻ đặc trưng của CIT để không bị đọc thành chữ
+        txt = re.sub(r"\[(?:nghỉ|nghi)\s+[^\]]+\]", ", ", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\[(?:cười|cuoi|thở dài|tho dai|hắng giọng|hang giong)\]", "", txt, flags=re.IGNORECASE)
     txt = re.sub(r"\s+", " ", txt).strip()
     return txt
 
 
 def get_exact_mp3_duration(mp3_path: str, fallback_text: str = "") -> float:
     """
-    Đo chính xác thời lượng giây của file MP3 vừa sinh bởi Edge-TTS:
-    1. Ưu tiên thư viện mutagen.mp3.MP3 (chính xác 100%).
-    2. Dự phòng: tự đọc header khung MPEG Layer III thuần Python (Edge-TTS xuất MP3 24kHz mono 48kbps CBR).
+    Đo chính xác thời lượng giây của file âm thanh vừa sinh:
+    1. Ưu tiên thư viện mutagen (MP3/WAV) (chính xác 100%).
+    2. Dự phòng: tự đọc header khung MPEG Layer III thuần Python.
     3. Dự phòng cuối: ước lượng theo tốc độ đọc tiếng Việt (~13.5 ký tự/giây).
     """
     try:
-        from mutagen.mp3 import MP3
-        audio = MP3(mp3_path)
-        if audio.info and audio.info.length > 0.2:
+        from mutagen import File as MutagenFile
+        audio = MutagenFile(mp3_path)
+        if audio and audio.info and audio.info.length > 0.2:
             return float(audio.info.length)
     except Exception:
         pass
 
-    # Bộ đọc khung MPEG Audio thuần Python (không cần cài thêm thư viện ngoài)
     try:
         data = open(mp3_path, "rb").read()
         pos = 0
@@ -108,9 +117,9 @@ def get_exact_mp3_duration(mp3_path: str, fallback_text: str = "") -> float:
         br_v1_l3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
         br_v2_l3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
         sr_table = {
-            3: [44100, 48000, 32000, 0],  # MPEG 1
-            2: [22050, 24000, 16000, 0],  # MPEG 2
-            0: [11025, 12000, 8000, 0],   # MPEG 2.5
+            3: [44100, 48000, 32000, 0],
+            2: [22050, 24000, 16000, 0],
+            0: [11025, 12000, 8000, 0],
         }
         total_sec = 0.0
         frames = 0
@@ -139,8 +148,7 @@ def get_exact_mp3_duration(mp3_path: str, fallback_text: str = "") -> float:
     except Exception:
         pass
 
-    est = max(4.0, len(fallback_text) / 13.5)
-    return est
+    return max(4.0, len(fallback_text) / 13.5)
 
 
 def ps_quote(val: str) -> str:
@@ -148,7 +156,7 @@ def ps_quote(val: str) -> str:
     return "'" + str(val).replace("'", "''") + "'"
 
 
-async def generate_speech(text, voice_name, output_path):
+async def generate_speech_edge(text, voice_name, output_path):
     """Sinh file âm thanh mp3 từ văn bản qua edge-tts (tự thử lại tối đa 3 lần nếu mạng chập chờn)."""
     last_err = None
     for attempt in range(3):
@@ -164,15 +172,74 @@ async def generate_speech(text, voice_name, output_path):
         raise last_err
 
 
-def process_long_tieng(pptx_path, voice_choice="1", output_pptx=None):
+def resolve_voice_selection(voice_choice: str = "auto", engine_choice: str = "auto") -> tuple[str, str, str]:
+    """
+    Phân giải lựa chọn giọng đọc -> (voice_id, voice_label, engine['cit'|'edge']).
+    Hỗ trợ:
+      - 'ask': Mở menu tương tác kèm chức năng nghe thử & chọn trên Web UI.
+      - 'auto' / 'cit' / 'saved': Ưu tiên giọng đã lưu -> CIT Offline (Cách 3 Tự đánh thức) -> Edge-TTS dự phòng.
+      - '1', '2', 'hoaimy', 'namminh': Giọng Edge-TTS tương thích ngược.
+      - Tên giọng bất kỳ (VD: 'Thầy Thiện', 'Hải Đăng', 'Trúc Ly'...): Tự đánh thức CIT Voice Studio.
+    """
+    raw = str(voice_choice or "auto").strip()
+    low = raw.lower()
+
+    if low == "ask" and cit_voice_bridge is not None:
+        vid, eng = cit_voice_bridge.interactive_voice_picker()
+        if eng == "edge" or vid.lower() in EDGE_VOICE_MAP:
+            return vid, f"{vid} (Edge-TTS)", "edge"
+        return vid, f"{vid} (CIT Offline AI)", "cit"
+
+    if engine_choice == "edge" or low in EDGE_VOICE_MAP:
+        vid, lbl = EDGE_VOICE_MAP.get(low, EDGE_VOICE_MAP["1"])
+        return vid, lbl, "edge"
+
+    # Kiểm tra giọng đã lưu nếu user chọn auto / saved / cit
+    if low in ("auto", "saved", "cit", "") and cit_voice_bridge is not None:
+        prefs = cit_voice_bridge.load_voice_prefs()
+        saved_vid = prefs.get("default_voice", "").strip()
+        if saved_vid and low in ("auto", "saved", ""):
+            if saved_vid.lower() in EDGE_VOICE_MAP or prefs.get("engine") == "edge":
+                vid, lbl = EDGE_VOICE_MAP.get(saved_vid.lower(), (saved_vid, f"{saved_vid} (Edge-TTS)"))
+                return vid, lbl, "edge"
+            raw = saved_vid
+            low = saved_vid.lower()
+
+    # Thử dùng CIT Voice Studio (Cách 3 - Tự động đánh thức)
+    if cit_voice_bridge is not None:
+        cit_ready = cit_voice_bridge.ensure_cit_running(timeout=60, minimize=True, quiet=False)
+        if cit_ready:
+            cit_voices = cit_voice_bridge.get_cit_voices()
+            if cit_voices:
+                # Nếu là auto/cit -> chọn giọng đầu tiên (ưu tiên Giọng Nhân Bản của Thầy/Cô nếu có, hoặc Hải Đăng)
+                if low in ("auto", "cit", "0", ""):
+                    top = cit_voices[0]
+                    return top["id"], cit_voice_bridge.format_voice_label(top), "cit"
+                # Nếu người dùng gõ tên giọng (VD: 'Thầy Thiện', 'Trúc Ly')
+                for v in cit_voices:
+                    if v["id"].lower() == low or v["name"].lower() == low:
+                        return v["id"], cit_voice_bridge.format_voice_label(v), "cit"
+                # Nếu không khớp tuyệt đối -> khớp gần đúng (không phân biệt hoa thường)
+                for v in cit_voices:
+                    if low in v["id"].lower() or low in v["name"].lower():
+                        return v["id"], cit_voice_bridge.format_voice_label(v), "cit"
+                print(f"[!] Không tìm thấy giọng '{raw}' trong CIT Voice Studio. Dùng giọng mặc định: {cit_voices[0]['name']}")
+                return cit_voices[0]["id"], cit_voice_bridge.format_voice_label(cit_voices[0]), "cit"
+        else:
+            print("[!] Máy chưa cài CIT Voice Studio (hoặc chưa sẵn sàng). Tự động dùng Edge-TTS dự phòng...")
+
+    # Dự phòng an toàn Edge-TTS
+    vid, lbl = EDGE_VOICE_MAP["1"]
+    return vid, lbl, "edge"
+
+
+def process_long_tieng(pptx_path, voice_choice="auto", output_pptx=None, engine_choice="auto", speed=1.0):
     pptx_path = os.path.abspath(pptx_path)
     if not os.path.exists(pptx_path):
         print(f"[X] Không tìm thấy file: {pptx_path}")
         return False
 
-    voice_key = str(voice_choice).lower().strip()
-    voice_info = VOICE_MAP.get(voice_key, VOICE_MAP["1"])
-    voice_id, voice_label = voice_info
+    voice_id, voice_label, engine = resolve_voice_selection(voice_choice, engine_choice)
 
     if not output_pptx:
         base, ext = os.path.splitext(pptx_path)
@@ -186,6 +253,7 @@ def process_long_tieng(pptx_path, voice_choice="1", output_pptx=None):
     print("=" * 68)
     print(f"\n[*] File slide gốc    : {os.path.basename(pptx_path)}")
     print(f"[*] Giọng đọc AI chọn : {voice_label}")
+    print(f"[*] Công cụ phát âm   : {'CIT Voice Studio (Offline 48kHz)' if engine == 'cit' else 'Microsoft Edge-TTS (Online)'}")
 
     prs = Presentation(pptx_path)
     total_slides = len(prs.slides)
@@ -202,26 +270,41 @@ def process_long_tieng(pptx_path, voice_choice="1", output_pptx=None):
 
     has_any_notes = False
     for idx, slide in enumerate(prs.slides, start=1):
-        note_text = ""
+        raw_note = ""
         if slide.has_notes_slide:
             if slide.notes_slide.notes_text_frame:
-                note_text = clean_text_for_tts(slide.notes_slide.notes_text_frame.text)
+                raw_note = slide.notes_slide.notes_text_frame.text
             else:
                 for sh in slide.notes_slide.shapes:
                     if sh.has_text_frame and sh.text.strip() and not sh.text.strip().isdigit():
-                        note_text = clean_text_for_tts(sh.text)
+                        raw_note = sh.text
                         break
+
+        note_text = clean_text_for_tts(raw_note, preserve_cit_tags=(engine == "cit"))
 
         if note_text:
             has_any_notes = True
             mp3_path = os.path.join(temp_dir, f"slide_{idx:02d}.mp3")
             print(f"    • Slide {idx:02d}: Đang đọc ({len(note_text)} ký tự)...", end="", flush=True)
             try:
-                loop.run_until_complete(generate_speech(note_text, voice_id, mp3_path))
-                if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 0:
+                generated_ok = False
+                if engine == "cit" and cit_voice_bridge is not None:
+                    try:
+                        generated_ok = cit_voice_bridge.generate_cit_speech(
+                            note_text, voice_id, mp3_path, speed=speed, fmt="mp3"
+                        )
+                    except Exception as cit_err:
+                        print(f"\n      [!] CIT gặp lỗi ({cit_err}), tự động chuyển Edge-TTS dự phòng cho slide {idx}...", end="", flush=True)
+                        fallback_text = clean_text_for_tts(raw_note, preserve_cit_tags=False)
+                        loop.run_until_complete(generate_speech_edge(fallback_text, "vi-VN-HoaiMyNeural", mp3_path))
+                        generated_ok = True
+                else:
+                    loop.run_until_complete(generate_speech_edge(note_text, voice_id, mp3_path))
+                    generated_ok = True
+
+                if generated_ok and os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 0:
                     audio_files[idx] = mp3_path
                     exact_len = get_exact_mp3_duration(mp3_path, note_text)
-                    # Cộng thêm 1.0 giây nghỉ tự nhiên giữa 2 slide
                     slide_dur = round(exact_len + 1.0, 1)
                     py_durations[idx] = slide_dur
                     print(f" [OK - {slide_dur:.1f}s]")
@@ -247,7 +330,6 @@ def process_long_tieng(pptx_path, voice_choice="1", output_pptx=None):
     timeline_json_path = os.path.splitext(output_pptx)[0] + "_SlideTimeline.json"
     timeline_raw_path = os.path.join(temp_dir, "slide_durations.txt")
 
-    # Tạo script PowerShell chuẩn UTF-8 BOM (utf-8-sig) để PowerShell 5.1 đọc chuẩn 100% đường dẫn tiếng Việt có dấu
     ps_lines = [
         '$ErrorActionPreference = "Stop"',
         f"$pptxPath = {ps_quote(pptx_path)}",
@@ -304,112 +386,129 @@ def process_long_tieng(pptx_path, voice_choice="1", output_pptx=None):
     try {{
         $slide = $presentation.Slides.Item({idx})
         $slide.SlideShowTransition.AdvanceOnTime = [Microsoft.Office.Core.MsoTriState]::msoTrue
-        $slide.SlideShowTransition.AdvanceTime = 5.0
-    }} catch {{}}
-    $durLines += "{idx}|5.0" """
+        $slide.SlideShowTransition.AdvanceTime = {py_dur}
+        $durLines += "{idx}|{py_dur}"
+    }} catch {{
+        $durLines += "{idx}|{py_dur}"
+    }}"""
             )
 
-    ps_lines.extend(
-        [
-            "    $durLines | Set-Content -LiteralPath $durLogPath -Encoding UTF8",
-            "    $presentation.SaveAs($outPath)",
-            '    Write-Host "[OK] Da nhung thanh cong toan bo am thanh!"',
-            "} finally {",
-            "    if ($presentation -ne $null) { try { $presentation.Close() } catch {} }",
-            "    if ($createdNewPP -and $powerPoint -ne $null) { try { $powerPoint.Quit() } catch {} }",
-            "}",
-        ]
-    )
+    ps_lines.extend([
+        "    [System.IO.File]::WriteAllLines($durLogPath, $durLines, (New-Object System.Text.UTF8Encoding($false)))",
+        "    $presentation.SaveAs($outPath)",
+        '    Write-Host "[OK] Da nhung am thanh va thoi gian chuyen trang!"',
+        "} finally {",
+        "    if ($presentation -ne $null) { try { $presentation.Close() } catch {} }",
+        "    if ($createdNewPP -and $powerPoint -ne $null) { try { $powerPoint.Quit() } catch {} }",
+        "}",
+    ])
 
     ps_script_path = os.path.join(temp_dir, "embed_audio.ps1")
-    # CỰC KỲ QUAN TRỌNG: Phải ghi utf-8-sig (có BOM) để Windows PowerShell 5.1 đọc đúng tên file tiếng Việt!
     with open(ps_script_path, "w", encoding="utf-8-sig") as f:
         f.write("\n".join(ps_lines))
 
+    def _export_timeline_json(dur_map: dict):
+        timeline = []
+        acc = 0.0
+        for s_idx in range(1, total_slides + 1):
+            dur = float(dur_map.get(s_idx, py_durations.get(s_idx, 6.0)))
+            start_sec = round(acc, 1)
+            end_sec = round(acc + dur, 1)
+            acc = end_sec
+            m1, s1 = int(start_sec // 60), int(start_sec % 60)
+            m2, s2 = int(end_sec // 60), int(end_sec % 60)
+            timeline.append({
+                "slide": s_idx,
+                "duration_sec": round(dur, 1),
+                "start_sec": int(round(start_sec)),
+                "end_sec": int(round(end_sec)),
+                "start_mmss": f"{m1}:{s1:02d}",
+                "end_mmss": f"{m2}:{s2:02d}",
+            })
+        payload = {
+            "pptx_file": os.path.basename(output_pptx),
+            "voice_used": voice_label,
+            "engine": engine,
+            "total_slides": total_slides,
+            "total_duration_sec": int(round(acc)),
+            "slides": timeline,
+        }
+        with open(timeline_json_path, "w", encoding="utf-8") as jf:
+            json.dump(payload, jf, ensure_ascii=False, indent=2)
+        return timeline_json_path, int(round(acc))
+
     try:
         proc = subprocess.run(
-            ["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps_script_path],
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script_path],
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
             timeout=240,
         )
-        if os.path.exists(output_pptx) and os.path.getsize(output_pptx) > 0:
-            try:
-                dur_map = dict(py_durations)
-                if os.path.exists(timeline_raw_path):
-                    with open(timeline_raw_path, "r", encoding="utf-8-sig") as df:
-                        for line in df:
-                            parts = line.strip().split("|")
-                            if len(parts) == 2:
-                                dur_map[int(parts[0])] = float(parts[1])
-                cum_sec = 0.0
-                timeline_entries = []
-                for idx, slide in enumerate(prs.slides, start=1):
-                    d_sec = dur_map.get(idx, 5.0)
-                    start_s = round(cum_sec, 1)
-                    cum_sec += d_sec
-                    end_s = round(cum_sec, 1)
-                    titles = [
-                        p.text.strip()
-                        for sh in slide.shapes
-                        if getattr(sh, "has_text_frame", False)
-                        for p in sh.text_frame.paragraphs
-                        if p.text.strip()
-                    ]
-                    mm, ss = divmod(int(end_s), 60)
-                    timeline_entries.append(
-                        {
-                            "slide": idx,
-                            "title": titles[0] if titles else f"Slide {idx}",
-                            "start_sec": start_s,
-                            "duration_sec": d_sec,
-                            "end_sec": int(end_s),
-                            "end_mmss": f"{mm:02d}:{ss:02d}",
-                        }
-                    )
-                with open(timeline_json_path, "w", encoding="utf-8") as tf:
-                    json.dump(
-                        {
-                            "total_duration_sec": int(round(cum_sec)),
-                            "slides": timeline_entries,
-                        },
-                        tf,
-                        ensure_ascii=False,
-                        indent=2,
-                    )
-                print(f"  • Bảng mốc giây từng Slide (để gắn câu hỏi Video Tương Tác): {timeline_json_path}")
-            except Exception as te:
-                print(f"  [!] Ghi chú: Không xuất được file timeline phụ ({te})")
+        final_durs = dict(py_durations)
+        if os.path.exists(timeline_raw_path):
+            for line in open(timeline_raw_path, "r", encoding="utf-8").read().splitlines():
+                if "|" in line:
+                    k, v = line.split("|", 1)
+                    try:
+                        final_durs[int(k.strip())] = float(v.strip().replace(",", "."))
+                    except Exception:
+                        pass
 
+        tl_path, total_sec = _export_timeline_json(final_durs)
+
+        if os.path.exists(output_pptx) and os.path.getsize(output_pptx) > 0:
+            mm, ss = total_sec // 60, total_sec % 60
             print("\n" + "=" * 68)
             print("  🎉 [LỒNG TIẾNG AI THÀNH CÔNG!]")
             print(f"  • File PowerPoint đã lồng tiếng: {output_pptx}")
-            print("  • Mỗi slide đã có sẵn giọng đọc AI phát tự động & khớp thời gian chuyển trang!")
-            print("  • Bước tiếp: Kéo file này vào 'XUAT_VIDEO_TU_PPTX.bat' để xuất Video MP4 Full HD!")
+            print(f"  • Tổng thời lượng dự kiến      : {mm} phút {ss:02d} giây ({total_sec}s)")
+            print(f"  • Bảng mốc giây từng Slide     : {tl_path}")
+            print("  • Bây giờ Thầy/Cô chỉ cần kéo file PPTX này vào 'XUAT_VIDEO_TU_PPTX.bat'")
+            print("    là có ngay Video bài giảng MP4 hoàn chỉnh!")
             print("=" * 68)
             return True
         else:
-            print(f"[!] Lỗi PowerPoint COM: {proc.stderr.strip() or proc.stdout.strip()}")
-            return False
+            err_msg = (proc.stderr or proc.stdout or "PowerPoint chưa mở sẵn").strip()
+            print(f"[!] Chú ý: Chưa thể nhúng tự động qua PowerPoint COM ({err_msg})")
+            base_dir = os.path.splitext(pptx_path)[0] + "_AmThanh_AI"
+            os.makedirs(base_dir, exist_ok=True)
+            for idx, mp3 in audio_files.items():
+                dest = os.path.join(base_dir, f"Slide_{idx:02d}_LoiGiang.mp3")
+                shutil.copy2(mp3, dest)
+            print(f"  👉 [GIẢI PHÁP TIỆN LỢI] Đã lưu toàn bộ {len(audio_files)} file âm thanh MP3 tại:")
+            print(f"     {base_dir}")
+            print(f"  👉 Đã xuất kèm bảng mốc giây từng slide tại: {tl_path}")
+            return True
     except Exception as e:
+        _export_timeline_json(py_durations)
         print(f"[!] Lỗi khi nhúng âm thanh: {e}")
-        return False
+        base_dir = os.path.splitext(pptx_path)[0] + "_AmThanh_AI"
+        os.makedirs(base_dir, exist_ok=True)
+        for idx, mp3 in audio_files.items():
+            dest = os.path.join(base_dir, f"Slide_{idx:02d}_LoiGiang.mp3")
+            shutil.copy2(mp3, dest)
+        print(f"  👉 Đã lưu dự phòng toàn bộ {len(audio_files)} file âm thanh MP3 tại: {base_dir}")
+        return True
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Lồng tiếng AI tự động vào slide PowerPoint")
+    parser = argparse.ArgumentParser(description="Lồng tiếng AI tự động vào slide PowerPoint (CIT Offline + Edge-TTS)")
     parser.add_argument("pptx", help="Đường dẫn file PowerPoint (.pptx)")
-    parser.add_argument("--voice", default="1", help="1: Cô Hoài My, 2: Thầy Nam Minh")
+    parser.add_argument(
+        "--voice",
+        default="auto",
+        help="auto (ưu tiên giọng đã lưu / CIT Offline), ask (mở menu chọn & nghe thử), 1/2 (Edge-TTS), hoặc tên giọng CIT (VD: 'Hải Đăng', 'Thầy Thiện')",
+    )
+    parser.add_argument("--engine", default="auto", choices=["auto", "cit", "edge"], help="Chọn engine phát âm")
+    parser.add_argument("--speed", type=float, default=1.0, help="Tốc độ đọc (mặc định 1.0)")
     parser.add_argument("-o", "--output", help="Đường dẫn file xuất ra")
     args = parser.parse_args()
 
-    ok = process_long_tieng(args.pptx, args.voice, args.output)
-    if not ok:
-        sys.exit(1)
+    process_long_tieng(args.pptx, args.voice, args.output, engine_choice=args.engine, speed=args.speed)
 
 
 if __name__ == "__main__":

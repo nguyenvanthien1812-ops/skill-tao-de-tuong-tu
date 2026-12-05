@@ -29,12 +29,11 @@ if "%PPTX_FILE%"=="" (
 set "PPTX_FILE=%PPTX_FILE:"=%"
 
 echo.
-echo [CHỌN GIỌNG ĐỌC PHÁT THANH VIÊN AI]:
-echo   [1] Cô Hoài My   (Giọng nữ miền Bắc - Nhẹ nhàng, truyền cảm, chuẩn cô giáo)
-echo   [2] Thầy Nam Minh (Giọng nam miền Bắc - Dõng dạc, trầm ấm, chuẩn thầy giáo)
+echo [*] Đang khởi tạo danh sách giọng đọc AI (tự động đánh thức CIT Voice Studio)...
+echo     - Có thể gõ "nghe <số>" để nghe thử trực tiếp qua loa
+echo     - Hoặc gõ "web" để mở Phòng Nghe Thử & Thu Giọng Của Bạn trên trình duyệt!
 echo.
-set "VOICE_OPT=1"
-set /p "VOICE_OPT=[*] Thầy/Cô chọn [1 hoặc 2, Nhấn Enter mặc định chọn 1]: "
+set "VOICE_OPT=ask"
 
 set "PYTHON_EXE="
 py -c "import sys" >nul 2>nul && set "PYTHON_EXE=py"

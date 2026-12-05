@@ -1,5 +1,5 @@
-# 📋 BỘ CÔNG CỤ THẨM ĐỊNH ĐỀ KIỂM TRA MÔN TOÁN (GDPT 2018)
-**Phiên bản 1.0** | Ưu tiên Toán THCS lớp 6–9 | Có thể mở rộng cho mọi môn
+# 📋 BỘ CÔNG CỤ THẨM ĐỊNH ĐỀ KIỂM TRA ĐA MÔN (GDPT 2018)
+**Phiên bản 2.0** | Hỗ trợ đối chiếu YCCĐ CT GDPT 2018 cho Toán, KHTN, Vật lí, Hóa học, Sinh học, Ngữ văn, Tiếng Anh (lớp 6–12)
 
 ---
 
@@ -24,17 +24,18 @@ Hệ thống tự động xuất 2 file báo cáo ra thư mục chỉ định:
 
 ---
 
-## 📊 Các tiêu chí kiểm tra (42 tiêu chí, 7 nhóm)
+## 📊 Các tiêu chí kiểm tra (45 tiêu chí, 8 nhóm A–H, 100% tự động + tự thích ứng N/A)
 
 | Nhóm | Nội dung | Số tiêu chí |
 |------|----------|-------------|
-| **A** | Ma trận & Bản đặc tả | 6 |
-| **B** | Phần Trắc nghiệm | 5 |
-| **C** | Phần Tự luận | 5 |
-| **D** | Hướng dẫn chấm | 4 |
-| **E** | Định dạng MathType OLE | 3 |
-| **F** | Đối chiếu chéo 3 file | 3 |
-| **G** | Phân hóa & Chất lượng | 3 |
+| **A** | Ma trận & Bản đặc tả (`A01–A06`) | 6 |
+| **B** | Trắc nghiệm 4 lựa chọn, Đúng/Sai & Trả lời ngắn (`B01–B08`) | 8 |
+| **C** | Phần Tự luận & Phạm vi kiến thức trên Đề (`C01–C05`) | 5 |
+| **D** | Hướng dẫn chấm, Khoa học & Ký hiệu SI/IUPAC (`D01–D06`) | 6 |
+| **E** | Định dạng MathType OLE, Viền bảng, Kênh hình & In ấn (`E01–E07`) | 7 |
+| **F** | Đối chiếu chéo 3 file (`F01–F03`) | 3 |
+| **G** | Tính sư phạm, Phân hóa, Chống trùng lặp & Thời lượng (`G01–G05`) | 5 |
+| **H** | Rà soát YCCĐ Bản đặc tả theo CT GDPT 2018 (`H01–H05`) | 5 |
 
 ---
 
@@ -66,7 +67,7 @@ python tham_dinh\exam_reviewer_cli.py ^
 ## 🔄 Quy trình thẩm định
 
 ```
-3 file .docx  →  Trích xuất dữ liệu  →  Kiểm tra 42 tiêu chí
+3 file .docx  →  Trích xuất dữ liệu  →  Kiểm tra 45 tiêu chí (8 nhóm A–H)
      ↓
 Biên bản Word + Dashboard Excel  →  Kế hoạch sửa chữa
      ↓
@@ -83,8 +84,9 @@ d:\skill-quan-trong\
 ├── README_THAM_DINH.md               ← Hướng dẫn này
 └── .agents\skills\tao-de-toan-tuong-tu\scripts\tham_dinh\
     ├── __init__.py
-    ├── exam_extractor.py             ← Đọc 3 file → ExamData
-    ├── exam_validator.py             ← Kiểm tra 42 tiêu chí
+    ├── exam_extractor.py             ← Đọc 3 file (gồm Bản đặc tả) → ExamData
+    ├── yccd_checker.py               ← Đối chiếu YCCĐ Bản đặc tả theo CT GDPT 2018
+    ├── exam_validator.py             ← Kiểm tra trọn bộ 45 tiêu chí (8 nhóm A–H, hỗ trợ N/A)
     ├── report_generator.py           ← Xuất biên bản Word + Excel
     ├── auto_fixer.py                 ← Sửa tự động lỗi được duyệt
     └── exam_reviewer_cli.py          ← CLI entry point
@@ -97,8 +99,8 @@ d:\skill-quan-trong\
 **Q: Tool có sửa file gốc không?**
 A: Không. Tool chỉ ĐỌC file gốc, mọi sửa đổi tự động đều được lưu vào file mới có hậu tố `_FIXED.docx`.
 
-**Q: Đề môn khác (Lý, Hóa...) có dùng được không?**
-A: Phiên bản 1.0 tối ưu cho Toán. Môn khác sẽ được hỗ trợ trong phiên bản tiếp theo.
+**Q: Đề môn khác (KHTN, Lý, Hóa, Sinh, Văn, Anh...) có dùng được không?**
+A: Có. Phiên bản 2.0 đã tích hợp sẵn kho YCCĐ CT GDPT 2018 cho 7 môn (Toán, KHTN, Vật lí, Hóa học, Sinh học, Ngữ văn, Tiếng Anh) và hỗ trợ truyền thêm file CT GDPT 2018 riêng qua `--curriculum` cho mọi môn học khác.
 
 **Q: Tôi không có Python, làm sao chạy?**
 A: Tải Python 3.11 tại [python.org/downloads](https://python.org/downloads), chọn "Add to PATH" khi cài. Sau đó chạy BAT như bình thường.

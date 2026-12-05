@@ -1,0 +1,65 @@
+{
+  "_version": "1.0.0",
+  "_subject": "biology",
+  "_subject_vi": "Sinh học",
+  "_source": "Chương trình GDPT 2018 môn Sinh học (Thông tư 32/2018/TT-BGDĐT)",
+  "grades": {
+    "10": [
+      {
+        "id": "SINH10-01",
+        "strand": "Sinh học tế bào & Vi sinh vật",
+        "topic": "Thành phần hóa học tế bào; Cấu trúc tế bào nhân sơ/nhân thực; Trao đổi chất qua màng; Truyền tin tế bào; Chu kì tế bào – Nguyên phân – Giảm phân; Công nghệ tế bào; Vi sinh vật & Virus",
+        "levels": {
+          "NB": [
+            "Nêu được các nguyên tố đại lượng/vi lượng, các đại phân tử sinh học (carbohydrate, lipid, protein, nucleic acid); nêu được cấu trúc bào quan tế bào; nêu được các cơ chế vận chuyển qua màng, chu kì tế bào, nguyên phân, giảm phân và cấu tạo virus, vi sinh vật."
+          ],
+          "TH": [
+            "Phân biệt được vận chuyển thụ động, chủ động, xuất/nhập bào; giải thích được ý nghĩa nguyên phân, giảm phân, cơ chế nhân lên của virus và các kiểu dinh dưỡng của vi sinh vật."
+          ],
+          "VD": [
+            "Vận dụng kiến thức enzyme, trao đổi chất qua màng và vi sinh vật vào thực tiễn (lên men thực phẩm, bảo quản nông sản, phòng bệnh do virus)."
+          ]
+        },
+        "keywords": ["đại phân tử sinh học", "màng sinh chất", "truyền tin tế bào", "chu kì tế bào", "nguyên phân", "giảm phân", "vi sinh vật", "virus"]
+      }
+    ],
+    "11": [
+      {
+        "id": "SINH11-01",
+        "strand": "Sinh học cơ thể",
+        "topic": "Trao đổi chất và chuyển hóa năng lượng ở thực vật & động vật (Nước, Quang hợp, Hô hấp, Tiêu hóa, Hô hấp, Tuần hoàn, Miễn dịch, Bài tiết – Cân bằng nội môi); Cảm ứng; Sinh trưởng & Phát triển; Sinh sản ở sinh vật",
+        "levels": {
+          "NB": [
+            "Nêu được vai trò nước/khoáng, pha sáng/pha tối (C3, C4, CAM) trong quang hợp; nêu được hệ tiêu hóa, hô hấp, tuần hoàn hở/kín, miễn dịch đặc hiệu/không đặc hiệu, cân bằng nội môi, tập tính và hormone thực vật/động vật."
+          ],
+          "TH": [
+            "Giải thích được cơ chế đóng mở khí khổng, con đường cố định CO2 ở C3/C4/CAM, hoạt động tim mạch, huyết áp, cơ chế đáp ứng miễn dịch và vai trò hormone trong sinh trưởng, sinh sản."
+          ],
+          "VD": [
+            "Vận dụng hiểu biết sinh lí thực vật, động vật và miễn dịch vào chăm sóc cây trồng, tiêm vaccine, phòng chống bệnh tim mạch, tiểu đường, kiểm soát sinh sản."
+          ]
+        },
+        "keywords": ["quang hợp C3 C4 CAM", "cố định nitrogen", "tuần hoàn", "huyết áp", "miễn dịch", "cân bằng nội môi", "tập tính", "hormone", "sinh sản"]
+      }
+    ],
+    "12": [
+      {
+        "id": "SINH12-01",
+        "strand": "Di truyền học, Tiến hóa & Sinh thái học",
+        "topic": "DNA & Tái bản; Biểu hiện gene (Phiên mã – Dịch mã) & Điều hòa biểu hiện gene (Operon Lac); Đột biến gene & NST; Quy luật di truyền Mendel, Tương tác allele, Liên kết gene & Hoán vị gene, Di truyền liên kết giới tính & ngoài nhân; Di truyền quần thể (Hardy–Weinberg) & Di truyền người; Tiến hóa; Sinh thái học & Bảo tồn",
+        "levels": {
+          "NB": [
+            "Nêu được cơ chế tái bản DNA, phiên mã, dịch mã, mô hình Operon Lac, các dạng đột biến gene và NST; nêu được các quy luật di truyền, công thức Hardy–Weinberg, bằng chứng tiến hóa, học thuyết Darwin/tiến hóa tổng hợp hiện đại và các cấp độ tổ chức sinh thái."
+          ],
+          "TH": [
+            "Tính toán được tỉ lệ kiểu gene/kiểu hình trong lai Mendel, hoán vị gene, liên kết giới tính, quần thể cân bằng Hardy–Weinberg; phân tích được phả hệ bệnh di truyền ở người và dòng năng lượng qua bậc dinh dưỡng."
+          ],
+          "VD": [
+            "Vận dụng di truyền học và sinh thái học giải quyết bài toán chọn giống, tư vấn di truyền y học, quản lí tài nguyên thiên nhiên và phát triển bền vững."
+          ]
+        },
+        "keywords": ["Operon Lac", "phiên mã", "dịch mã", "đột biến", "hoán vị gene", "Hardy-Weinberg", "phả hệ", "tiến hóa", "hệ sinh thái", "bảo tồn"]
+      }
+    ]
+  }
+}
