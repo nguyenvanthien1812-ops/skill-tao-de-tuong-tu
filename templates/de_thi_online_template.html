@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>__PAGE_TITLE__</title>
+  __AUTHOR_META_TAG__
+
+  <!-- KaTeX 0.16 CDN (Async non-blocking upgrade; Pure-CSS Math renders immediately offline at 0ms) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       PURE-CSS TEXTBOOK MATH (Hiển thị 0ms cả khi Offline hoặc Tắt JS)
+       ============================================================ */
+    .m, .dmath {
+      font-family: "Times New Roman", "STIX Two Text", "Cambria Math", Georgia, serif;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .dmath {
+      text-align: center;
+      margin: 8px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .m i, .dmath i { font-style: italic; }
+    .rel { margin: 0 0.2em; }
+    .bin { margin: 0 0.14em; }
+    .fn { font-style: normal; margin-right: 0.1em; }
+    .rm { font-style: normal; }
+    .fr {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 0.12em;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .fr > span:first-child {
+      border-bottom: 1.2px solid currentColor;
+      padding: 0 0.22em 0.06em;
+    }
+    .fr > span:last-child {
+      padding: 0.06em 0.22em 0;
+    }
+    .sq { white-space: nowrap; }
+    .rad {
+      border-top: 1.2px solid currentColor;
+      padding: 0 0.1em;
+      margin-left: 0.02em;
+    }
+    .vec {
+      position: relative;
+      display: inline-block;
+      padding-top: 0.36em;
+      line-height: 1;
+    }
+    .vec::before {
+      content: "";
+      position: absolute;
+      left: 0.05em;
+      right: 0.16em;
+      top: 0.13em;
+      border-top: 1.2px solid currentColor;
+    }
+    .vec::after {
+      content: "";
+      position: absolute;
+      right: 0.06em;
+      top: -0.02em;
+      border: 0.16em solid transparent;
+      border-left: 0.3em solid currentColor;
+      border-right: 0;
+    }
+    .hat {
+      position: relative;
+      display: inline-block;
+      padding-top: 0.32em;
+      line-height: 1;
+    }
+    .hat::before {
+      content: "^";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -0.34em;
+      text-align: center;
+      transform: scaleX(2.1);
+    }
+    .ovl { border-top: 1.2px solid currentColor; }
+    .lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin-right: 0.15em;
+    }
+    .limsub { font-size: 0.72em; }
+    .cases {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 2px 0;
+    }
+    .cases .brace {
+      font-size: 2.35em;
+      line-height: 1;
+      font-weight: 200;
+      margin-right: 0.1em;
+      transform: scaleX(0.65);
+    }
+    .cases .rows {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.4;
+      gap: 2px;
+    }
+    sup, sub { font-size: 0.74em; line-height: 0; }
+    .katex { font-size: 1.04em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; margin: 6px 0; }
+
+    /* ============================================================
+       KIẾN TRÚC KÉP: BẢN ĐỌC TĨNH (#static) vs TƯƠNG TÁC (#appInteractive)
+       - Khi trình xem tắt JS (Zalo iPhone / QuickLook): #static HIỆN, #appInteractive ẨN!
+       - Khi trình duyệt chạy JS (Safari/Chrome/Link web): #appInteractive HIỆN, #static ẨN!
+       ============================================================ */
+    body:not(.js) #appInteractive { display: none !important; }
+    body.js #static { display: none !important; }
+
+    #static {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+    .static-banner {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: #451a03;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+    }
+    .static-banner h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.02rem;
+      color: #92400e;
+    }
+    .static-banner ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+    .static-banner li { margin-bottom: 4px; }
+    #jserr {
+      display: none;
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      color: #7f1d1d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .st-header-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .st-part {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 18px 0 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .st-q {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .st-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .st-opts { grid-template-columns: 1fr; }
+    }
+    .st-opt {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .st-tf { margin-top: 8px; padding-left: 8px; border-left: 3px solid #cbd5e1; }
+    .st-tf-row { padding: 4px 0; }
+    .st-sa {
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ============================================================
+       GIAO DIỆN THI ONLINE (#appInteractive) — MOBILE FIRST
+       ============================================================ */
+    #appInteractive { padding-bottom: 84px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      min-width: 0;
+    }
+    .brand-title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge-code {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .timer-warn {
+      background: var(--danger-bg) !important;
+      color: var(--danger) !important;
+      border-color: #fca5a5 !important;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, background 0.15s;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-sol {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      margin-top: 10px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 18px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    #examMain { min-width: 0; max-width: 100%; }
+    @media (max-width: 920px) {
+      .container { grid-template-columns: minmax(0, 1fr); padding: 0 10px; margin-top: 12px; }
+      .sidebar { display: none; }
+    }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+      text-align: center;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .header-grid { grid-template-columns: 1fr; gap: 6px; }
+      .exam-header { padding: 14px; }
+      .topbar-inner { padding: 8px 10px; }
+      .brand { max-width: 100%; width: 100%; justify-content: space-between; }
+      .hud { width: 100%; justify-content: space-between; }
+      #progressPill { display: none; }
+    }
+
+    .student-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    /* >= 16px font-size prevents iPhone Safari auto-zoom! */
+    .field-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Result Banner */
+    .result-banner {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 84px;
+    }
+    .result-banner.show { display: block; }
+    .score-big { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .breakdown-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .exam-author-footer {
+      text-align: center;
+      margin: 18px auto 6px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .gs-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gs-status.show { display: flex; }
+    .gs-sending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .gs-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .gs-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Sections & Question Cards */
+    .section-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 20px 0 12px;
+    }
+    .section-header h2 { margin: 0; font-size: 1.02rem; }
+    .section-header p { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 84px;
+    }
+    .q-card.highlight { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14); }
+    @media (max-width: 640px) {
+      .q-card { padding: 14px 13px; border-radius: 12px; }
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .q-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .q-status.show { display: inline-block; }
+    .st-ok { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+    .st-part { background: var(--warning-bg); color: var(--warning); border: 1px solid #fcd34d; }
+    .st-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+
+    .q-body-flex {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .q-stem { flex: 1; min-width: 0; font-size: 1rem; }
+    .q-fig { flex-shrink: 0; max-width: 280px; text-align: center; }
+    @media (max-width: 680px) {
+      .q-body-flex { flex-direction: column; }
+      .q-fig { max-width: 100%; width: 100%; align-self: center; }
+    }
+    .q-fig svg, .q-fig img, svg.fig, img.fig {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 8px auto;
+    }
+    .table-wrap, .table-container {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0;
+    }
+    .exam-table, .data-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      min-width: 260px;
+    }
+    .exam-table th, .exam-table td, .data-table th, .data-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .exam-table th, .data-table th { background: #f1f5f9; font-weight: 700; }
+
+    /* Part I MCQ Options — Thumb-friendly */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 620px) {
+      .mc-grid { grid-template-columns: 1fr; }
+    }
+    .mc-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      min-height: 48px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .mc-opt:hover { border-color: #93c5fd; background: #f8fafc; }
+    .mc-opt.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .mc-opt.correct { border-color: var(--success); background: var(--success-bg); }
+    .mc-opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .mc-opt.selected .opt-letter { background: var(--primary); color: #fff; }
+    .mc-opt.correct .opt-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .mc-opt.wrong .opt-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Part II True/False — Card layout that converts cleanly on narrow phones */
+    .tf-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .tf-row.tf-correct { background: var(--success-bg); border-color: #86efac; }
+    .tf-row.tf-wrong { background: var(--danger-bg); border-color: #fca5a5; }
+    .tf-prop { flex: 1; min-width: 0; font-size: 0.97rem; }
+    .tf-label { font-weight: 700; color: var(--primary); margin-right: 4px; }
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      min-width: 68px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tf-btn.active-true { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tf-btn.active-false { background: #334155; color: #fff; border-color: #334155; }
+    .tf-ans-tag {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .tf-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .tf-btns { width: 100%; }
+      .tf-btn { flex: 1; min-height: 44px; }
+    }
+
+    /* Part III Short Answer — >= 16px + Quick Symbol Keypad Chips for Mobile */
+    .sa-box {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sa-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sa-input {
+      width: 210px;
+      max-width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      background: #fff;
+    }
+    .sa-input:focus { outline: none; border-color: var(--primary); }
+    .sa-input.sa-correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .sa-input.sa-wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .sa-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sa-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      min-height: 36px;
+    }
+    .sa-chip:active { background: var(--primary-light); border-color: var(--primary); }
+    .sa-feedback { font-weight: 700; font-size: 0.92rem; }
+
+    /* Part IV Essay note */
+    .essay-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Solution Box */
+    .sol-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      overflow-x: auto;
+    }
+    .sol-box.open { display: block; }
+    .sol-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .nav-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-dot {
+      padding: 7px 0;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+    }
+    .nav-dot.done { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .nav-dot.part { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .nav-dot.res-ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .nav-dot.res-part { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+    .nav-dot.res-err { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    /* Mobile Fixed Bottom Action Bar + Slide-up Matrix Drawer */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+    }
+    @media (max-width: 920px) {
+      .mobile-bar { display: flex; align-items: center; }
+    }
+    .mobile-bar .btn { min-height: 44px; font-size: 0.9rem; }
+
+    /* Bottom Drawer & Custom Modals (Zero native alert/confirm/prompt!) */
+    .drawer-backdrop, .cx-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .drawer-backdrop.open { display: flex; align-items: flex-end; padding: 0; }
+    .cx-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      background: #fff;
+      width: 100%;
+      max-height: 78vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cx-card {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      text-align: left;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .cx-title { margin: 0 0 8px; font-size: 1.12rem; color: var(--text); }
+    .cx-body { font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; }
+    .cx-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .cx-score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    @media print {
+      .topbar, .sidebar, .mobile-bar, .btn, .sa-chips { display: none !important; }
+      #static { display: none !important; }
+      #appInteractive { display: block !important; padding-bottom: 0; }
+      .container { display: block !important; max-width: 100%; }
+      .sol-box { display: block !important; }
+      .q-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       BẢN ĐỌC TĨNH DỰ PHÒNG (Hiện ngay khi trình xem tắt JS như Zalo iOS)
+       ================================================================= -->
+  <div id="static">
+    <div id="jserr"></div>
+    <div class="static-banner">
+      <h3>📱 Bạn đang mở ở chế độ Đọc đề (chưa bật Tương tác chấm điểm)</h3>
+      <div>Trình xem tệp hiện tại đang tạm khóa mã tương tác. Để làm bài trực tuyến, đếm giờ và chấm điểm tự động:</div>
+      <ul>
+        <li><b>Android:</b> Trong Zalo bấm biểu tượng <b>⋮</b> (góc trên phải) &rarr; chọn <b>Mở bằng trình duyệt / Chrome</b> để làm bài trực tiếp.</li>
+        <li><b>iPhone:</b> Tệp <code>.html</code> tải về máy trên iPhone bị Apple khóa JavaScript (và menu Chia sẻ không có nút Mở bằng Safari). Hãy bấm vào <b>đường link web (<code>https://...</code>)</b> mà Thầy/Cô gửi để làm bài &amp; chấm điểm trực tiếp!</li>
+      </ul>
+    </div>
+    __STATIC_BODY_HTML__
+  </div>
+
+  <!-- =================================================================
+       ỨNG DỤNG THI ONLINE TƯƠNG TÁC (Hiện ngay khi JS kích hoạt)
+       ================================================================= -->
+  <div id="appInteractive">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-title-text">__BRAND_SHORT__</span>
+          <span class="badge-code">__BADGE_CODE__</span>
+        </div>
+        <div class="hud">
+          <div class="hud-pill" id="progressPill">Đã làm: <span><span id="doneCount">0</span>/__TOTAL_QUESTIONS__</span></div>
+          <div class="hud-pill" id="timerPill">⏱ <span id="timerText">__DURATION_MINUTES__:00</span></div>
+          <button type="button" class="btn btn-primary" id="submitBtn">📝 Nộp bài</button>
+          <button type="button" class="btn btn-outline" id="resetBtn" style="display:none;">🔄 Làm lại</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <main id="examMain">
+        <section class="exam-header" id="candidateCard">
+          <div class="header-grid">
+            <div>
+              __STYLE1_LEFT_HEADER_HTML__
+            </div>
+            <div>
+              <div style="font-weight:700;">__HEADER_TITLE__</div>
+              <div style="font-weight:700;">__HEADER_SUBJECT__</div>
+              <div style="font-size:0.88rem; color:var(--muted);">__HEADER_DATE__</div>
+              <div style="font-size:0.86rem; font-style:italic;">Thời gian làm bài: __DURATION_MINUTES__ phút</div>
+            </div>
+          </div>
+          <div class="student-inputs">
+            <div class="field-group">
+              <label for="studentName">Họ và tên học sinh <span style="color:var(--danger)">*</span></label>
+              <input type="text" id="studentName" class="field-control" placeholder="Ví dụ: Nguyễn Văn An">
+            </div>
+            <div class="field-group">
+              <label for="studentClass">Lớp <span style="color:var(--danger)">*</span></label>
+              __STYLE1_CLASS_CONTROL_HTML__
+            </div>
+          </div>
+        </section>
+
+        <section class="result-banner" id="resultBanner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--muted);">KẾT QUẢ BÀI LÀM</div>
+              <div class="score-big" id="totalScoreText">0,00 / 10,00 điểm</div>
+            </div>
+            <div id="timeSpentText" style="font-weight:600; color:var(--muted); font-size:0.9rem;"></div>
+          </div>
+          <div class="score-breakdown" id="scoreBreakdown"></div>
+          <div class="gs-status" id="gsStatusBox">
+            <span id="gsStatusMsg"></span>
+            <button type="button" class="btn btn-outline" id="gsRetryBtn" style="display:none; padding:4px 10px; font-size:0.82rem;">🔄 Gửi lại điểm</button>
+          </div>
+        </section>
+
+        <div id="questionsRoot">
+          __INTERACTIVE_QUESTIONS_HTML__
+        </div>
+        __AUTHOR_FOOTER_HTML__
+      </main>
+
+      <aside class="sidebar">
+        <div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">Danh sách câu hỏi</div>
+        <div style="font-size:0.82rem; color:var(--muted);">Bấm vào số câu để di chuyển nhanh</div>
+        <div id="navRoot">
+          __INTERACTIVE_NAV_HTML__
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Sticky Bottom Bar -->
+    <div class="mobile-bar" id="mobileBar">
+      <button type="button" class="btn btn-outline" id="openDrawerBtn" style="flex:1.2;">
+        <span>☰ Câu hỏi (<span id="mobDoneCount">0</span>/__TOTAL_QUESTIONS__)</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="mobSubmitBtn" style="flex:1;">
+        📝 Nộp bài
+      </button>
+      <button type="button" class="btn btn-outline" id="mobTopBtn" title="Lên đầu trang" style="padding:8px 12px;">
+        ⬆️
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Slide-up Drawer -->
+    <div class="drawer-backdrop" id="navDrawer">
+      <div class="drawer-sheet" onclick="event.stopPropagation()">
+        <div class="drawer-head">
+          <div style="font-weight:700; font-size:1rem;">Danh sách câu hỏi (<span id="drawerDoneCount">0</span>/__TOTAL_QUESTIONS__)</div>
+          <button type="button" class="btn btn-outline" id="closeDrawerBtn" style="padding:5px 12px;">✕ Đóng</button>
+        </div>
+        <div id="drawerNavContent"></div>
+      </div>
+    </div>
+
+    <!-- Custom Modal (Replaces alert / confirm / prompt cleanly in WebViews) -->
+    <div class="cx-backdrop" id="cxModal">
+      <div class="cx-card" onclick="event.stopPropagation()">
+        <div id="cxModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onerror = function(msg) {
+      var err = document.getElementById('jserr');
+      if (err) {
+        err.style.display = 'block';
+        err.textContent = 'Thiết bị đang dùng chưa hỗ trợ đầy đủ chế độ tương tác (' + msg + '). Tạm thời dùng Bản đọc bên dưới hoặc mở bằng Chrome / Safari.';
+      }
+    };
+  </script>
+
+  <script>
+    (function() {
+      'use strict';
+
+      var EXAM_DATA = __EXAM_CONFIG_JSON__;
+      var totalQuestions = EXAM_DATA.totalQuestions || 0;
+      var durationSec = (EXAM_DATA.meta && EXAM_DATA.meta.duration_minutes ? EXAM_DATA.meta.duration_minutes : 90) * 60;
+      var storageKey = 'exam_state_' + ((EXAM_DATA.meta && EXAM_DATA.meta.slug) || 'default');
+
+      var userState = {
+        studentName: '',
+        studentClass: '',
+        p1: {},
+        p2: {},
+        p3: {},
+        submitted: false,
+        remainingSeconds: durationSec,
+        tabSwitches: 0
+      };
+      var timerInterval = null;
+      var lastSyncPayload = null;
+
+      function byId(id) { return document.getElementById(id); }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      /* Safe storage wrapper (handles strict private webviews gracefully) */
+      function saveState() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(userState));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(storageKey);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !parsed.submitted) {
+            if (typeof parsed.studentName === 'string') userState.studentName = parsed.studentName;
+            if (typeof parsed.studentClass === 'string') userState.studentClass = parsed.studentClass;
+            if (parsed.p1) userState.p1 = parsed.p1;
+            if (parsed.p2) userState.p2 = parsed.p2;
+            if (parsed.p3) userState.p3 = parsed.p3;
+            if (typeof parsed.remainingSeconds === 'number' && parsed.remainingSeconds > 0 && parsed.remainingSeconds <= durationSec) {
+              userState.remainingSeconds = parsed.remainingSeconds;
+            }
+          }
+        } catch (e) {}
+      }
+
+      /* Custom Modal System (Zero window.alert/confirm blocking on Zalo WebView!) */
+      function openModal(html) {
+        var box = byId('cxModal');
+        var content = byId('cxModalContent');
+        if (!box || !content) return;
+        content.innerHTML = html;
+        box.classList.add('open');
+      }
+
+      function closeModal() {
+        var box = byId('cxModal');
+        if (box) box.classList.remove('open');
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+      }
+
+      function updateTimerUI() {
+        var t = byId('timerText');
+        var p = byId('timerPill');
+        if (t) t.textContent = formatTime(userState.remainingSeconds);
+        if (p) {
+          if (userState.remainingSeconds <= 300) p.classList.add('timer-warn');
+          else p.classList.remove('timer-warn');
+        }
+      }
+
+      function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        updateTimerUI();
+        timerInterval = setInterval(function() {
+          if (userState.submitted) { clearInterval(timerInterval); return; }
+          userState.remainingSeconds--;
+          if (userState.remainingSeconds % 5 === 0) saveState();
+          updateTimerUI();
+          if (userState.remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            handleAutoTimeout();
+          }
+        }, 1000);
+      }
+
+      function handleAutoTimeout() {
+        if (userState.submitted) return;
+        userState.lockedByTimeout = true;
+        var nameVal = (userState.studentName || (byId('studentName') ? byId('studentName').value : '') || '').trim();
+        var classVal = (userState.studentClass || (byId('studentClass') ? byId('studentClass').value : '') || '').trim();
+        if (nameVal && classVal) {
+          userState.studentName = nameVal;
+          userState.studentClass = classVal;
+          gradeAndFinish(true);
+          return;
+        }
+        openModal(
+          '<h3 class="cx-title" style="color:#dc2626;">⏰ Đã hết thời gian làm bài!</h3>' +
+          '<div class="cx-body" style="margin-bottom:10px;">Hệ thống đã khóa bài làm. Em vui lòng điền <b>Họ và tên</b> và chọn đúng <b>Lớp</b> để ghi nhận điểm vào bảng của Thầy/Cô:</div>' +
+          '<input type="text" id="modalNameInput" class="field-control" placeholder="Họ và tên học sinh..." value="' + escapeHtml(nameVal) + '" style="margin-bottom:8px;">' +
+          buildClassControlHtml('modalClassInput', classVal) +
+          '<div class="cx-actions" style="margin-top:12px; justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-primary" id="cxTimeoutSubmitBtn">📤 Ghi nhận & Xem điểm</button>' +
+          '</div>'
+        );
+        byId('cxTimeoutSubmitBtn').onclick = function() {
+          var mn = byId('modalNameInput');
+          var mc = byId('modalClassInput');
+          var n = mn ? mn.value.trim() : '';
+          var c = mc ? mc.value.trim() : '';
+          if (!n || !c) {
+            if (mn) mn.style.borderColor = !n ? '#dc2626' : '#cbd5e1';
+            if (mc) mc.style.borderColor = !c ? '#dc2626' : '#cbd5e1';
+            return;
+          }
+          userState.studentName = n;
+          userState.studentClass = c;
+          if (byId('studentName')) byId('studentName').value = n;
+          if (byId('studentClass')) byId('studentClass').value = c;
+          closeModal();
+          gradeAndFinish(true);
+        };
+      }
+
+      function applySavedUiSelections() {
+        var nameInp = byId('studentName');
+        var classInp = byId('studentClass');
+        if (nameInp && userState.studentName) nameInp.value = userState.studentName;
+        if (classInp && userState.studentClass) classInp.value = userState.studentClass;
+
+        Object.keys(userState.p1).forEach(function(idx) {
+          var oIdx = userState.p1[idx];
+          var el = byId('opt-p1-q' + idx + '-' + oIdx);
+          if (el) el.classList.add('selected');
+        });
+        Object.keys(userState.p2).forEach(function(idx) {
+          var arr = userState.p2[idx] || {};
+          Object.keys(arr).forEach(function(k) {
+            var val = arr[k];
+            var btn = byId('tfbtn-p2-q' + idx + '-' + k + '-' + (val ? 'T' : 'F'));
+            if (btn) btn.classList.add(val ? 'active-true' : 'active-false');
+          });
+        });
+        Object.keys(userState.p3).forEach(function(idx) {
+          var inp = byId('sa-p3-q' + idx);
+          if (inp && userState.p3[idx]) inp.value = userState.p3[idx];
+        });
+      }
+
+      function setNavClass(qId, addCls) {
+        var nodes = document.querySelectorAll('[data-nav-for="' + qId + '"]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove('done', 'part', 'res-ok', 'res-part', 'res-err');
+          if (addCls) nodes[i].classList.add(addCls);
+        }
+      }
+
+      function updateProgress() {
+        var done = 0;
+        (EXAM_DATA.part1 || []).forEach(function(q, i) {
+          var qId = 'p1-q' + i;
+          if (userState.p1[i] !== undefined && userState.p1[i] !== null) {
+            done++;
+            if (!userState.submitted) setNavClass(qId, 'done');
+          } else if (!userState.submitted) {
+            setNavClass(qId, '');
+          }
+        });
+        (EXAM_DATA.part2 || []).forEach(function(q, i) {
+          var qId = 'p2-q' + i;
+          var obj = userState.p2[i] || {};
+          var cnt = 0;
+          for (var s = 0; s < (q.items || []).length; s++) {
+            if (obj[s] === true || obj[s] === false) cnt++;
+          }
+          if (cnt === (q.items || []).length && cnt > 0) {
+            done++;
+            if (!userState.submitted) setNavClass(qId, 'done');
+          } else if (cnt > 0) {
+            if (!userState.submitted) setNavClass(qId, 'part');
+          } else if (!userState.submitted) {
+            setNavClass(qId, '');
+          }
+        });
+        (EXAM_DATA.part3 || []).forEach(function(q, i) {
+          var qId = 'p3-q' + i;
+          var v = userState.p3[i];
+          if (v !== undefined && String(v).trim() !== '') {
+            done++;
+            if (!userState.submitted) setNavClass(qId, 'done');
+          } else if (!userState.submitted) {
+            setNavClass(qId, '');
+          }
+        });
+
+        ['doneCount', 'mobDoneCount', 'drawerDoneCount'].forEach(function(id) {
+          var el = byId(id);
+          if (el) el.textContent = String(done);
+        });
+        return done;
+      }
+
+      function scrollToQ(qId) {
+        closeDrawer();
+        var el = byId(qId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.add('highlight');
+          setTimeout(function() { el.classList.remove('highlight'); }, 1200);
+        }
+      }
+
+      function openDrawer() {
+        var drawerContent = byId('drawerNavContent');
+        var desktopNav = byId('navRoot');
+        if (drawerContent && desktopNav && !drawerContent.innerHTML.trim()) {
+          drawerContent.innerHTML = desktopNav.innerHTML;
+          bindNavDots(drawerContent);
+        }
+        var d = byId('navDrawer');
+        if (d) d.classList.add('open');
+      }
+
+      function closeDrawer() {
+        var d = byId('navDrawer');
+        if (d) d.classList.remove('open');
+      }
+
+      function bindNavDots(scope) {
+        var dots = scope.querySelectorAll('.nav-dot[data-nav-for]');
+        for (var i = 0; i < dots.length; i++) {
+          (function(dot) {
+            dot.addEventListener('click', function() {
+              scrollToQ(dot.getAttribute('data-nav-for'));
+            });
+          })(dots[i]);
+        }
+      }
+
+      /* Safe arithmetic parser for student answers (handles 5/2, -3/4, 2,5, 2.5) */
+      function parseMathNum(raw) {
+        var s = String(raw || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+        if (!s) return NaN;
+        if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(s)) {
+          var parts = s.split('/');
+          var den = parseFloat(parts[1]);
+          if (den !== 0) return parseFloat(parts[0]) / den;
+          return NaN;
+        }
+        if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+        return NaN;
+      }
+
+      function isShortAnsMatch(userVal, acceptedList) {
+        var uRaw = String(userVal || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+        if (!uRaw) return false;
+        var uNum = parseMathNum(uRaw);
+        for (var i = 0; i < acceptedList.length; i++) {
+          var tRaw = String(acceptedList[i] || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+          if (uRaw.toLowerCase() === tRaw.toLowerCase()) return true;
+          var tNum = parseMathNum(tRaw);
+          if (!isNaN(uNum) && !isNaN(tNum) && Math.abs(uNum - tNum) < 1e-4) return true;
+        }
+        return false;
+      }
+
+      function sendToGoogleSheets(payload) {
+        var url = (EXAM_DATA.meta && EXAM_DATA.meta.google_sheet_url) || '';
+        var hasGasBridge = (typeof window.google !== 'undefined' && window.google.script && window.google.script.run);
+        if ((!url || !url.startsWith('http')) && !hasGasBridge) return;
+        lastSyncPayload = payload;
+        var box = byId('gsStatusBox');
+        var msg = byId('gsStatusMsg');
+        var retry = byId('gsRetryBtn');
+        if (box && msg) {
+          box.className = 'gs-status show gs-sending';
+          msg.textContent = '⏳ Đang gửi điểm về bảng tính của Thầy/Cô...';
+          if (retry) retry.style.display = 'none';
+        }
+        if (hasGasBridge && (!url || !url.startsWith('http'))) {
+          try {
+            window.google.script.run
+              .withSuccessHandler(function() {
+                if (box && msg) {
+                  box.className = 'gs-status show gs-ok';
+                  msg.textContent = '✅ Đã lưu kết quả về Google Sheets của Thầy/Cô thành công!';
+                  if (retry) retry.style.display = 'none';
+                }
+              })
+              .withFailureHandler(function() {
+                if (box && msg) {
+                  box.className = 'gs-status show gs-err';
+                  msg.textContent = '⚠️ Chưa gửi được điểm lên Google Sheets. Bấm Gửi lại.';
+                  if (retry) retry.style.display = 'inline-flex';
+                }
+              })
+              .saveExamScore(payload);
+            return;
+          } catch (e) {}
+        }
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function() {
+          if (box && msg) {
+            box.className = 'gs-status show gs-ok';
+            msg.textContent = '✅ Đã lưu kết quả về Google Sheets của Thầy/Cô thành công!';
+            if (retry) retry.style.display = 'none';
+          }
+        }).catch(function() {
+          if (box && msg) {
+            box.className = 'gs-status show gs-err';
+            msg.textContent = '⚠️ Mạng yếu nên chưa gửi được điểm lên Google Sheets.';
+            if (retry) retry.style.display = 'inline-flex';
+          }
+        });
+      }
+
+      function buildClassControlHtml(elemId, currentVal) {
+        var classes = (EXAM_DATA.meta && Array.isArray(EXAM_DATA.meta.classes)) ? EXAM_DATA.meta.classes : [];
+        if (classes.length > 0) {
+          var opts = '<option value="">-- Chọn lớp của em --</option>';
+          for (var i = 0; i < classes.length; i++) {
+            var cls = String(classes[i] || '').trim();
+            if (!cls) continue;
+            var sel = (currentVal === cls) ? ' selected' : '';
+            opts += '<option value="' + escapeHtml(cls) + '"' + sel + '>' + escapeHtml(cls) + '</option>';
+          }
+          return '<select id="' + elemId + '" class="field-control">' + opts + '</select>';
+        }
+        return '<input type="text" id="' + elemId + '" class="field-control" placeholder="Lớp (VD: 9A)..." value="' + escapeHtml(currentVal || '') + '">';
+      }
+
+      function requestSubmit() {
+        if (userState.submitted) {
+          var banner = byId('resultBanner');
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        var nameVal = (byId('studentName') ? byId('studentName').value : '').trim();
+        var classVal = (byId('studentClass') ? byId('studentClass').value : '').trim();
+        var done = updateProgress();
+        var left = Math.max(0, totalQuestions - done);
+
+        var needsInfoHtml = '';
+        if (!nameVal || !classVal) {
+          needsInfoHtml =
+            '<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:10px 12px; margin-bottom:12px;">' +
+              '<div style="font-weight:700; color:#92400e; margin-bottom:8px;">📋 Điền nhanh thông tin để lưu bài:</div>' +
+              '<input type="text" id="modalNameInput" class="field-control" placeholder="Họ và tên học sinh..." value="' + escapeHtml(nameVal) + '" style="margin-bottom:8px;">' +
+              buildClassControlHtml('modalClassInput', classVal) +
+            '</div>';
+        }
+
+        var warnText = left > 0
+          ? 'Bạn đã làm <b>' + done + '/' + totalQuestions + '</b> câu (còn <b>' + left + '</b> câu chưa hoàn thành). Bạn có chắc chắn muốn nộp bài ngay?'
+          : 'Bạn đã hoàn thành <b>' + totalQuestions + '/' + totalQuestions + '</b> câu! Xác nhận nộp bài để chấm điểm?';
+
+        openModal(
+          '<h3 class="cx-title">📝 Xác nhận nộp bài</h3>' +
+          needsInfoHtml +
+          '<div class="cx-body">' + warnText + '</div>' +
+          '<div class="cx-actions">' +
+            '<button type="button" class="btn btn-outline" id="cxCancelBtn">Tiếp tục làm</button>' +
+            '<button type="button" class="btn btn-primary" id="cxConfirmSubmitBtn">Nộp bài ngay</button>' +
+          '</div>'
+        );
+
+        byId('cxCancelBtn').onclick = closeModal;
+        byId('cxConfirmSubmitBtn').onclick = function() {
+          var mn = byId('modalNameInput');
+          var mc = byId('modalClassInput');
+          if (mn && mc) {
+            var n = mn.value.trim();
+            var c = mc.value.trim();
+            if (!n || !c) {
+              mn.style.borderColor = !n ? '#dc2626' : '#cbd5e1';
+              mc.style.borderColor = !c ? '#dc2626' : '#cbd5e1';
+              return;
+            }
+            userState.studentName = n;
+            userState.studentClass = c;
+            if (byId('studentName')) byId('studentName').value = n;
+            if (byId('studentClass')) byId('studentClass').value = c;
+          }
+          closeModal();
+          gradeAndFinish(false);
+        };
+      }
+
+      function gradeAndFinish(isAutoTimeout) {
+        if (userState.submitted) return;
+        userState.submitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        saveState();
+
+        if (byId('submitBtn')) byId('submitBtn').style.display = 'none';
+        if (byId('mobSubmitBtn')) byId('mobSubmitBtn').style.display = 'none';
+        if (byId('resetBtn')) byId('resetBtn').style.display = 'inline-flex';
+
+        var p1Pt = (EXAM_DATA.meta && EXAM_DATA.meta.p1_point) || 0.25;
+        var p3Pt = (EXAM_DATA.meta && EXAM_DATA.meta.p3_point) || 0.5;
+        var tfMap = [0, 0.1, 0.25, 0.5, 1.0];
+
+        /* 1. Grade Part I */
+        var p1List = EXAM_DATA.part1 || [];
+        var p1Correct = 0;
+        p1List.forEach(function(q, i) {
+          var qId = 'p1-q' + i;
+          var chosen = userState.p1[i];
+          var corr = q.answer;
+          var stEl = byId('st-' + qId);
+          var opts = document.querySelectorAll('.mc-opt[data-qidx="' + i + '"]');
+          for (var o = 0; o < opts.length; o++) {
+            var optEl = opts[o];
+            var oIdx = parseInt(optEl.getAttribute('data-oidx'), 10);
+            optEl.classList.remove('selected');
+            optEl.style.pointerEvents = 'none';
+            if (oIdx === corr) optEl.classList.add('correct');
+            else if (oIdx === chosen && chosen !== corr) optEl.classList.add('wrong');
+          }
+          if (stEl) stEl.classList.add('show');
+          if (chosen === corr) {
+            p1Correct++;
+            if (stEl) { stEl.textContent = 'Đúng (+' + p1Pt.toFixed(2).replace('.', ',') + 'đ)'; stEl.classList.add('st-ok'); }
+            setNavClass(qId, 'res-ok');
+          } else {
+            if (stEl) { stEl.textContent = (chosen === undefined || chosen === null) ? 'Bỏ trống (0đ)' : 'Sai (0đ)'; stEl.classList.add('st-err'); }
+            setNavClass(qId, 'res-err');
+          }
+          var bSol = byId('btn-sol-' + qId);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+        var p1Score = Math.round(p1Correct * p1Pt * 100) / 100;
+
+        /* 2. Grade Part II */
+        var p2List = EXAM_DATA.part2 || [];
+        var p2Score = 0;
+        var p2Full = 0;
+        p2List.forEach(function(q, i) {
+          var qId = 'p2-q' + i;
+          var stEl = byId('st-' + qId);
+          var obj = userState.p2[i] || {};
+          var subRight = 0;
+          (q.items || []).forEach(function(it, sIdx) {
+            var uVal = obj[sIdx];
+            var rowEl = byId('tfrow-' + qId + '-' + sIdx);
+            var tagEl = byId('tfans-' + qId + '-' + sIdx);
+            var btnT = byId('tfbtn-' + qId + '-' + sIdx + '-T');
+            var btnF = byId('tfbtn-' + qId + '-' + sIdx + '-F');
+            if (btnT) btnT.disabled = true;
+            if (btnF) btnF.disabled = true;
+            if (tagEl) {
+              tagEl.style.display = 'inline-block';
+              tagEl.textContent = 'Đáp án: ' + (it.answer ? 'Đúng' : 'Sai');
+            }
+            if (uVal === it.answer) {
+              subRight++;
+              if (rowEl) rowEl.classList.add('tf-correct');
+            } else {
+              if (rowEl) rowEl.classList.add('tf-wrong');
+            }
+          });
+          var qPts = tfMap[Math.min(4, subRight)] || 0;
+          p2Score += qPts;
+          if (subRight === (q.items || []).length && subRight > 0) p2Full++;
+          if (stEl) {
+            stEl.classList.add('show');
+            stEl.textContent = 'Đúng ' + subRight + '/' + (q.items || []).length + ' ý (+' + qPts.toFixed(2).replace('.', ',') + 'đ)';
+          }
+          if (subRight === 4) {
+            if (stEl) stEl.classList.add('st-ok');
+            setNavClass(qId, 'res-ok');
+          } else if (subRight > 0) {
+            if (stEl) stEl.classList.add('st-part');
+            setNavClass(qId, 'res-part');
+          } else {
+            if (stEl) stEl.classList.add('st-err');
+            setNavClass(qId, 'res-err');
+          }
+          var bSol = byId('btn-sol-' + qId);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+        p2Score = Math.round(p2Score * 100) / 100;
+
+        /* 3. Grade Part III */
+        var p3List = EXAM_DATA.part3 || [];
+        var p3Correct = 0;
+        p3List.forEach(function(q, i) {
+          var qId = 'p3-q' + i;
+          var inp = byId('sa-' + qId);
+          var fb = byId('safb-' + qId);
+          var stEl = byId('st-' + qId);
+          var chips = byId('sachips-' + qId);
+          if (inp) inp.disabled = true;
+          if (chips) chips.style.display = 'none';
+          if (stEl) stEl.classList.add('show');
+
+          var ok = isShortAnsMatch(userState.p3[i], q.accepted || []);
+          if (ok) {
+            p3Correct++;
+            if (inp) inp.classList.add('sa-correct');
+            if (fb) fb.innerHTML = '<span style="color:var(--success);">✓ Chính xác!</span>';
+            if (stEl) { stEl.textContent = 'Đúng (+' + p3Pt.toFixed(2).replace('.', ',') + 'đ)'; stEl.classList.add('st-ok'); }
+            setNavClass(qId, 'res-ok');
+          } else {
+            if (inp) inp.classList.add('sa-wrong');
+            if (fb) fb.innerHTML = '<span style="color:var(--danger);">✗ Đáp án đúng: <strong>' + escapeHtml((q.accepted || [])[0] || '') + '</strong></span>';
+            if (stEl) { stEl.textContent = 'Sai (0đ)'; stEl.classList.add('st-err'); }
+            setNavClass(qId, 'res-err');
+          }
+          var bSol = byId('btn-sol-' + qId);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+        var p3Score = Math.round(p3Correct * p3Pt * 100) / 100;
+
+        /* Open Part IV essays if any */
+        (EXAM_DATA.part4 || []).forEach(function(q, i) {
+          var bSol = byId('btn-sol-p4-q' + i);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+
+        var totalScore = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+        var spentSec = Math.max(0, durationSec - userState.remainingSeconds);
+        var spentMin = Math.floor(spentSec / 60);
+        var spentRem = spentSec % 60;
+        var timeSpentStr = spentMin + ' phút ' + spentRem + ' giây';
+
+        var sName = userState.studentName || (byId('studentName') ? byId('studentName').value.trim() : '') || 'Học sinh';
+        var sClass = userState.studentClass || (byId('studentClass') ? byId('studentClass').value.trim() : '') || '';
+
+        if (byId('totalScoreText')) byId('totalScoreText').textContent = totalScore.toFixed(2).replace('.', ',') + ' / 10,00 điểm';
+        if (byId('timeSpentText')) byId('timeSpentText').textContent = '⏱ Thời gian làm: ' + timeSpentStr;
+
+        var bdHtml = '';
+        if (p1List.length) bdHtml += '<div class="breakdown-box"><strong>Phần I (Nhiều lựa chọn):</strong><br>' + p1Correct + '/' + p1List.length + ' câu &mdash; <strong>' + p1Score.toFixed(2).replace('.', ',') + ' đ</strong></div>';
+        if (p2List.length) bdHtml += '<div class="breakdown-box"><strong>Phần II (Đúng/Sai):</strong><br>' + p2Full + '/' + p2List.length + ' câu trọn điểm &mdash; <strong>' + p2Score.toFixed(2).replace('.', ',') + ' đ</strong></div>';
+        if (p3List.length) bdHtml += '<div class="breakdown-box"><strong>Phần III (Trả lời ngắn):</strong><br>' + p3Correct + '/' + p3List.length + ' câu &mdash; <strong>' + p3Score.toFixed(2).replace('.', ',') + ' đ</strong></div>';
+        if (byId('scoreBreakdown')) byId('scoreBreakdown').innerHTML = bdHtml;
+
+        var banner = byId('resultBanner');
+        if (banner) banner.classList.add('show');
+
+        /* Copy updated result dots to mobile drawer */
+        var drawerContent = byId('drawerNavContent');
+        var desktopNav = byId('navRoot');
+        if (drawerContent && desktopNav) {
+          drawerContent.innerHTML = desktopNav.innerHTML;
+          bindNavDots(drawerContent);
+        }
+
+        /* Send to Google Sheets */
+        sendToGoogleSheets({
+          studentName: sName,
+          studentClass: sClass,
+          totalScore: totalScore,
+          part1Score: p1Score,
+          part2Score: p2Score,
+          part3Score: p3Score,
+          timeSpent: timeSpentStr,
+          tabSwitches: userState.tabSwitches,
+          answers: { p1: userState.p1, p2: userState.p2, p3: userState.p3 }
+        });
+
+        /* Show nice Score Summary Modal */
+        var evalMsg = totalScore >= 9 ? '🌟 Xuất sắc! Làm chủ hoàn toàn kiến thức.' :
+                      totalScore >= 8 ? '🎉 Rất giỏi! Tư duy và kỹ năng làm bài tốt.' :
+                      totalScore >= 6.5 ? '👍 Khá tốt! Hãy xem lại vài câu sai để đạt điểm tối đa.' :
+                      totalScore >= 5 ? '📖 Đạt trung bình! Mở lời giải chi tiết để củng cố kiến thức nhé.' :
+                      '💪 Cần ôn luyện thêm! Hãy đọc kỹ lời giải chi tiết từng câu bên dưới.';
+
+        openModal(
+          (isAutoTimeout ? '<div style="color:#dc2626; font-weight:700; text-align:center; margin-bottom:8px;">⏰ ĐÃ HẾT THỜI GIAN LÀM BÀI!</div>' : '') +
+          '<div class="cx-score-circle">' +
+            '<div style="font-size:1.75rem; font-weight:800; line-height:1;">' + totalScore.toFixed(2).replace('.', ',') + '</div>' +
+            '<div style="font-size:0.78rem; opacity:0.9;">/ 10 điểm</div>' +
+          '</div>' +
+          '<div style="text-align:center; font-weight:700; font-size:1.05rem; margin-bottom:4px;">' + evalMsg + '</div>' +
+          '<div style="text-align:center; font-size:0.88rem; color:var(--muted); margin-bottom:12px;">' + escapeHtml(sName) + (sClass ? ' • ' + escapeHtml(sClass) : '') + ' • ' + timeSpentStr + '</div>' +
+          '<div class="score-breakdown" style="margin-bottom:16px;">' + bdHtml + '</div>' +
+          '<div class="cx-actions" style="justify-content:center;">' +
+            '<button type="button" class="btn btn-primary" id="cxViewSolBtn">🔍 Xem lời giải chi tiết</button>' +
+            '<button type="button" class="btn btn-outline" id="cxCloseResBtn">Đóng</button>' +
+          '</div>'
+        );
+
+        byId('cxViewSolBtn').onclick = function() {
+          closeModal();
+          var sols = document.querySelectorAll('.sol-box');
+          for (var i = 0; i < sols.length; i++) sols[i].classList.add('open');
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        byId('cxCloseResBtn').onclick = function() {
+          closeModal();
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      }
+
+      function requestReset() {
+        openModal(
+          '<h3 class="cx-title">🔄 Làm lại đề thi?</h3>' +
+          '<div class="cx-body">Toàn bộ đáp án hiện tại sẽ được xóa để bạn bắt đầu lại từ đầu.</div>' +
+          '<div class="cx-actions">' +
+            '<button type="button" class="btn btn-outline" id="cxCancelReset">Hủy</button>' +
+            '<button type="button" class="btn btn-primary" id="cxConfirmReset">Đồng ý làm lại</button>' +
+          '</div>'
+        );
+        byId('cxCancelReset').onclick = closeModal;
+        byId('cxConfirmReset').onclick = function() {
+          try { localStorage.removeItem(storageKey); } catch (e) {}
+          location.reload();
+        };
+      }
+
+      /* Try upgrading Pure-CSS Math spans to KaTeX when CDN script loads */
+      function tryUpgradeKatex() {
+        if (typeof window.katex === 'undefined') return false;
+        var nodes = document.querySelectorAll('#appInteractive .mx[data-latex]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var texStr = el.getAttribute('data-latex');
+          var disp = el.getAttribute('data-disp') === '1';
+          if (!texStr) continue;
+          try {
+            var rendered = window.katex.renderToString(texStr, {
+              displayMode: disp,
+              throwOnError: true,
+              strict: false
+            });
+            el.innerHTML = rendered;
+            el.removeAttribute('data-latex');
+          } catch (e) {}
+        }
+        return true;
+      }
+
+      function initApp() {
+        loadState();
+        applySavedUiSelections();
+        updateProgress();
+
+        /* Bind Student Name / Class inputs */
+        var nameInp = byId('studentName');
+        var classInp = byId('studentClass');
+        if (nameInp) nameInp.addEventListener('input', function() { userState.studentName = this.value; saveState(); });
+        if (classInp) {
+          var onClassChange = function() { userState.studentClass = this.value; saveState(); };
+          classInp.addEventListener('input', onClassChange);
+          classInp.addEventListener('change', onClassChange);
+        }
+
+        /* Bind Part I MCQ options */
+        var mcOpts = document.querySelectorAll('.mc-opt[data-qidx]');
+        for (var i = 0; i < mcOpts.length; i++) {
+          (function(opt) {
+            opt.addEventListener('click', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var qIdx = parseInt(opt.getAttribute('data-qidx'), 10);
+              var oIdx = parseInt(opt.getAttribute('data-oidx'), 10);
+              userState.p1[qIdx] = oIdx;
+              var sibs = document.querySelectorAll('.mc-opt[data-qidx="' + qIdx + '"]');
+              for (var k = 0; k < sibs.length; k++) {
+                sibs[k].classList.toggle('selected', parseInt(sibs[k].getAttribute('data-oidx'), 10) === oIdx);
+              }
+              saveState();
+              updateProgress();
+            });
+          })(mcOpts[i]);
+        }
+
+        /* Bind Part II T/F buttons */
+        var tfBtns = document.querySelectorAll('.tf-btn[data-qidx]');
+        for (var j = 0; j < tfBtns.length; j++) {
+          (function(btn) {
+            btn.addEventListener('click', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var qIdx = parseInt(btn.getAttribute('data-qidx'), 10);
+              var sIdx = parseInt(btn.getAttribute('data-sidx'), 10);
+              var val = btn.getAttribute('data-val') === 'T';
+              if (!userState.p2[qIdx]) userState.p2[qIdx] = {};
+              userState.p2[qIdx][sIdx] = val;
+              var bT = byId('tfbtn-p2-q' + qIdx + '-' + sIdx + '-T');
+              var bF = byId('tfbtn-p2-q' + qIdx + '-' + sIdx + '-F');
+              if (bT) bT.classList.toggle('active-true', val === true);
+              if (bF) bF.classList.toggle('active-false', val === false);
+              saveState();
+              updateProgress();
+            });
+          })(tfBtns[j]);
+        }
+
+        /* Bind Part III Short Answer inputs + Quick mobile symbol chips */
+        var saInputs = document.querySelectorAll('.sa-input[data-qidx]');
+        for (var k = 0; k < saInputs.length; k++) {
+          (function(inp) {
+            inp.addEventListener('input', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var qIdx = parseInt(inp.getAttribute('data-qidx'), 10);
+              userState.p3[qIdx] = inp.value;
+              saveState();
+              updateProgress();
+            });
+          })(saInputs[k]);
+        }
+        var saChips = document.querySelectorAll('.sa-chip[data-target]');
+        for (var c = 0; c < saChips.length; c++) {
+          (function(chip) {
+            chip.addEventListener('click', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var target = byId(chip.getAttribute('data-target'));
+              if (!target) return;
+              var ch = chip.getAttribute('data-char');
+              if (ch === 'CLEAR') target.value = '';
+              else target.value = target.value + ch;
+              target.dispatchEvent(new Event('input'));
+              target.focus();
+            });
+          })(saChips[c]);
+        }
+
+        /* Bind Solution toggles */
+        var solBtns = document.querySelectorAll('.btn-sol[data-sol-for]');
+        for (var s = 0; s < solBtns.length; s++) {
+          (function(sb) {
+            sb.addEventListener('click', function() {
+              var box = byId('sol-' + sb.getAttribute('data-sol-for'));
+              if (box) box.classList.toggle('open');
+            });
+          })(solBtns[s]);
+        }
+
+        /* Bind Nav & Action buttons */
+        bindNavDots(document);
+        if (byId('submitBtn')) byId('submitBtn').addEventListener('click', requestSubmit);
+        if (byId('mobSubmitBtn')) byId('mobSubmitBtn').addEventListener('click', requestSubmit);
+        if (byId('resetBtn')) byId('resetBtn').addEventListener('click', requestReset);
+        if (byId('openDrawerBtn')) byId('openDrawerBtn').addEventListener('click', openDrawer);
+        if (byId('closeDrawerBtn')) byId('closeDrawerBtn').addEventListener('click', closeDrawer);
+        if (byId('navDrawer')) byId('navDrawer').addEventListener('click', closeDrawer);
+        if (byId('cxModal')) byId('cxModal').addEventListener('click', function() {
+          if (userState.lockedByTimeout && !userState.submitted) return;
+          closeModal();
+        });
+        if (byId('mobTopBtn')) byId('mobTopBtn').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        if (byId('gsRetryBtn')) byId('gsRetryBtn').addEventListener('click', function() { if (lastSyncPayload) sendToGoogleSheets(lastSyncPayload); });
+
+        /* Track tab visibility switches */
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden && !userState.submitted) {
+            userState.tabSwitches++;
+          }
+        });
+
+        /* Enable interactive view + start timer */
+        document.body.classList.add('js');
+        startTimer();
+
+        /* Attempt async KaTeX upgrade if loaded / loads within a few seconds */
+        if (!tryUpgradeKatex()) {
+          var tries = 0;
+          var kTimer = setInterval(function() {
+            tries++;
+            if (tryUpgradeKatex() || tries >= 25) clearInterval(kTimer);
+          }, 250);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

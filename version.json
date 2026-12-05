@@ -1,15 +1,23 @@
 {
   "name": "tao-de-toan-tuong-tu",
-  "version": "6.7.0",
-  "release_date": "2026-11-22",
-  "description": "Siêu Skill Toàn Năng GDPT 2018 (8-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp (đa ngữ cảnh & phân nhánh dạng con mọi môn học) + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE 100% Offline + Tạo đề & thẩm định 45 tiêu chí (8 nhóm A–H, đối chiếu YCCĐ CT GDPT 2018) + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline (Nhân bản giọng Thầy/Cô + 25 giọng 3 miền + Nghe thử trực tiếp trong chat) + Video Veo 3 + Video Tương Tác E-Learning.",
+  "version": "6.7.1",
+  "release_date": "2026-12-05",
+  "description": "Siêu Skill Toàn Năng GDPT 2018 (9-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE 100% Offline + Tạo đề & thẩm định 45 tiêu chí (YCCĐ CT GDPT 2018) + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline (Nhân bản giọng Thầy/Cô + 25 giọng 3 miền + Nghe thử trực tiếp trong chat) + Video Veo 3 + Video Tương Tác E-Learning + Đề Thi Tương Tác HTML Chuẩn GDPT 2018.",
   "author": "Antigravity Assistant & Thầy Cô Giáo",
   "github_repo": "nguyenvanthien1812-ops/skill-tao-de-tuong-tu",
   "changelog": {
+    "6.7.1": [
+      "NÂNG CẤP HỆ THỐNG BẢN QUYỀN VĨNH VIỄN & KHẮC PHỤC TRIỆT ĐỂ LỖI HỎI LẠI KEY (scripts/license_manager.py): Hỗ trợ cấp key Vĩnh viễn (Trọn đời, expiry 2099-12-31, license_type=lifetime), gỡ bỏ hoàn toàn giới hạn > 400 ngày, ổn định hóa Machine ID theo Hardware UUID (không đổi khi đổi Wi-Fi/LAN/VPN), vẫn tương thích 100% key MAC cũ (quét cả card mạng đang ngắt kết nối qua ipconfig/Registry), chọn key hạn xa nhất và tự động đồng bộ đầy đủ sang cả .gemini/config/skills và .gemini/antigravity/skills.",
+      "HỢP NHẤT TRỌN VẸN ĐỀ THI TƯƠNG TÁC HTML (v6.6.4) + CIT VOICE STUDIO OFFLINE (v6.7.0) + THẨM ĐỊNH YCCĐ 45 TIÊU CHÍ."
+    ],
     "6.7.0": [
       "TÍCH HỢP CIT VOICE STUDIO OFFLINE 100% + CÁCH 3 TỰ ĐỘNG ĐÁNH THỨC KHI CẦN (scripts/cit_voice_bridge.py & scripts/long_tieng_pptx.py): Tự động đánh thức CIT Voice Studio chạy ngầm khi lồng tiếng slide/video, hỗ trợ Giọng Nhân Bản của chính Thầy/Cô (thu âm 5-8s) + 25 giọng phát thanh viên 3 miền (48 kHz) và tự dự phòng Edge-TTS nếu máy chưa cài CIT.",
       "NGHE THỬ & CHỌN GIỌNG TRỰC TIẾP TRÊN KHUNG CHAT ANTIGRAVITY (--preview, --preview-batch --gender/--region, --set-default, --open-cit) & PHÒNG NGHE THỬ WEB (CHON_GIONG_DOC.bat): Giáo viên chỉ cần nhắn 'nghe thử 1 số giọng nữ ở miền bắc' hoặc 'nghe thử giọng Trúc Ly' ngay trên chat để nghe thử, lọc giới tính/vùng miền và ghim giọng mặc định.",
       "CÀI ĐẶT 1-CLICK TỪ GITHUB (CAI_DAT_CIT_VOICE.bat): Tải và cài đặt tự động CIT Voice Studio từ GitHub Releases chính thức mà không làm nặng dung lượng kho mã nguồn."
+    ],
+    "6.6.4": [
+      "TRUNG TÍNH THƯƠNG HIỆU 100% & TÙY CHỌN ĐẶT QUYỀN TÁC GIẢ RIÊNG CHO GIÁO VIÊN (scripts/interactive_exam_builder.py, templates/de_thi_online_template.html, templates/de_bai_giang_tuong_tac_template.html, references/onboarding_prompts.md): Gỡ bỏ toàn bộ tên mẫu/tác giả bên thứ ba mặc định; chỉ hiển thị tên tác giả, trường học và dòng © Bản quyền ở đầu đề & chân trang khi giáo viên chủ động khai báo (hoặc để trống sạch 100%); bổ sung câu hỏi gợi ý đặt quyền tác giả ngay trong quy trình tạo đề HTML.",
+      "TỐI ƯU GOOGLE SHEETS & APPS SCRIPT PHÂN LỚP TỰ ĐỘNG CHO GIÁO VIÊN DẠY NHIỀU LỚP: (1) Giao diện HTML cả 2 phong cách tự tạo ô danh sách chọn lớp <select> từ meta.classes (kèm thanh thông tin học sinh đầu trang ở Phong cách 2 & khóa bài yêu cầu chọn lớp khi hết giờ 00:00 ở Phong cách 1); (2) Google Apps Script tự chuyển tab đầu tiên thành 'Tổng hợp' (gom tất cả các lớp + thống kê toàn khối) và tự tách mỗi lớp sang 1 Tab riêng biệt ('9A', '9B', '9C'...), tự chuẩn hóa tên lớp ('Lớp 9A'/'9a' -> '9A'), tự sắp xếp thứ tự tab lớp và chống xung đột bằng LockService."
     ],
     "6.6.0": [
       "TÍCH HỢP CƠ CHẾ CHÙM ĐỀ SONG SONG ĐỘC LẬP HOÀN TOÀN (NON-OVERLAPPING PARALLEL EXAMS v6.6.0 - scripts/parallel_exam_generator.py & references/thiet_ke_va_kiem_dinh.md): Giải quyết triệt để phản ánh của giáo viên khi tạo từ 2 đến nhiều đề: xóa bỏ hoàn toàn hiện tượng chỉ đảo câu, đảo phương án trả lời hay thay số liệu cơ học.",
@@ -311,6 +319,11 @@
       "HOÀN THIỆN CƠ CHẾ BẢN QUYỀN ĐA CARD MẠNG: Tự động quét và nhận diện danh sách Machine ID dự phòng (Wi-Fi, LAN, v.v.), loại bỏ hoàn toàn hiện tượng báo sai máy khi giáo viên đổi mạng hoặc mang laptop về nhà.",
       "LOẠI BỎ HOÀN TOÀN BẪY THỜI HẠN > 400 NGÀY: Cho phép cấp bản quyền nhiều năm, gói vĩnh viễn hoặc gia hạn sớm mà không lo bị hệ thống hiểu lầm là key VIP rò rỉ.",
       "HỖ TRỢ CLONE & TỰ ĐỘNG CÀI ĐẶT TRÊN DỰ ÁN MỚI CHO AI AGENT: Người dùng chỉ cần nói 'tôi muốn clone repo này... và sử dụng trên dự án này', AI Agent sẽ tự động clone vào .agents/skills, cài đặt thư viện và nhận diện bản quyền."
+    ],
+    "6.6.3": [
+      "TÍCH HỢP TÍNH NĂNG TẠO ĐỀ THI TƯƠNG TÁC DẠNG HTML CHUẨN GDPT 2018 (scripts/interactive_exam_builder.py, templates/de_thi_online_template.html, templates/de_bai_giang_tuong_tac_template.html, references/tao_de_thi_tuong_tac_html.md): Hỗ trợ 2 phong cách (Thi & Kiểm tra Online và Bài giảng & Ôn tập Tương tác có Bảng nháp Whiteboard + Bút vẽ lời giải), công thức KaTeX 0.16 + SVG Vector sắc nét và chấm điểm tự động chuẩn Bộ GD&ĐT (lũy tiến Phần II 0,1 - 0,25 - 0,5 - 1,0đ).",
+      "KIẾN TRÚC KÉP TỐI ƯU DI ĐỘNG IPHONE/ANDROID & CHỐNG TRẮNG TRANG ZALO QUICKLOOK: Biên dịch sẵn Bản đọc tĩnh #static (Pure-CSS Math 0ms + SVG, không lộ LaTeX thô) và ẩn vỏ tương tác khi tắt JS; Zero alert()/confirm()/prompt() dùng Custom Modal; ô nhập >= 16px chống iOS zoom; Mobile Bottom Bar + Slide-up Drawer ma trận câu hỏi; nút gõ nhanh [−][,][/] Phần III và tự động lưu localStorage.",
+      "QUY TRÌNH DẪN DẮT 4 GIAI ĐOẠN + LƯU ĐIỂM GOOGLE SHEETS + GITHUB PAGES (Mục 20 onboarding_prompts.md): Gợi ý tinh tế lưu điểm Google Sheets (Apps Script doPost), hỗ trợ phát hành thành link web thực cho học sinh làm trực tiếp trên iPhone/Android (hướng dẫn 6 bước đưa lên GitHub Pages ngay sau bước Google Sheets, đồng thời hỗ trợ Vercel --deploy / Netlify Drop / Apps Script doGet)."
     ]
   }
 }
