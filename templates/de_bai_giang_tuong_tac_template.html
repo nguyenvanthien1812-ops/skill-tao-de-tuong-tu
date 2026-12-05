@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>__PAGE_TITLE__</title>
-  <meta name="author" content="__AUTHOR_NAME__">
+  __AUTHOR_META_TAG__
 
   <!-- KaTeX 0.16 CDN (Async non-blocking upgrade; Pure-CSS Math renders immediately offline at 0ms) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -132,7 +132,7 @@
     /* ============================================================
        HEADER & NAV
        ============================================================ */
-    header.htl-header {
+    header.ib-header {
       position: sticky;
       top: 0;
       z-index: 25;
@@ -145,9 +145,9 @@
       flex-wrap: wrap;
       box-shadow: 0 4px 16px rgba(13,71,161,.2);
     }
-    body.darkm header.htl-header { background: linear-gradient(135deg, #131b2b 0%, #1b2840 100%); }
-    header.htl-header .tt { font-weight: bold; font-size: .95rem; flex: 1; min-width: 10rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    header.htl-header .tt small { display: block; font-size: .74rem; opacity: .88; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.darkm header.ib-header { background: linear-gradient(135deg, #131b2b 0%, #1b2840 100%); }
+    header.ib-header .tt { font-weight: bold; font-size: .95rem; flex: 1; min-width: 10rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header.ib-header .tt small { display: block; font-size: .74rem; opacity: .88; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #score { font-weight: bold; background: rgba(255,255,255,.16); color: #fff; padding: .18rem .6rem; border: 1.5px solid rgba(255,255,255,.45); border-radius: 1rem; white-space: nowrap; }
     .tb {
       border: 1px solid rgba(255,255,255,.32);
@@ -199,6 +199,23 @@
     .qb.cur { outline: 3px solid var(--pri); outline-offset: 1px; }
 
     .layout { max-width: 1280px; margin: 0 auto; padding: .7rem .8rem 5.2rem; }
+    .ib-student-bar {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: .9rem;
+      padding: .65rem .85rem;
+      margin-bottom: .7rem;
+      gap: .55rem;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 12px rgba(15,35,80,.05);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .ib-student-bar.show { display: flex; }
+    body.gv .ib-student-bar { display: none !important; }
+    .ib-student-bar .ib-sfield { flex: 1 1 180px; min-width: 150px; }
+    .ib-student-bar .field-control { margin-bottom: 0; padding: .5rem .65rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -398,8 +415,8 @@
       html { font-size: calc(16px * var(--fs)); }
       .layout { padding: .45rem .45rem 4.8rem; }
       .card { padding: .7rem .65rem; }
-      header.htl-header { padding: .35rem .5rem; gap: .3rem; }
-      header.htl-header .tt { font-size: .84rem; min-width: 8rem; }
+      header.ib-header { padding: .35rem .5rem; gap: .3rem; }
+      header.ib-header .tt { font-size: .84rem; min-width: 8rem; }
       .qb { width: 2.25rem; height: 2.25rem; font-size: .92rem; }
       .opt { padding: .55rem .65rem; min-height: 3rem; }
       .dsb { width: 100%; }
@@ -484,7 +501,7 @@
 
     #credit { text-align: center; padding: .75rem .5rem 4rem; font-size: .88rem; opacity: .85; }
     @media print {
-      header.htl-header, #nav, #mbar, #wb-panel, .actions, .navbtm, .timer { display: none !important; }
+      header.ib-header, #nav, #mbar, #wb-panel, .actions, .navbtm, .timer { display: none !important; }
       #static { display: none !important; }
       #appInteractive { display: block !important; }
     }
@@ -508,13 +525,13 @@
   </div>
 
   <!-- =================================================================
-       ỨNG DỤNG TƯƠNG TÁC HỘI TUYỀN LỬA (Bật ngay khi JS chạy)
+       ỨNG DỤNG BÀI GIẢNG & ÔN TẬP TƯƠNG TÁC (Bật ngay khi JS chạy)
        ================================================================= -->
   <div id="appInteractive">
-    <header class="htl-header">
+    <header class="ib-header">
       <div class="tt">
         __BRAND_SHORT__
-        <small>__HEADER_SUBJECT__ • __AUTHOR_NAME__</small>
+        <small>__STYLE2_SUBHEADER__</small>
       </div>
       <div id="score">0 / 10</div>
       <button type="button" class="tb" id="mode">🧑‍🎓 Chế độ HS</button>
@@ -528,8 +545,9 @@
     <nav id="nav"></nav>
 
     <div class="layout">
+      <div id="studentTopBar" class="ib-student-bar"></div>
       <main id="main"></main>
-      <div id="credit">Biên soạn: <b>__AUTHOR_NAME__</b> • __HEADER_SCHOOL__</div>
+      __STYLE2_CREDIT_HTML__
     </div>
 
     <div id="mbar">
@@ -586,7 +604,7 @@
       'use strict';
 
       var EXAM_DATA = __EXAM_CONFIG_JSON__;
-      var QS = __HTL_QS_JSON__;
+      var QS = __IB_QS_JSON__;
 
       var PARTS = {
         I:   { name: 'PHẦN I. Trắc nghiệm nhiều phương án lựa chọn' },
@@ -889,7 +907,7 @@
           on: { click: function() { S.view = 'kq'; render(); } }
         }, '📊 Kết quả'));
         $('#score').textContent = fmt(total(), 2) + ' / 10';
-        document.documentElement.style.setProperty('--hh', $('header.htl-header').offsetHeight + 'px');
+        document.documentElement.style.setProperty('--hh', $('header.ib-header').offsetHeight + 'px');
         var cur = nav.querySelector('.qb.cur');
         if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
@@ -1178,7 +1196,8 @@
 
         var act = h('div', { cls: 'actions' });
         var gsUrl = (EXAM_DATA.meta && EXAM_DATA.meta.google_sheet_url) || '';
-        if (gsUrl && gsUrl.startsWith('http')) {
+        var hasGasBridge = !!(window.google && window.google.script && window.google.script.run);
+        if ((gsUrl && gsUrl.startsWith('http')) || hasGasBridge) {
           btn(act, '📤 Nộp điểm về Google Sheets Thầy/Cô', openSheetsSubmitModal, 'pri');
         }
         btn(act, '↺ Làm lại toàn bộ đề', function() {
@@ -1201,39 +1220,126 @@
         return card;
       }
 
+      var IB_STORE_KEY = 'ib_exam_' + ((EXAM_DATA.meta && EXAM_DATA.meta.slug) || 'default');
+      try {
+        var savedRaw = localStorage.getItem(IB_STORE_KEY);
+        if (savedRaw) {
+          var savedObj = JSON.parse(savedRaw);
+          if (savedObj && typeof savedObj.studentName === 'string') S.studentName = savedObj.studentName;
+          if (savedObj && typeof savedObj.studentClass === 'string') S.studentClass = savedObj.studentClass;
+        }
+      } catch (e) {}
+
+      function saveStudentMeta() {
+        try {
+          localStorage.setItem(IB_STORE_KEY, JSON.stringify({ studentName: S.studentName, studentClass: S.studentClass }));
+        } catch (e) {}
+      }
+
+      function buildIbClassFieldHtml(elemId, currentVal) {
+        var classes = (EXAM_DATA.meta && Array.isArray(EXAM_DATA.meta.classes)) ? EXAM_DATA.meta.classes : [];
+        if (classes.length > 0) {
+          var opts = '<option value="">-- Chọn lớp của em --</option>';
+          for (var i = 0; i < classes.length; i++) {
+            var cls = String(classes[i] || '').trim();
+            if (!cls) continue;
+            var sel = (currentVal === cls) ? ' selected' : '';
+            opts += '<option value="' + escAttr(cls) + '"' + sel + '>' + escAttr(cls) + '</option>';
+          }
+          return '<select id="' + elemId + '" class="field-control">' + opts + '</select>';
+        }
+        return '<input type="text" id="' + elemId + '" class="field-control" placeholder="Lớp (VD: 9A)..." value="' + escAttr(currentVal || '') + '">';
+      }
+
+      function collectIbAnswers() {
+        var ans = { p1: {}, p2: {}, p3: {} };
+        QS.forEach(function(q) {
+          if (q.part === 'I' && q.st.pick) ans.p1[q.no] = q.st.pick;
+          else if (q.part === 'II' && q.st.ds.some(function(v) { return v !== null; })) ans.p2[q.no] = q.st.ds;
+          else if (q.part === 'III' && String(q.st.val || '').trim()) ans.p3[q.no] = String(q.st.val).trim();
+        });
+        return ans;
+      }
+
+      function renderStudentTopBar() {
+        var bar = $('#studentTopBar');
+        if (!bar) return;
+        var gsUrl = (EXAM_DATA.meta && EXAM_DATA.meta.google_sheet_url) || '';
+        var hasGasBridge = !!(window.google && window.google.script && window.google.script.run);
+        var hasClasses = !!(EXAM_DATA.meta && Array.isArray(EXAM_DATA.meta.classes) && EXAM_DATA.meta.classes.length > 0);
+        if (!hasClasses && !hasGasBridge && (!gsUrl || !gsUrl.startsWith('http'))) {
+          bar.classList.remove('show');
+          return;
+        }
+        bar.classList.add('show');
+        var submitBtnHtml = ((gsUrl && gsUrl.startsWith('http')) || hasGasBridge)
+          ? '<button type="button" class="mini pri" id="ibTopSubmitBtn" style="padding:.52rem .85rem;font-weight:bold;white-space:nowrap;">📤 Nộp điểm</button>'
+          : '';
+        bar.innerHTML =
+          '<div class="ib-sfield"><input type="text" id="ibTopName" class="field-control" placeholder="Họ và tên học sinh *" value="' + escAttr(S.studentName) + '"></div>' +
+          '<div class="ib-sfield">' + buildIbClassFieldHtml('ibTopClass', S.studentClass) + '</div>' +
+          submitBtnHtml;
+        var nEl = $('#ibTopName'), cEl = $('#ibTopClass'), bEl = $('#ibTopSubmitBtn');
+        if (nEl) nEl.addEventListener('input', function() { S.studentName = this.value; saveStudentMeta(); });
+        if (cEl) {
+          var onCls = function() { S.studentClass = this.value; saveStudentMeta(); };
+          cEl.addEventListener('input', onCls);
+          cEl.addEventListener('change', onCls);
+        }
+        if (bEl) bEl.addEventListener('click', openSheetsSubmitModal);
+      }
+
       function openSheetsSubmitModal() {
         var gsUrl = (EXAM_DATA.meta && EXAM_DATA.meta.google_sheet_url) || '';
-        if (!gsUrl) return;
+        var hasGasBridge = !!(window.google && window.google.script && window.google.script.run);
+        if ((!gsUrl || !gsUrl.startsWith('http')) && !hasGasBridge) return;
         openModal(
           '<h3 style="margin:0 0 .5rem">📤 Gửi kết quả về Thầy/Cô</h3>' +
-          '<input type="text" id="htlName" class="field-control" placeholder="Họ và tên học sinh..." value="' + escAttr(S.studentName) + '">' +
-          '<input type="text" id="htlClass" class="field-control" placeholder="Lớp (VD: 12A1)..." value="' + escAttr(S.studentClass) + '">' +
-          '<div id="htlSendMsg" style="font-size:.9rem;margin-bottom:.7rem;"></div>' +
+          '<input type="text" id="ibName" class="field-control" placeholder="Họ và tên học sinh..." value="' + escAttr(S.studentName) + '">' +
+          buildIbClassFieldHtml('ibClass', S.studentClass) +
+          '<div id="ibSendMsg" style="font-size:.9rem;margin-bottom:.7rem;"></div>' +
           '<div style="display:flex;gap:.5rem;justify-content:flex-end">' +
-            '<button type="button" class="mini" id="htlClose">Đóng</button>' +
-            '<button type="button" class="mini pri" id="htlSend">Gửi điểm ngay</button>' +
+            '<button type="button" class="mini" id="ibClose">Đóng</button>' +
+            '<button type="button" class="mini pri" id="ibSend">Gửi điểm ngay</button>' +
           '</div>'
         );
-        $('#htlClose').onclick = closeModal;
-        $('#htlSend').onclick = function() {
-          var n = $('#htlName').value.trim(), c = $('#htlClass').value.trim();
-          if (!n || !c) { $('#htlSendMsg').innerHTML = '<span style="color:#c62828">Vui lòng nhập đầy đủ Họ tên và Lớp!</span>'; return; }
+        $('#ibClose').onclick = closeModal;
+        $('#ibSend').onclick = function() {
+          var n = $('#ibName').value.trim(), c = $('#ibClass').value.trim();
+          if (!n || !c) { $('#ibSendMsg').innerHTML = '<span style="color:#c62828">Vui lòng nhập đầy đủ Họ tên và chọn đúng Lớp!</span>'; return; }
           S.studentName = n; S.studentClass = c;
-          $('#htlSendMsg').innerHTML = '⏳ Đang gửi...';
+          saveStudentMeta();
+          if ($('#ibTopName')) $('#ibTopName').value = n;
+          if ($('#ibTopClass')) $('#ibTopClass').value = c;
+          $('#ibSendMsg').innerHTML = '⏳ Đang gửi điểm về bảng tính Thầy/Cô...';
           var byPart = function(p) { return Math.round(QS.filter(function(q) { return q.part === p; }).reduce(function(t, q) { return t + (score(q) || 0); }, 0) * 100) / 100; };
+          var payload = {
+            studentName: n, studentClass: c, totalScore: total(),
+            part1Score: byPart('I'), part2Score: byPart('II'), part3Score: byPart('III'),
+            timeSpent: 'Ôn tập tương tác', answers: collectIbAnswers()
+          };
+          if (hasGasBridge && (!gsUrl || !gsUrl.startsWith('http'))) {
+            try {
+              window.google.script.run
+                .withSuccessHandler(function() {
+                  $('#ibSendMsg').innerHTML = '<span style="color:#2e7d32"><b>✅ Đã lưu điểm vào Google Sheets thành công!</b></span>';
+                })
+                .withFailureHandler(function() {
+                  $('#ibSendMsg').innerHTML = '<span style="color:#c62828">⚠️ Lỗi kết nối, bấm Gửi điểm ngay để thử lại.</span>';
+                })
+                .saveExamScore(payload);
+              return;
+            } catch (e) {}
+          }
           fetch(gsUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              studentName: n, studentClass: c, totalScore: total(),
-              part1Score: byPart('I'), part2Score: byPart('II'), part3Score: byPart('III'),
-              timeSpent: 'Ôn tập tương tác', answers: {}
-            })
+            body: JSON.stringify(payload)
           }).then(function() {
-            $('#htlSendMsg').innerHTML = '<span style="color:#2e7d32"><b>✅ Đã gửi điểm thành công!</b></span>';
+            $('#ibSendMsg').innerHTML = '<span style="color:#2e7d32"><b>✅ Đã gửi điểm thành công về Google Sheets!</b></span>';
           }).catch(function() {
-            $('#htlSendMsg').innerHTML = '<span style="color:#c62828">⚠️ Lỗi mạng, bấm Gửi lại sau ít giây.</span>';
+            $('#ibSendMsg').innerHTML = '<span style="color:#c62828">⚠️ Lỗi mạng, bấm Gửi lại sau ít giây.</span>';
           });
         };
       }
@@ -1377,6 +1483,7 @@
 
         initWhiteboard();
         document.body.classList.add('js');
+        renderStudentTopBar();
         render();
 
         var kTries = 0;

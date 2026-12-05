@@ -7,13 +7,13 @@ HỆ THỐNG TỰ ĐỘNG TẠO ĐỀ THI TƯƠNG TÁC DẠNG HTML CHUẨN GDPT 
 
 Tính năng cốt lõi:
 1. Hỗ trợ 2 Phong cách sư phạm chuẩn mực:
-   - Style 1 (exam_online): "Thi & Kiểm tra Online" (mẫu Đề 323 nâng cấp mobile:
+   - Style 1 (exam_online): "Thi & Kiểm tra Online" (giao diện thi trực tuyến:
      HUD đồng hồ đếm ngược, Bottom Bar + Slide-up Drawer Ma trận câu hỏi, Đúng/Sai
      dạng thẻ trên màn hình nhỏ, nút gõ nhanh − , / cho Trả lời ngắn, Auto-save
-     localStorage, Custom Modal chống chặn WebView Zalo, đồng bộ Google Sheets).
-   - Style 2 (interactive_board): "Bài giảng & Ôn tập Tương tác" (mẫu Hội Tuyền Lửa:
+     localStorage, Custom Modal chống chặn WebView Zalo, đồng bộ Google Sheets phân lớp).
+   - Style 2 (interactive_board): "Bài giảng & Ôn tập Tương tác" (chia đôi màn hình:
      Bảng trắng nháp tay cảm ứng, Cây viết chú thích lời giải, Dark Mode, Gợi ý
-     từng bậc, Lời giải từng bước, Chế độ GV/HS, đồng bộ Google Sheets).
+     từng bậc, Lời giải từng bước, Chế độ GV/HS, đồng bộ Google Sheets phân lớp).
 2. Kiến trúc Kép (#static + #appInteractive) chống lỗi iPhone Zalo QuickLook:
    - Tự động chuyển toàn bộ công thức LaTeX ($...$, $$...$$) sang Pure HTML/CSS
      Math (.fr, .sq .rad, .vec, .hat, .cases, sup/sub, ký hiệu Unicode) cho cả
@@ -376,6 +376,23 @@ def _slugify(text: str) -> str:
     return s[:48] or "de_thi_tuong_tac"
 
 
+def _normalize_classes(raw_classes) -> list[str]:
+    """Chuẩn hóa danh sách lớp học để dựng dropdown chọn lớp chính xác cho Google Sheets phân tab."""
+    items = []
+    if isinstance(raw_classes, str):
+        items = [x.strip() for x in re.split(r"[,;\n|]+", raw_classes) if x.strip()]
+    elif isinstance(raw_classes, (list, tuple)):
+        items = [str(x).strip() for x in raw_classes if str(x).strip()]
+    seen = set()
+    out = []
+    for c in items:
+        key = c.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out
+
+
 def normalize_exam_data(raw: dict) -> dict:
     """Chuẩn hóa mọi biến thể JSON đề thi về cấu trúc thống nhất chuẩn GDPT 2018."""
     meta_in = raw.get("meta") or {}
@@ -384,24 +401,30 @@ def normalize_exam_data(raw: dict) -> dict:
         duration_min = max(1, int(round(raw["durationSeconds"] / 60)))
     duration_min = int(duration_min or 90)
 
-    title = meta_in.get("title") or raw.get("title") or "ĐỀ KIỂM TRA TƯƠNG TÁC"
+    title = str(meta_in.get("title") or raw.get("title") or "ĐỀ KIỂM TRA TƯƠNG TÁC").strip()
     style = str(meta_in.get("style") or raw.get("style") or "exam_online").strip().lower()
-    if style in ("1", "online", "323", "ma323", "exam_online"):
+    if style in ("1", "online", "exam", "exam_online"):
         style = "exam_online"
-    elif style in ("2", "htl", "hoi_tuyen_lua", "interactive", "interactive_board"):
+    elif style in ("2", "board", "lecture", "interactive", "interactive_board"):
         style = "interactive_board"
     else:
         style = "exam_online"
 
+    classes = _normalize_classes(
+        meta_in.get("classes") if meta_in.get("classes") is not None else raw.get("classes")
+    )
+
     meta = {
         "title": title,
-        "brand_short": meta_in.get("brand_short") or title,
-        "org": meta_in.get("org") or "SỞ GIÁO DỤC VÀ ĐÀO TẠO",
-        "school": meta_in.get("school") or "TRƯỜNG THCS - THPT",
-        "subject": meta_in.get("subject") or "Môn: TOÁN",
-        "date": meta_in.get("date") or f"Chuẩn GDPT 2018 • {duration_min} phút",
-        "code": meta_in.get("code") or "Mã đề 001",
-        "author": meta_in.get("author") or "Giáo viên biên soạn",
+        "brand_short": str(meta_in.get("brand_short") or title).strip(),
+        "org": str(meta_in.get("org") or "").strip(),
+        "school": str(meta_in.get("school") or "").strip(),
+        "subject": str(meta_in.get("subject") or "Môn: TOÁN").strip(),
+        "date": str(meta_in.get("date") or f"Chuẩn GDPT 2018 • {duration_min} phút").strip(),
+        "code": str(meta_in.get("code") or "Mã đề 001").strip(),
+        "author": str(meta_in.get("author") or "").strip(),
+        "copyright": str(meta_in.get("copyright") or meta_in.get("copyright_text") or meta_in.get("license_note") or "").strip(),
+        "classes": classes,
         "duration_minutes": duration_min,
         "p1_point": float(meta_in.get("p1_point") or 0.25),
         "p3_point": float(meta_in.get("p3_point") or 0.5),
@@ -522,14 +545,88 @@ def _wrap_fig_html(fig: str) -> str:
     return f'<div style="text-align:center; margin:8px 0;">{f}</div>'
 
 
+def _build_author_parts(m: dict) -> dict:
+    """Tạo các đoạn HTML hiển thị đơn vị & quyền tác giả CHỈ KHI giáo viên có khai báo."""
+    org = m.get("org", "").strip()
+    school = m.get("school", "").strip()
+    author = m.get("author", "").strip()
+    copyright_txt = m.get("copyright", "").strip()
+
+    left_lines = []
+    if org:
+        left_lines.append(f'<div style="font-weight:700;">{html_lib.escape(org)}</div>')
+    if school:
+        left_lines.append(f'<div style="font-weight:700; text-decoration:underline;">{html_lib.escape(school)}</div>')
+    if author:
+        left_lines.append(f'<div style="font-size:0.88rem; color:var(--primary-dark); font-weight:600; margin-top:4px;">Biên soạn: {html_lib.escape(author)}</div>')
+    elif copyright_txt:
+        left_lines.append(f'<div style="font-size:0.86rem; color:var(--primary-dark); font-weight:600; margin-top:4px;">{html_lib.escape(copyright_txt)}</div>')
+    left_lines.append(f'<div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">(Đề gồm __TOTAL_QUESTIONS__ câu)</div>')
+
+    top_org_school = " &bull; ".join(html_lib.escape(x) for x in (org, school) if x)
+    static_author_line = (
+        f'<div style="font-size:0.88rem; color:#1e40af; font-weight:600; margin-top:3px;">'
+        f'{"Biên soạn: " + html_lib.escape(author) if author else html_lib.escape(copyright_txt)}'
+        f'</div>'
+        if (author or copyright_txt) else ""
+    )
+
+    credit_bits = []
+    if author:
+        credit_bits.append(f'Biên soạn: <b>{html_lib.escape(author)}</b>')
+    if school:
+        credit_bits.append(html_lib.escape(school))
+    if copyright_txt:
+        credit_bits.append(html_lib.escape(copyright_txt))
+
+    credit_inner = " &bull; ".join(credit_bits)
+    author_footer_html = f'<footer class="exam-author-footer">{credit_inner}</footer>' if credit_inner else ""
+    style2_credit_html = f'<div id="credit">{credit_inner}</div>' if credit_inner else ""
+    author_meta_tag = (
+        f'<meta name="author" content="{html_lib.escape(author or copyright_txt, quote=True)}">'
+        if (author or copyright_txt) else ""
+    )
+    style2_subheader = (
+        f'{html_lib.escape(m["subject"])} • {html_lib.escape(author or copyright_txt)}'
+        if (author or copyright_txt) else html_lib.escape(m["subject"])
+    )
+
+    return {
+        "style1_left_header": "".join(left_lines),
+        "top_org_school": top_org_school,
+        "static_author_line": static_author_line,
+        "author_footer_html": author_footer_html,
+        "style2_credit_html": style2_credit_html,
+        "author_meta_tag": author_meta_tag,
+        "style2_subheader": style2_subheader,
+    }
+
+
+def _build_style1_class_control_html(classes: list[str]) -> str:
+    """Dựng <select> chọn lớp nếu giáo viên có danh sách lớp, ngược lại dựng ô <input>."""
+    if classes:
+        opts = ['<option value="">-- Chọn lớp của em --</option>']
+        for cls in classes:
+            esc = html_lib.escape(cls, quote=True)
+            opts.append(f'<option value="{esc}">{html_lib.escape(cls)}</option>')
+        return f'<select id="studentClass" class="field-control">{"".join(opts)}</select>'
+    return '<input type="text" id="studentClass" class="field-control" placeholder="Ví dụ: 9A">'
+
+
 def build_static_body_html(data: dict) -> str:
     """Dựng toàn bộ đề tĩnh thuần HTML + Pure CSS Math để hoạt động 100% khi JS bị chặn."""
     m = data["meta"]
+    ap = _build_author_parts(m)
+    org_school_row = (
+        f'<div style="font-weight:700; margin-bottom:4px;">{ap["top_org_school"]}</div>'
+        if ap["top_org_school"] else ""
+    )
     chunks = [
         f'<div class="st-header-card">'
-        f'<div style="font-weight:700;">{html_lib.escape(m["org"])} &bull; {html_lib.escape(m["school"])}</div>'
+        f'{org_school_row}'
         f'<h2 style="margin:6px 0 4px; font-size:1.12rem;">{html_lib.escape(m["title"])}</h2>'
         f'<div style="color:#475569; font-size:0.92rem;">{html_lib.escape(m["subject"])} &bull; {html_lib.escape(m["date"])}</div>'
+        f'{ap["static_author_line"]}'
         f'</div>'
     ]
 
@@ -880,14 +977,14 @@ def build_interactive_exam(
     data = normalize_exam_data(exam_data_raw)
     if style:
         s_norm = str(style).strip().lower()
-        if s_norm in ("1", "online", "323", "exam_online"):
+        if s_norm in ("1", "online", "exam", "exam_online"):
             data["meta"]["style"] = "exam_online"
-        elif s_norm in ("2", "htl", "hoi_tuyen_lua", "interactive_board"):
+        elif s_norm in ("2", "board", "lecture", "interactive", "interactive_board"):
             data["meta"]["style"] = "interactive_board"
 
     chosen_style = data["meta"]["style"]
     tpl_name = (
-        "de_tuong_tac_hoi_tuyen_lua_template.html"
+        "de_bai_giang_tuong_tac_template.html"
         if chosen_style == "interactive_board"
         else "de_thi_online_template.html"
     )
@@ -897,7 +994,10 @@ def build_interactive_exam(
 
     tpl_html = tpl_path.read_text(encoding="utf-8")
     m = data["meta"]
+    ap = _build_author_parts(m)
     static_html = build_static_body_html(data)
+    if ap["author_footer_html"]:
+        static_html += ap["author_footer_html"]
 
     # Tránh chuỗi '</script>' bên trong JSON phá thẻ <script>
     config_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -908,10 +1008,16 @@ def build_interactive_exam(
         "__BADGE_CODE__": html_lib.escape(m["code"]),
         "__HEADER_ORG__": html_lib.escape(m["org"]),
         "__HEADER_SCHOOL__": html_lib.escape(m["school"]),
+        "__STYLE1_LEFT_HEADER_HTML__": ap["style1_left_header"].replace("__TOTAL_QUESTIONS__", str(data["totalQuestions"])),
+        "__STYLE1_CLASS_CONTROL_HTML__": _build_style1_class_control_html(m["classes"]),
         "__HEADER_TITLE__": html_lib.escape(m["title"]),
         "__HEADER_SUBJECT__": html_lib.escape(m["subject"]),
         "__HEADER_DATE__": html_lib.escape(m["date"]),
         "__AUTHOR_NAME__": html_lib.escape(m["author"]),
+        "__AUTHOR_META_TAG__": ap["author_meta_tag"],
+        "__AUTHOR_FOOTER_HTML__": ap["author_footer_html"],
+        "__STYLE2_SUBHEADER__": ap["style2_subheader"],
+        "__STYLE2_CREDIT_HTML__": ap["style2_credit_html"],
         "__DURATION_MINUTES__": str(m["duration_minutes"]),
         "__TOTAL_QUESTIONS__": str(data["totalQuestions"]),
         "__STATIC_BODY_HTML__": static_html,
@@ -923,8 +1029,8 @@ def build_interactive_exam(
         replacements["__INTERACTIVE_QUESTIONS_HTML__"] = q_html
         replacements["__INTERACTIVE_NAV_HTML__"] = nav_html
     else:
-        htl_qs = _build_style2_qs_list(data)
-        replacements["__HTL_QS_JSON__"] = json.dumps(htl_qs, ensure_ascii=False).replace("</", "<\\/")
+        ib_qs = _build_style2_qs_list(data)
+        replacements["__IB_QS_JSON__"] = json.dumps(ib_qs, ensure_ascii=False).replace("</", "<\\/")
 
     out_html = tpl_html
     for k, v in replacements.items():

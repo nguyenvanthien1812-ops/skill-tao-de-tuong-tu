@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>__PAGE_TITLE__</title>
+  __AUTHOR_META_TAG__
 
   <!-- KaTeX 0.16 CDN (Async non-blocking upgrade; Pure-CSS Math renders immediately offline at 0ms) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -447,6 +448,14 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.9rem;
+    }
+    .exam-author-footer {
+      text-align: center;
+      margin: 18px auto 6px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
     }
     .gs-status {
       margin-top: 10px;
@@ -899,9 +908,7 @@
         <section class="exam-header" id="candidateCard">
           <div class="header-grid">
             <div>
-              <div style="font-weight:700;">__HEADER_ORG__</div>
-              <div style="font-weight:700; text-decoration:underline;">__HEADER_SCHOOL__</div>
-              <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">(Đề gồm __TOTAL_QUESTIONS__ câu)</div>
+              __STYLE1_LEFT_HEADER_HTML__
             </div>
             <div>
               <div style="font-weight:700;">__HEADER_TITLE__</div>
@@ -916,8 +923,8 @@
               <input type="text" id="studentName" class="field-control" placeholder="Ví dụ: Nguyễn Văn An">
             </div>
             <div class="field-group">
-              <label for="studentClass">Lớp / Số báo danh <span style="color:var(--danger)">*</span></label>
-              <input type="text" id="studentClass" class="field-control" placeholder="Ví dụ: 9A1">
+              <label for="studentClass">Lớp <span style="color:var(--danger)">*</span></label>
+              __STYLE1_CLASS_CONTROL_HTML__
             </div>
           </div>
         </section>
@@ -940,6 +947,7 @@
         <div id="questionsRoot">
           __INTERACTIVE_QUESTIONS_HTML__
         </div>
+        __AUTHOR_FOOTER_HTML__
       </main>
 
       <aside class="sidebar">
@@ -1087,9 +1095,48 @@
           updateTimerUI();
           if (userState.remainingSeconds <= 0) {
             clearInterval(timerInterval);
-            gradeAndFinish(true);
+            handleAutoTimeout();
           }
         }, 1000);
+      }
+
+      function handleAutoTimeout() {
+        if (userState.submitted) return;
+        userState.lockedByTimeout = true;
+        var nameVal = (userState.studentName || (byId('studentName') ? byId('studentName').value : '') || '').trim();
+        var classVal = (userState.studentClass || (byId('studentClass') ? byId('studentClass').value : '') || '').trim();
+        if (nameVal && classVal) {
+          userState.studentName = nameVal;
+          userState.studentClass = classVal;
+          gradeAndFinish(true);
+          return;
+        }
+        openModal(
+          '<h3 class="cx-title" style="color:#dc2626;">⏰ Đã hết thời gian làm bài!</h3>' +
+          '<div class="cx-body" style="margin-bottom:10px;">Hệ thống đã khóa bài làm. Em vui lòng điền <b>Họ và tên</b> và chọn đúng <b>Lớp</b> để ghi nhận điểm vào bảng của Thầy/Cô:</div>' +
+          '<input type="text" id="modalNameInput" class="field-control" placeholder="Họ và tên học sinh..." value="' + escapeHtml(nameVal) + '" style="margin-bottom:8px;">' +
+          buildClassControlHtml('modalClassInput', classVal) +
+          '<div class="cx-actions" style="margin-top:12px; justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-primary" id="cxTimeoutSubmitBtn">📤 Ghi nhận & Xem điểm</button>' +
+          '</div>'
+        );
+        byId('cxTimeoutSubmitBtn').onclick = function() {
+          var mn = byId('modalNameInput');
+          var mc = byId('modalClassInput');
+          var n = mn ? mn.value.trim() : '';
+          var c = mc ? mc.value.trim() : '';
+          if (!n || !c) {
+            if (mn) mn.style.borderColor = !n ? '#dc2626' : '#cbd5e1';
+            if (mc) mc.style.borderColor = !c ? '#dc2626' : '#cbd5e1';
+            return;
+          }
+          userState.studentName = n;
+          userState.studentClass = c;
+          if (byId('studentName')) byId('studentName').value = n;
+          if (byId('studentClass')) byId('studentClass').value = c;
+          closeModal();
+          gradeAndFinish(true);
+        };
       }
 
       function applySavedUiSelections() {
@@ -1288,6 +1335,21 @@
         });
       }
 
+      function buildClassControlHtml(elemId, currentVal) {
+        var classes = (EXAM_DATA.meta && Array.isArray(EXAM_DATA.meta.classes)) ? EXAM_DATA.meta.classes : [];
+        if (classes.length > 0) {
+          var opts = '<option value="">-- Chọn lớp của em --</option>';
+          for (var i = 0; i < classes.length; i++) {
+            var cls = String(classes[i] || '').trim();
+            if (!cls) continue;
+            var sel = (currentVal === cls) ? ' selected' : '';
+            opts += '<option value="' + escapeHtml(cls) + '"' + sel + '>' + escapeHtml(cls) + '</option>';
+          }
+          return '<select id="' + elemId + '" class="field-control">' + opts + '</select>';
+        }
+        return '<input type="text" id="' + elemId + '" class="field-control" placeholder="Lớp (VD: 9A)..." value="' + escapeHtml(currentVal || '') + '">';
+      }
+
       function requestSubmit() {
         if (userState.submitted) {
           var banner = byId('resultBanner');
@@ -1306,7 +1368,7 @@
             '<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:10px 12px; margin-bottom:12px;">' +
               '<div style="font-weight:700; color:#92400e; margin-bottom:8px;">📋 Điền nhanh thông tin để lưu bài:</div>' +
               '<input type="text" id="modalNameInput" class="field-control" placeholder="Họ và tên học sinh..." value="' + escapeHtml(nameVal) + '" style="margin-bottom:8px;">' +
-              '<input type="text" id="modalClassInput" class="field-control" placeholder="Lớp (VD: 9A1)..." value="' + escapeHtml(classVal) + '">' +
+              buildClassControlHtml('modalClassInput', classVal) +
             '</div>';
         }
 
@@ -1601,14 +1663,18 @@
         var nameInp = byId('studentName');
         var classInp = byId('studentClass');
         if (nameInp) nameInp.addEventListener('input', function() { userState.studentName = this.value; saveState(); });
-        if (classInp) classInp.addEventListener('input', function() { userState.studentClass = this.value; saveState(); });
+        if (classInp) {
+          var onClassChange = function() { userState.studentClass = this.value; saveState(); };
+          classInp.addEventListener('input', onClassChange);
+          classInp.addEventListener('change', onClassChange);
+        }
 
         /* Bind Part I MCQ options */
         var mcOpts = document.querySelectorAll('.mc-opt[data-qidx]');
         for (var i = 0; i < mcOpts.length; i++) {
           (function(opt) {
             opt.addEventListener('click', function() {
-              if (userState.submitted) return;
+              if (userState.submitted || userState.lockedByTimeout) return;
               var qIdx = parseInt(opt.getAttribute('data-qidx'), 10);
               var oIdx = parseInt(opt.getAttribute('data-oidx'), 10);
               userState.p1[qIdx] = oIdx;
@@ -1627,7 +1693,7 @@
         for (var j = 0; j < tfBtns.length; j++) {
           (function(btn) {
             btn.addEventListener('click', function() {
-              if (userState.submitted) return;
+              if (userState.submitted || userState.lockedByTimeout) return;
               var qIdx = parseInt(btn.getAttribute('data-qidx'), 10);
               var sIdx = parseInt(btn.getAttribute('data-sidx'), 10);
               var val = btn.getAttribute('data-val') === 'T';
@@ -1648,7 +1714,7 @@
         for (var k = 0; k < saInputs.length; k++) {
           (function(inp) {
             inp.addEventListener('input', function() {
-              if (userState.submitted) return;
+              if (userState.submitted || userState.lockedByTimeout) return;
               var qIdx = parseInt(inp.getAttribute('data-qidx'), 10);
               userState.p3[qIdx] = inp.value;
               saveState();
@@ -1660,7 +1726,7 @@
         for (var c = 0; c < saChips.length; c++) {
           (function(chip) {
             chip.addEventListener('click', function() {
-              if (userState.submitted) return;
+              if (userState.submitted || userState.lockedByTimeout) return;
               var target = byId(chip.getAttribute('data-target'));
               if (!target) return;
               var ch = chip.getAttribute('data-char');
@@ -1691,7 +1757,10 @@
         if (byId('openDrawerBtn')) byId('openDrawerBtn').addEventListener('click', openDrawer);
         if (byId('closeDrawerBtn')) byId('closeDrawerBtn').addEventListener('click', closeDrawer);
         if (byId('navDrawer')) byId('navDrawer').addEventListener('click', closeDrawer);
-        if (byId('cxModal')) byId('cxModal').addEventListener('click', closeModal);
+        if (byId('cxModal')) byId('cxModal').addEventListener('click', function() {
+          if (userState.lockedByTimeout && !userState.submitted) return;
+          closeModal();
+        });
         if (byId('mobTopBtn')) byId('mobTopBtn').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         if (byId('gsRetryBtn')) byId('gsRetryBtn').addEventListener('click', function() { if (lastSyncPayload) sendToGoogleSheets(lastSyncPayload); });
 

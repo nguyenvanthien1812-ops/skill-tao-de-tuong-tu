@@ -898,38 +898,36 @@ Agent xuất ngay phản hồi **hướng dẫn chi tiết từng bước cho c�
 > [!IMPORTANT]
 > **CHỈ THỊ BƯỚC TIẾP THEO SAU KHI ĐỔI MẬT KHẨU XONG:** Bất cứ khi nào Agent vừa chạy `update_teacher_password()` đổi mật khẩu xong cho Giáo viên, ở cuối thông báo xác nhận thành công, Agent **BẮT BUỘC PHẢI NHẮC LẠI NGAY 4 BƯỚC CẬP NHẬT LÊN NETLIFY GIỮ NGUYÊN LINK CŨ** (Mở `app.netlify.com` $\to$ bấm vào **tên bài giảng cũ** [không bấm *Add new project*] $\to$ vào tab **`Deploys`** $\to$ kéo thả **CẢ THƯ MỤC** vừa đổi mật khẩu vào khung cập nhật $\to$ bấm `Ctrl + F5` kiểm tra)!
 
-
-
 #### 2️⃣0️⃣ KHI GIÁO VIÊN NÓI: "tôi muốn tạo ra một đề tương tác dạng html" (HOẶC "tạo đề tương tác dạng html", "tạo đề tương tác", "làm đề tương tác", "tôi muốn tạo đề tương tác", "đề tương tác html", "đề thi html"...)
 
-Agent tuân thủ nghiêm ngặt **Quy trình 4 Giai đoạn Tiết lộ dần thông tin (Progressive Disclosure)** (từ chọn phong cách $\rightarrow$ tạo đề $\rightarrow$ lưu điểm Google Sheets $\rightarrow$ đưa lên GitHub Pages thành link gửi học sinh làm mượt trên điện thoại):
+Agent tuân thủ nghiêm ngặt **Quy trình 4 Giai đoạn Tiết lộ dần thông tin (Progressive Disclosure)** (từ chọn phong cách $\rightarrow$ đặt quyền tác giả & danh sách lớp $\rightarrow$ Google Sheets tự phân tab từng lớp $\rightarrow$ đưa lên GitHub Pages thành link gửi học sinh làm mượt trên điện thoại):
 
-##### 🟢 Giai đoạn 1: Giới thiệu 2 phong cách kèm ưu điểm & sự phù hợp
+##### 🟢 Giai đoạn 1: Giới thiệu 2 phong cách kèm ưu điểm & sự phù hợp (100% trung tính, không gắn tên mẫu bên thứ ba)
 Ngay khi giáo viên nhắn câu mồi, Agent xuất ngay phản hồi:
-> "Dạ chào Thầy/Cô! Em rất sẵn lòng giúp Thầy/Cô tạo ngay một đề thi tương tác dạng HTML chuẩn GDPT 2018 (công thức toán MathJax sắc nét 100%, hình vẽ vector SVG không vỡ hạt, chạy offline hoặc gửi Zalo làm ngay trên điện thoại).
+> "Dạ chào Thầy/Cô! Em rất sẵn lòng giúp Thầy/Cô tạo ngay một đề thi tương tác dạng HTML chuẩn GDPT 2018 (công thức toán KaTeX/Pure-CSS sắc nét trên cả máy tính và điện thoại, hình vẽ vector SVG không vỡ hạt, chạy offline hoặc đưa thành link web gửi Zalo học sinh làm bài mượt mà).
 >
-> Hiện tại, em có **2 phong cách thiết kế chuyên nghiệp**, Thầy/Cô xem phong cách nào phù hợp nhất với mục đích của mình nhé:
+> Hiện tại, em có **2 phong cách thiết kế chuyên nghiệp** (hoàn toàn sạch tên mẫu có sẵn — Thầy/Cô toàn quyền đặt hoặc ẩn quyền tác giả riêng của mình ở bước tiếp theo), Thầy/Cô xem phong cách nào phù hợp nhất với mục đích của mình nhé:
 >
 > ---
 >
-> #### 🅰️ PHONG CÁCH 1: "THI & KIỂM TRA ONLINE" (Mẫu Đề 323)
+> #### 🅰️ PHONG CÁCH 1: "THI & KIỂM TRA ONLINE"
 > * **Ưu điểm nổi bật**:
->   * Giao diện chuẩn mực của các hệ thống thi trắc nghiệm lớn, thanh lịch, tinh gọn.
+>   * Giao diện chuẩn mực của các hệ thống thi trắc nghiệm lớn, thanh lịch, tinh gọn (tối ưu gọn gàng trên màn hình dọc điện thoại).
 >   * Có **Đồng hồ đếm ngược** (HUD Timer) tự động thu bài khi hết giờ.
->   * Có **Lưới ma trận câu hỏi (Nav Grid)** dính bên cạnh: biết rõ câu nào đã làm (xanh), câu nào chưa làm (xám).
+>   * Có **Lưới ma trận câu hỏi (Nav Grid)**: biết rõ câu nào đã làm (xanh), câu nào chưa làm (xám).
 >   * **Chấm điểm tự động chuẩn Bộ GD&ĐT 100%**: đặc biệt là tính điểm lũy tiến cho 4 ý Đúng/Sai (0,1 – 0,25 – 0,5 – 1,0đ).
 >   * Nộp bài xong mới hiện điểm tổng, nhận xét và mở nút xem **Lời giải chi tiết**.
 > * **🎯 Phù hợp nhất với**:
->   * Kiểm tra 15 phút, 45 phút, thi học kỳ, thi thử tốt nghiệp THPT.
+>   * Kiểm tra 15 phút, 45 phút, thi học kỳ, thi thử vào lớp 10 / tốt nghiệp THPT.
 >   * Giao bài kiểm tra về nhà cần tính điểm nghiêm túc và quản lý thời gian làm bài của học sinh.
 >
 > ---
 >
-> #### 🅱️ PHONG CÁCH 2: "BÀI GIẢNG & ÔN TẬP TƯƠNG TÁC" (Mẫu Hội Tuyền Lửa)
+> #### 🅱️ PHONG CÁCH 2: "BÀI GIẢNG & ÔN TẬP TƯƠNG TÁC"
 > * **Ưu điểm nổi bật**:
 >   * **Tích hợp Bảng trắng nháp tay (Whiteboard)**: Học sinh hoặc Thầy/Cô có thể mở bảng vẽ nháp, đổi màu bút, tẩy xóa trực tiếp trên màn hình cảm ứng/chuột.
 >   * **Tích hợp Cây bút vẽ lời giải (Solution Pen)**: Thầy/Cô có thể mở lời giải chi tiết và cầm bút dạ vẽ khoanh tròn, ghi chú trực tiếp lên dòng lời giải để giảng bài.
->   * Bố cục **chia đôi màn hình** thông minh: 1 bên là đề bài, 1 bên là hình vẽ/bảng biến thiên to rõ.
+>   * Bố cục **chia đôi màn hình** thông minh (tự xếp dọc gọn trên điện thoại): 1 bên là đề bài, 1 bên là hình vẽ/bảng biến thiên to rõ.
 >   * Hỗ trợ chế độ **Ban đêm (Dark Mode)** 1-chạm đỡ mỏi mắt.
 >   * Có nút **"Xem gợi ý"** và **"Kiểm tra đáp án"** cho từng câu hỏi.
 > * **🎯 Phù hợp nhất với**:
@@ -938,73 +936,220 @@ Ngay khi giáo viên nhắn câu mồi, Agent xuất ngay phản hồi:
 >
 > ---
 >
-> 👉 **Thầy/Cô muốn làm theo Phong cách 1 hay Phong cách 2 ạ?**  
-> Thầy/Cô chỉ cần chọn phong cách và gửi file đề thi (Word `.docx`, PDF hoặc dán văn bản vào đây), em sẽ tạo ngay file HTML hoàn chỉnh cho Thầy/Cô!  
-> *(💡 Mẹo: Nếu sau khi làm xong, Thầy/Cô muốn **lưu điểm học sinh tự động về Google Sheets**, cứ nhắn em sẽ tích hợp luôn nhé!)*"
+> 👉 **Để bắt đầu, Thầy/Cô cho em biết 2 ý ngắn gọn nhé:**
+> 1. **Phong cách muốn chọn:** Phong cách **1** hay Phong cách **2**?
+> 2. **Quyền tác giả / Bản quyền riêng:** Thầy/Cô có cần đặt tên tác giả / trường lớp lên file HTML không, và muốn ghi như thế nào ạ? *(Ví dụ: `"Biên soạn: Cô Nguyễn Thị Lan - Trường THCS Chu Văn An - © Bản quyền 2026"`, hoặc nếu không cần thì nhắn `"Không đặt quyền tác giả"` để file sạch hoàn toàn).*
+>
+> *(Thầy/Cô có thể gửi kèm luôn file đề Word `.docx`/PDF hoặc chờ em gửi câu lệnh mẫu chuẩn ở bước tiếp theo nhé!)*"
 
 ---
 
 ##### 🟡 Giai đoạn 2: Khi giáo viên chọn phong cách (1 hoặc 2)
-Agent cung cấp đúng câu lệnh mẫu của phong cách đó và để lại **Câu gợi mở tinh tế**:
+Agent cung cấp đúng câu lệnh mẫu của phong cách đó **kèm câu hỏi hướng dẫn điền Quyền tác giả riêng + Danh sách lớp** và để lại **Câu gợi mở tinh tế** về Google Sheets phân lớp:
 
 * **Nếu chọn Phong cách 1:**
-  > "Dạ, để tạo theo **Phong cách 1 (Thi & Kiểm tra Online)**, Thầy/Cô chỉ cần copy câu lệnh này và gửi kèm file đề giúp em nhé:
+  > "Dạ, để tạo theo **🅰️ Phong cách 1 (Thi & Kiểm tra Online)**, Thầy/Cô xem giúp em thêm 1 ý nhỏ trước khi copy câu lệnh dưới đây nhé:
+  > * ✍️ **Về Quyền tác giả / Bản quyền trên file HTML:** Thầy/Cô có muốn đặt tên tác giả / trường lớp hoặc dòng bản quyền riêng lên đề không? *(Nếu **CÓ**, điền tên/đơn vị/dòng `© Bản quyền...` vào mục số 4 bên dưới; nếu **KHÔNG**, cứ ghi `Không đặt quyền tác giả` — file xuất ra sẽ hoàn toàn sạch sẽ, không gắn bất kỳ tên mẫu nào của người khác).*
+  >
+  > Thầy/Cô copy câu lệnh này, điền thông tin của mình và gửi kèm file đề giúp em nhé:
   > ```text
-  > Hãy tạo giúp tôi 1 file HTML đề thi kiểm tra online chuẩn GDPT 2018 (Phong cách Thi Online) từ file đề này:
-  > 1. Giao diện: Hiện đại, công thức toán chuẩn MathJax sắc nét, hình vẽ và đồ thị vẽ bằng mã SVG vector rõ nét không vỡ hạt.
+  > Hãy tạo giúp tôi 1 file HTML đề thi kiểm tra online chuẩn GDPT 2018 (Phong cách 1: Thi Online) từ file đề đính kèm:
+  > 1. Giao diện & Công thức: Hiện đại, công thức toán KaTeX + Pure-CSS sắc nét trên cả máy tính và điện thoại, hình vẽ và đồ thị bằng SVG vector rõ nét không vỡ hạt.
   > 2. Cấu trúc đề: Tự động phân chuẩn 3 phần (Phần I trắc nghiệm 4 lựa chọn; Phần II đúng/sai 4 ý; Phần III trả lời ngắn).
-  > 3. Tính năng thi:
-  >    - Có ô nhập "Họ và tên" và "Lớp" bắt buộc.
-  >    - Đồng hồ đếm ngược 90 phút (tự động thu bài khi hết giờ).
-  >    - Thanh ma trận câu hỏi (Nav Grid) bên cạnh giúp học sinh biết câu đã làm/chưa làm.
-  >    - Chấm điểm tự động chuẩn Bộ GD&ĐT (Phần II lũy tiến 0.1 - 0.25 - 0.5 - 1.0).
-  >    - Sau khi học sinh bấm "Nộp bài" mới hiện điểm tổng, nhận xét và mở nút xem lời giải chi tiết từng câu.
-  > 4. Xuất file: Đóng gói thành 1 file .html duy nhất để mở offline hoặc gửi học sinh làm ngay.
+  > 3. Tính năng thi & Chọn lớp:
+  >    - Ô nhập "Họ và tên" bắt buộc + Ô chọn "Lớp" từ danh sách các lớp tôi dạy: [VD: 9A, 9B, 9C — nếu chưa cần chọn sẵn thì xóa dòng này]
+  >    - Đồng hồ đếm ngược 90 phút (tự động thu bài khi hết giờ) + Lưới ma trận câu hỏi.
+  >    - Chấm điểm tự động chuẩn Bộ GD&ĐT (Phần II lũy tiến 0,1 - 0,25 - 0,5 - 1,0đ), nộp xong mới hiện điểm & Lời giải chi tiết.
+  > 4. Quyền tác giả / Bản quyền hiển thị (Tùy chọn của tôi):
+  >    - Có đặt quyền tác giả không?: [Ghi "Có" hoặc "Không hiển thị"]
+  >    - Nếu CÓ, hiển thị thông tin sau: [VD: Biên soạn: Cô Nguyễn Thị Lan | Trường THCS Chu Văn An | © Bản quyền lưu hành nội bộ 2026]
+  > 5. Xuất file: Đóng gói thành file .html offline kèm thư mục Web (index.html) tối ưu di động.
   > ```
   > 
   > 💡 **Mẹo nâng cao dành cho Thầy/Cô**:  
-  > Sau khi học sinh làm bài xong, nếu Thầy/Cô muốn **điểm số, họ tên, lớp và thời gian làm bài của học sinh tự động nhảy thẳng về bảng tính Google Sheets của mình** (giống hệt Google Forms để tiện theo dõi và vào sổ điểm), Thầy/Cô chỉ cần nhắn: **"Tôi muốn lưu điểm vào Google Sheets"**. Em sẽ hướng dẫn Thầy/Cô thiết lập trong đúng 1 phút và tạo sẵn **Câu lệnh Tổng Hợp Trọn Gói** làm từ A đến Z nhé!"
+  > Nếu Thầy/Cô dạy nhiều lớp và muốn **khi học sinh điền tên + chọn lớp rồi nộp bài, điểm sẽ tự động dồn về 1 Tab `Tổng hợp` đầu tiên VÀ tự động tách mỗi lớp sang một Tab riêng (`9A`, `9B`, `9C`...) trong Google Sheets**, Thầy/Cô chỉ cần nhắn: **`"Tôi muốn lưu điểm vào Google Sheets"`**. Em sẽ hướng dẫn cài đặt trong đúng 1 phút kèm câu lệnh Tổng Hợp Trọn Gói ạ!"
 
 * **Nếu chọn Phong cách 2:**
-  > "Dạ, để tạo theo **Phong cách 2 (Bài giảng & Ôn tập Tương tác)**, Thầy/Cô chỉ cần copy câu lệnh này và gửi kèm file đề giúp em nhé:
+  > "Dạ, để tạo theo **🅱️ Phong cách 2 (Bài giảng & Ôn tập Tương tác)**, Thầy/Cô xem giúp em thêm 1 ý nhỏ trước khi copy câu lệnh dưới đây nhé:
+  > * ✍️ **Về Quyền tác giả / Bản quyền trên file HTML:** Thầy/Cô có muốn đặt tên tác giả / trường lớp hoặc dòng bản quyền riêng lên bài giảng không? *(Nếu **CÓ**, điền tên/đơn vị/dòng `© Bản quyền...` vào mục số 3 bên dưới; nếu **KHÔNG**, cứ ghi `Không đặt quyền tác giả` — bài xuất ra sẽ hoàn toàn sạch sẽ, không gắn bất kỳ tên mẫu nào của người khác).*
+  >
+  > Thầy/Cô copy câu lệnh này, điền thông tin của mình và gửi kèm file đề giúp em nhé:
   > ```text
-  > Hãy tạo giúp tôi 1 file HTML bài học tương tác chuẩn GDPT 2018 (Phong cách Hội Tuyền Lửa) từ file đề này:
+  > Hãy tạo giúp tôi 1 file HTML bài học & ôn tập tương tác chuẩn GDPT 2018 (Phong cách 2: Bài giảng & Ôn tập Tương tác) từ file đề đính kèm:
   > 1. Giao diện & Trình bày:
-  >    - Công thức toán sắc nét, các câu có hình vẽ/đồ thị/bảng biến thiên phải chia bố cục 2 cột (1 bên đề bài, 1 bên hình SVG to rõ).
-  >    - Có nút chuyển đổi chế độ Sáng / Tối (Dark Mode).
+  >    - Công thức toán KaTeX + Pure-CSS sắc nét trên điện thoại & máy tính, câu có hình vẽ/đồ thị/bảng biến thiên chia bố cục 2 cột trên màn hình lớn (1 bên đề, 1 bên hình SVG to rõ) và tự xếp dọc gọn trên điện thoại.
+  >    - Có nút chuyển đổi chế độ Sáng / Tối (Dark Mode) và phóng to/thu nhỏ chữ.
   > 2. Công cụ tương tác sư phạm:
-  >    - Tích hợp BẢNG TRẮNG TƯƠNG TÁC (Whiteboard): cho phép mở bảng nháp, chọn màu bút vẽ và tẩy xóa trực tiếp.
-  >    - Tích hợp CÂY BÚT VẼ LỜI GIẢI (Solution Pen Bar): cho phép thầy cô cầm bút vẽ và ghi chú trực tiếp lên lời giải khi giảng bài.
-  >    - Mỗi câu có nút "Xem gợi ý", "Kiểm tra đáp án" và "Xem lời giải chi tiết".
-  > 3. Xuất file: Đóng gói thành 1 file .html nguyên khối, tương thích tốt trên máy tính, TV tương tác và điện thoại.
+  >    - Tích hợp BẢNG TRẮNG TƯƠNG TÁC (Whiteboard): mở bảng nháp, đổi màu bút, vẽ hình và tẩy xóa trực tiếp.
+  >    - Tích hợp CÂY BÚT VẼ LỜI GIẢI (Solution Pen Bar): cầm bút khoanh tròn, ghi chú trực tiếp lên lời giải khi giảng bài.
+  >    - Mỗi câu có nút "Xem gợi ý", "Kiểm tra đáp án" và "Xem lời giải chi tiết"; hỗ trợ chọn danh sách lớp: [VD: 9A, 9B, 9C — nếu có]
+  > 3. Quyền tác giả / Bản quyền hiển thị (Tùy chọn của tôi):
+  >    - Có đặt quyền tác giả không?: [Ghi "Có" hoặc "Không hiển thị"]
+  >    - Nếu CÓ, hiển thị thông tin sau: [VD: Biên soạn: Thầy Nguyễn Văn A | Trường THPT ... | © Bản quyền 2026]
+  > 4. Xuất file: Đóng gói thành file .html offline kèm thư mục Web (index.html) tối ưu di động.
   > ```
   > 
   > 💡 **Mẹo nâng cao dành cho Thầy/Cô**:  
-  > Sau khi học sinh làm bài xong, nếu Thầy/Cô muốn **điểm số, họ tên, lớp và thời gian làm bài của học sinh tự động nhảy thẳng về bảng tính Google Sheets của mình** (giống hệt Google Forms để tiện theo dõi và vào sổ điểm), Thầy/Cô chỉ cần nhắn: **"Tôi muốn lưu điểm vào Google Sheets"**. Em sẽ hướng dẫn Thầy/Cô thiết lập trong đúng 1 phút và tạo sẵn **Câu lệnh Tổng Hợp Trọn Gói** làm từ A đến Z nhé!"
+  > Nếu Thầy/Cô muốn **khi học sinh ôn tập xong, bấm nộp điểm sẽ tự động ghi về 1 Tab `Tổng hợp` đầu tiên VÀ tách mỗi lớp ra một Tab riêng (`9A`, `9B`, `9C`...) trong Google Sheets**, Thầy/Cô chỉ cần nhắn: **`"Tôi muốn lưu điểm vào Google Sheets"`**. Em sẽ hướng dẫn thiết lập trong đúng 1 phút kèm **Câu lệnh Tổng Hợp Trọn Gói** từ A đến Z ạ!"
 
 ---
 
 ##### 🔴 Giai đoạn 3: Khi giáo viên nhắn "Tôi muốn lưu điểm vào Google Sheets" (hoặc "Có")
-Agent hướng dẫn 3 bước cực ngắn (kèm code Apps Script chuẩn) và cung cấp ngay **Câu lệnh Tổng Hợp Trọn Gói (All-in-One Prompt)**:
-> "Dạ tuyệt vời ạ! Để kích hoạt tính năng lưu điểm về Google Sheets, Thầy/Cô chỉ mất đúng 1 phút làm theo 3 bước siêu đơn giản này:
+Agent hướng dẫn 3 bước cực ngắn với **Code Apps Script Phân Lớp Tự Động (Tab 1 `Tổng hợp` + mỗi lớp 1 Tab riêng)** và cung cấp ngay **Câu lệnh Tổng Hợp Trọn Gói (All-in-One Prompt)**:
+> "Dạ tuyệt vời ạ! Đoạn mã Google Apps Script dưới đây đã được em tối ưu riêng cho **giáo viên dạy nhiều lớp**:
+> * **Tab đầu tiên (`Tổng hợp`):** Gom toàn bộ học sinh của tất cả các lớp vào chung 1 bảng để Thầy/Cô xem tổng thể + điểm trung bình chung.
+> * **Các Tab tiếp theo (Tab 2, Tab 3...):** Tự động tách **mỗi lớp một Tab riêng biệt** (`9A`, `9B`, `9C`...) — học sinh chọn đúng lớp nào ở trang web là bài nộp tự động nhảy vào đúng Tab lớp đó!
+>
+> Thầy/Cô chỉ mất đúng **1 phút** làm theo 3 bước sau:
 >
 > 1. Mở trang [sheets.new](https://sheets.new) để tạo 1 file Google Sheets mới $\to$ Vào menu **Tiện ích mở rộng (Extensions)** $\to$ chọn **Apps Script**.
-> 2. Xóa hết code cũ, dán đoạn mã này vào rồi bấm Lưu:
+> 2. Xóa hết code cũ, dán toàn bộ đoạn mã phân lớp dưới đây vào rồi bấm Lưu (`Ctrl + S`):
+>    *(Mẹo: Nếu muốn nhìn thấy sẵn trước các tab `9A`, `9B`, `9C` trước khi học sinh nộp bài, Thầy/Cô chỉ cần sửa danh sách lớp ở dòng 3 rồi bấm nút **`▶ Chạy (Run)`** hàm `khoiTaoTabLopTruoc` 1 lần — còn nếu không bấm trước thì khi học sinh lớp nào nộp đầu tiên, tab lớp đó cũng tự động tạo ra!)*
 >    ```javascript
->    function doPost(e) {
->      try {
->        var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
->        if (sheet.getLastRow() === 0) {
->          sheet.appendRow(["Thời gian nộp", "Họ và tên", "Lớp", "Điểm tổng", "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Thời gian làm", "Chi tiết câu đúng/sai"]);
->          sheet.getRange(1, 1, 1, 9).setFontWeight("bold").setBackground("#d9ead3");
->        }
->        var data = JSON.parse(e.postData.contents);
->        sheet.appendRow([new Date().toLocaleString("vi-VN"), data.studentName || "", data.studentClass || "", data.totalScore || 0, data.part1Score || 0, data.part2Score || 0, data.part3Score || 0, data.timeSpent || "", JSON.stringify(data.answers || {})]);
->        return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
->      } catch (error) {
->        return ContentService.createTextOutput(JSON.stringify({result: "error", error: error.toString()})).setMimeType(ContentService.MimeType.JSON);
->      }
+>    const SUMMARY_TAB_NAME = "Tổng hợp";
+>    const CLASS_COLORS = ["#1d4ed8", "#15803d", "#7c3aed", "#b45309", "#0f766e", "#be123c"];
+>    const DANH_SACH_LOP_MAC_DINH = ["9A", "9B", "9C"]; // Sửa đúng tên các lớp Thầy/Cô dạy
+>
+>    function khoiTaoTabLopTruoc() {
+>      var ss = SpreadsheetApp.getActiveSpreadsheet();
+>      var sumSheet = getOrCreateSummarySheet_(ss);
+>      DANH_SACH_LOP_MAC_DINH.forEach(function(cls) {
+>        var cleanCls = normalizeClassName_(cls);
+>        if (cleanCls) getOrCreateClassSheet_(ss, cleanCls);
+>      });
+>      ensureSummaryFirst_(ss, sumSheet);
+>      sortClassTabs_(ss);
 >    }
+>
+>    function doPost(e) {
+>      var lock = LockService.getScriptLock();
+>      try { lock.waitLock(15000); } catch (err) { return jsonOut_({ result: "busy" }); }
+>      try {
+>        var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+>        return jsonOut_(recordExamSubmission_(JSON.parse(raw)));
+>      } catch (error) {
+>        return jsonOut_({ result: "error", error: error.toString() });
+>      } finally { lock.releaseLock(); }
+>    }
+>
+>    function doGet() {
+>      try {
+>        return HtmlService.createHtmlOutputFromFile("DeThi")
+>          .setTitle("Đề kiểm tra tương tác")
+>          .addMetaTag("viewport", "width=device-width, initial-scale=1, viewport-fit=cover")
+>          .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+>      } catch (err) { return jsonOut_({ result: "ok", summaryTab: SUMMARY_TAB_NAME }); }
+>    }
+>
+>    function saveExamScore(data) {
+>      var lock = LockService.getScriptLock();
+>      lock.waitLock(15000);
+>      try { return recordExamSubmission_(data || {}); }
+>      finally { lock.releaseLock(); }
+>    }
+>
+>    function recordExamSubmission_(data) {
+>      var ss = SpreadsheetApp.getActiveSpreadsheet();
+>      var studentName = String(data.studentName || "Học sinh").trim();
+>      var className = normalizeClassName_(data.studentClass || "") || "Chưa rõ lớp";
+>      var nowStr = new Date().toLocaleString("vi-VN");
+>      var totalScore = Number(data.totalScore !== undefined ? data.totalScore : 0);
+>      var p1 = Number(data.part1Score !== undefined ? data.part1Score : 0);
+>      var p2 = Number(data.part2Score !== undefined ? data.part2Score : 0);
+>      var p3 = Number(data.part3Score !== undefined ? data.part3Score : 0);
+>      var timeSpent = String(data.timeSpent || "");
+>      var tabSwitches = Number(data.tabSwitches || 0);
+>      var answersJson = JSON.stringify(data.answers || {});
+>
+>      var sumSheet = getOrCreateSummarySheet_(ss);
+>      var sumStt = Math.max(1, sumSheet.getLastRow() - 2);
+>      sumSheet.appendRow([sumStt, nowStr, studentName, className, totalScore, p1, p2, p3, timeSpent, tabSwitches, answersJson]);
+>      updateSummaryBanner_(sumSheet);
+>
+>      var existedBefore = !!ss.getSheetByName(className);
+>      var clsSheet = getOrCreateClassSheet_(ss, className);
+>      var clsStt = Math.max(1, clsSheet.getLastRow() - 2);
+>      clsSheet.appendRow([clsStt, nowStr, studentName, totalScore, p1, p2, p3, timeSpent, tabSwitches, answersJson]);
+>      updateClassBanner_(clsSheet, className);
+>
+>      ensureSummaryFirst_(ss, sumSheet);
+>      if (!existedBefore) sortClassTabs_(ss);
+>      return { result: "success", classTab: className };
+>    }
+>
+>    function normalizeClassName_(raw) {
+>      var s = String(raw || "").trim().replace(/\s+/g, " ").replace(/[\\/?*\[\]:]/g, "");
+>      s = s.replace(/^(lớp|lop|class)\s+/i, "").trim();
+>      if (/^\d+\s*[a-zA-Z]\s*\d*$/.test(s)) s = s.replace(/\s+/g, "").toUpperCase();
+>      else if (/^\d+[a-zA-Z].*/.test(s) && s.length <= 12) s = s.toUpperCase();
+>      return s.slice(0, 40);
+>    }
+>
+>    function getOrCreateSummarySheet_(ss) {
+>      var sh = ss.getSheetByName(SUMMARY_TAB_NAME);
+>      if (!sh) {
+>        var first = ss.getSheets()[0];
+>        if (first && first.getLastRow() === 0) { first.setName(SUMMARY_TAB_NAME); sh = first; }
+>        else { sh = ss.insertSheet(SUMMARY_TAB_NAME, 0); }
+>      }
+>      if (sh.getLastRow() < 3) {
+>        sh.getRange(1, 1, 1, 11).merge(); sh.getRange(2, 1, 1, 11).merge();
+>        sh.getRange(3, 1, 1, 11).setValues([["STT", "Thời gian nộp", "Họ và tên", "Lớp", "Điểm tổng", "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Thời gian làm bài", "Chuyển tab", "Chi tiết bài làm"]]);
+>        sh.getRange(3, 1, 1, 11).setBackground("#1e3a8a").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+>        sh.setTabColor("#1d4ed8"); sh.setFrozenRows(3);
+>        [50, 145, 185, 75, 85, 95, 95, 95, 120, 85, 220].forEach(function(w, i) { sh.setColumnWidth(i + 1, w); });
+>        updateSummaryBanner_(sh);
+>      }
+>      return sh;
+>    }
+>
+>    function getOrCreateClassSheet_(ss, className) {
+>      var sh = ss.getSheetByName(className);
+>      if (!sh) sh = ss.insertSheet(className, ss.getSheets().length);
+>      if (sh.getLastRow() < 3) {
+>        var color = CLASS_COLORS[Math.max(0, ss.getSheets().length - 2) % CLASS_COLORS.length];
+>        sh.getRange(1, 1, 1, 10).merge(); sh.getRange(2, 1, 1, 10).merge();
+>        sh.getRange(3, 1, 1, 10).setValues([["STT", "Thời gian nộp", "Họ và tên", "Điểm tổng", "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Thời gian làm bài", "Chuyển tab", "Chi tiết bài làm"]]);
+>        sh.getRange(3, 1, 1, 10).setBackground(color).setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+>        sh.setTabColor(color); sh.setFrozenRows(3);
+>        [50, 145, 185, 85, 95, 95, 95, 120, 85, 220].forEach(function(w, i) { sh.setColumnWidth(i + 1, w); });
+>        updateClassBanner_(sh, className);
+>      }
+>      return sh;
+>    }
+>
+>    function ensureSummaryFirst_(ss, sumSheet) {
+>      if (sumSheet.getIndex() !== 1) { ss.setActiveSheet(sumSheet); ss.moveActiveSheet(1); }
+>    }
+>
+>    function sortClassTabs_(ss) {
+>      var cls = ss.getSheets().filter(function(s) { return s.getName() !== SUMMARY_TAB_NAME; });
+>      cls.sort(function(a, b) { return a.getName().localeCompare(b.getName(), "vi", { numeric: true, sensitivity: "base" }); });
+>      cls.forEach(function(sh, i) { if (sh.getIndex() !== i + 2) { ss.setActiveSheet(sh); ss.moveActiveSheet(i + 2); } });
+>    }
+>
+>    function updateSummaryBanner_(sh) {
+>      var lastRow = sh.getLastRow();
+>      sh.getRange(1, 1, 1, 11).setValue("📊 BẢNG TỔNG HỢP ĐIỂM TẤT CẢ CÁC LỚP — Cập nhật: " + new Date().toLocaleTimeString("vi-VN")).setBackground("#172554").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+>      var r2 = sh.getRange(2, 1, 1, 11).setBackground("#dbeafe").setFontColor("#1e3a8a").setFontWeight("bold").setHorizontalAlignment("center");
+>      if (lastRow <= 3) { r2.setValue("Chưa có bài nộp. Mọi lớp sẽ tự tổng hợp tại đây và tách riêng từng tab lớp."); return; }
+>      var rows = sh.getRange(4, 4, lastRow - 3, 2).getValues(), sum = 0, byClass = {};
+>      rows.forEach(function(r) { var c = String(r[0] || "Khác"); sum += (Number(r[1]) || 0); byClass[c] = (byClass[c] || 0) + 1; });
+>      var clsText = Object.keys(byClass).sort().map(function(c) { return c + ": " + byClass[c] + " bài"; }).join("  •  ");
+>      r2.setValue("👥 Tổng bài: " + rows.length + "  |  ⭐ Điểm TB: " + (sum / rows.length).toFixed(2).replace(".", ",") + "  |  " + clsText);
+>    }
+>
+>    function updateClassBanner_(sh, className) {
+>      var lastRow = sh.getLastRow();
+>      sh.getRange(1, 1, 1, 10).setValue("🎓 BẢNG ĐIỂM RIÊNG LỚP " + className + " — Cập nhật: " + new Date().toLocaleTimeString("vi-VN")).setBackground("#064e3b").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+>      var r2 = sh.getRange(2, 1, 1, 10).setBackground("#d1fae5").setFontColor("#065f46").setFontWeight("bold").setHorizontalAlignment("center");
+>      if (lastRow <= 3) { r2.setValue("Lớp " + className + " chưa có bài nộp."); return; }
+>      var vals = sh.getRange(4, 4, lastRow - 3, 1).getValues(), sum = 0, maxSc = 0;
+>      vals.forEach(function(r) { var sc = Number(r[0]) || 0; sum += sc; if (sc > maxSc) maxSc = sc; });
+>      r2.setValue("👥 Đã nộp: " + vals.length + " bài  |  ⭐ Điểm TB lớp: " + (sum / vals.length).toFixed(2).replace(".", ",") + "  |  🏆 Cao nhất: " + maxSc.toFixed(2).replace(".", ","));
+>    }
+>
+>    function jsonOut_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
 >    ```
 > 3. Bấm **Triển khai (Deploy)** $\to$ **Quản lý việc triển khai mới** $\to$ Chọn bánh răng ⚙️ **Ứng dụng web (Web app)**:
 >    * Thực thi dưới dạng: `Tôi (My account)`.
@@ -1014,13 +1159,15 @@ Agent hướng dẫn 3 bước cực ngắn (kèm code Apps Script chuẩn) và 
 > ---
 >
 > 🚀 **CÂU LỆNH TỔNG HỢP TRỌN GÓI (ALL-IN-ONE PROMPT):**  
-> Thầy/Cô chỉ cần dán link vừa copy vào câu lệnh này và gửi cho em:
+> Thầy/Cô điền danh sách lớp, quyền tác giả (nếu cần) và dán link Web App vừa copy vào câu lệnh này rồi gửi cho em:
 > ```text
 > Hãy tạo cho tôi 1 file HTML đề thi tương tác tự động chấm điểm chuẩn GDPT 2018 hoàn chỉnh:
 > - File đề đính kèm: [Kéo thả file Word đề thi vào đây]
-> - Phong cách: [Điền "Phong cách 1: Thi Online" HOẶC "Phong cách 2: Hội Tuyền Lửa"]
-> - TÍNH NĂNG LƯU ĐIỂM TỰ ĐỘNG: 
->   Khi học sinh bấm "Nộp bài", tự động gửi dữ liệu (Họ tên, Lớp, Điểm tổng, Điểm từng phần, Thời gian làm bài) về Web App Google Sheets này:
+> - Phong cách: [Điền "Phong cách 1: Thi Online" HOẶC "Phong cách 2: Bài giảng & Ôn tập Tương tác"]
+> - Quyền tác giả / Bản quyền hiển thị: [Điền Tên Thầy/Cô, Trường & dòng © Bản quyền — HOẶC ghi "Không hiển thị"]
+> - Danh sách các lớp tôi dạy (tạo danh sách cho học sinh chọn lớp chính xác): [VD: 9A, 9B, 9C]
+> - TÍNH NĂNG LƯU ĐIỂM PHÂN LỚP TỰ ĐỘNG: 
+>   Khi học sinh điền tên, chọn lớp và bấm "Nộp bài", tự động gửi dữ liệu về Web App Google Sheets này (vào Tab "Tổng hợp" và tách đúng vào Tab riêng từng lớp):
 >   >>> Dán link Web App Google Sheets của Thầy/Cô vào đây <<<
 > - TỐI ƯU ĐIỆN THOẠI & XUẤT BẢN WEB:
 >   Xuất ra file .html và thư mục Web_... (chứa sẵn file index.html chuẩn hiển thị công thức toán KaTeX + SVG sắc nét trên iPhone/Android, chữ >= 16px, không tràn màn hình) để sẵn sàng đưa lên GitHub Pages tạo link gửi học sinh.
@@ -1032,9 +1179,9 @@ Agent hướng dẫn 3 bước cực ngắn (kèm code Apps Script chuẩn) và 
 ---
 
 ##### 🟣 Giai đoạn 4 (hoặc khi giáo viên nhắn "tôi muốn đưa đề lên github" / "đưa đề lên github" / "tạo link github" / "hướng dẫn github pages"): Đưa lên GitHub Pages hoàn thiện link gửi học sinh
-Agent kiểm tra chắc chắn file HTML vừa tạo **đã gắn sẵn link Google Sheets** và được sinh qua `scripts/interactive_exam_builder.py` (có đủ `<meta name="viewport">`, công thức **KaTeX 0.16 + Pure-CSS Math** sắc nét trên mobile, hình **SVG tự co giãn không vỡ**, bảng cuộn ngang `.table-wrap`, nút bấm `>= 44px`, font chữ input `>= 16px` chống iPhone tự zoom), rồi hướng dẫn ngay **6 bước trực quan bằng chuột trên trình duyệt** (không cần cài phần mềm hay biết lập trình):
+Agent kiểm tra chắc chắn file HTML vừa tạo **đã gắn sẵn link Google Sheets**, danh sách lớp (`meta.classes` nếu dạy nhiều lớp), quyền tác giả theo đúng lựa chọn của giáo viên và được sinh qua `scripts/interactive_exam_builder.py` (có đủ `<meta name="viewport">`, công thức **KaTeX 0.16 + Pure-CSS Math** sắc nét trên mobile, hình **SVG tự co giãn không vỡ**, bảng cuộn ngang `.table-wrap`, nút bấm `>= 44px`, font chữ input `>= 16px` chống iPhone tự zoom), rồi hướng dẫn ngay **6 bước trực quan bằng chuột trên trình duyệt**:
 
-> "Dạ tuyệt vời ạ! Sau khi đã có **bảng Google Sheets lưu điểm** và **file HTML đề tương tác đã gắn link Sheets** *(nên lấy file **`index.html`** trong thư mục `Web_...` mà em xuất kèm vì nó đã tối ưu 100% công thức toán KaTeX, hình vẽ SVG và nút bấm to rõ trên điện thoại)*, Thầy/Cô làm theo đúng **6 bước sau trên trang GitHub** là có ngay link gửi Zalo cho cả lớp:
+> "Dạ tuyệt vời ạ! Sau khi đã có **bảng Google Sheets phân lớp lưu điểm** và **file HTML đề tương tác đã gắn link Sheets** *(nên lấy file **`index.html`** trong thư mục `Web_...` mà em xuất kèm vì nó đã tối ưu 100% công thức toán KaTeX, hình vẽ SVG và nút bấm to rõ trên điện thoại)*, Thầy/Cô làm theo đúng **6 bước sau trên trang GitHub** là có ngay link gửi Zalo cho cả lớp:
 >
 > 1. **Đăng nhập GitHub:** Mở trình duyệt vào **[github.com](https://github.com)** (nếu chưa có tài khoản thì bấm *Sign up* đăng ký miễn phí bằng Gmail trong 30 giây).
 > 2. **Tạo kho chứa đề (1 lần duy nhất dùng cho cả năm học):**  
@@ -1053,16 +1200,16 @@ Agent kiểm tra chắc chắn file HTML vừa tạo **đã gắn sẵn link Goo
 > 5. **Lấy đường link gửi học sinh:**  
 >    Đợi khoảng **30–60 giây** rồi bấm phím **`F5` (tải lại trang)** ngay tại mục `Settings -> Pages`. Ở phía trên cùng sẽ hiện khung có dòng chữ:  
 >    👉 **`https://<ten-github-cua-thay-co>.github.io/kho-de-toan-10/`**  
->    Thầy/Cô bấm **Copy** đường link này gửi thẳng vào nhóm Zalo lớp! *(Khi học sinh bấm link trên iPhone/Zalo, công thức toán hiển thị sắc nét y như bản web, làm bài và nộp điểm nhảy thẳng về Google Sheets ngay).*
+>    Thầy/Cô bấm **Copy** đường link này gửi thẳng vào nhóm Zalo lớp! *(Khi học sinh bấm link trên iPhone/Zalo, công thức toán hiển thị sắc nét y như bản web, chọn đúng lớp và nộp điểm nhảy thẳng về Tab `Tổng hợp` + Tab lớp tương ứng trong Google Sheets ngay).*
 > 6. **💡 Mẹo cực hay cho các đề sau (không cần tạo kho mới):**  
 >    Từ Đề 2, Đề 3 trở đi (sau khi đã gắn link Google Sheets mới hoặc dùng chung bảng cũ), Thầy/Cô chỉ cần vào lại đúng kho `kho-de-toan-10` $\to$ bấm **`Add file` $\to$ `Upload files`** $\to$ đặt tên file không dấu như **`de-2.html`**, **`de-3.html`** rồi bấm **`Commit changes`**. Đợi 30 giây là link đề mới tự động hoạt động tại:  
 >    👉 `https://<ten-github>.github.io/kho-de-toan-10/de-2.html`
 >
-> 📌 **Mẹo kiểm tra nhanh trên điện thoại trước khi giao lớp:** Thầy/Cô tự gửi link đó vào **"Cloud của tôi"** trên Zalo, bấm mở bằng iPhone/Android kiểm tra công thức toán, làm thử 1–2 câu rồi bấm **Nộp bài** xem điểm đã nhảy vào bảng Google Sheets là hoàn hảo 100% ạ!"
+> 📌 **Mẹo kiểm tra nhanh trên điện thoại trước khi giao lớp:** Thầy/Cô tự gửi link đó vào **"Cloud của tôi"** trên Zalo, bấm mở bằng iPhone/Android kiểm tra công thức toán, làm thử 1–2 câu, chọn thử lớp rồi bấm **Nộp bài** xem điểm đã vào cả Tab `Tổng hợp` lẫn Tab lớp trong Google Sheets là hoàn hảo 100% ạ!"
 
 > [!IMPORTANT]
 > **CHỈ THỊ BÀN GIAO ĐỂ HỌC SINH MỞ LINK TRỰC TIẾP TRÊN IPHONE & ANDROID (BẮT BUỘC SAU KHI TẠO XONG ĐỀ TƯƠNG TÁC HTML):**
-> 1. **Chuẩn hóa công thức đẹp trên điện thoại trước khi xuất bản:** Mọi file HTML và `Web_<Ten_De>/index.html` xuất ra để đưa lên GitHub Pages/Vercel/Netlify bắt buộc sinh qua `scripts/interactive_exam_builder.py` (tích hợp sẵn `viewport`, chữ input `>= 16px`, KaTeX 0.16 + Pure-CSS Math + SVG responsive + bảng cuộn ngang không vỡ giao diện mobile).
+> 1. **Chuẩn hóa công thức đẹp & trung tính thương hiệu trước khi xuất bản:** Mọi file HTML và `Web_<Ten_De>/index.html` bắt buộc sinh qua `scripts/interactive_exam_builder.py` (tích hợp sẵn `viewport`, chữ input `>= 16px`, KaTeX 0.16 + Pure-CSS Math + SVG responsive + bảng cuộn ngang không vỡ giao diện mobile, ô chọn lớp `<select>` khi có `meta.classes`, và **không gắn tên tác giả mẫu nào nếu GV không khai báo**).
 > 2. **Nếu giáo viên muốn đưa lên GitHub Pages (ưu tiên gợi ý ngay sau bước Google Sheets):** Xuất sẵn `Web_<Ten_De>/index.html` và cung cấp trọn bộ 6 bước hướng dẫn GitHub Pages ở Giai đoạn 4 phía trên.
 > 3. **Nếu máy có sẵn Vercel CLI đã đăng nhập (`vercel whoami` OK):** Agent có thể hỗ trợ chạy thêm `scripts/interactive_exam_builder.py ... --deploy` để **tự động xuất bản lên Vercel và trả ngay đường link `https://...vercel.app`** dự phòng cho giáo viên dùng thử tức thì.
 > 4. **Nếu không dùng GitHub hay Vercel:** Có thể kéo thả thư mục `Web_<Ten_De>` lên [app.netlify.com](https://app.netlify.com) / [tiiny.host](https://tiiny.host), hoặc dùng chính hàm `doGet()` trong Google Apps Script để lấy link `https://script.google.com/macros/s/.../exec` *(lưu ý: trên iPhone, menu Chia sẻ của tệp `.html` tải về KHÔNG CÓ nút "Mở bằng Safari" nên luôn cần phát hành dưới dạng link `https://...`)*.

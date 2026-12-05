@@ -7,9 +7,9 @@
 
 ## 🌟 1. TỔNG QUAN VỀ 2 PHONG CÁCH ĐỀ TƯƠNG TÁC HTML
 
-Dựa trên phân tích mã nguồn thực tế từ các mẫu khảo thí tiêu biểu (Mẫu Đề kiểm tra Toán 12 Mã 323 và Mẫu Đề tương tác số 1 & 2 của Hội Tuyền Lửa), hệ thống chuẩn hóa thành **2 Phong cách Độc lập**:
+Hệ thống chuẩn hóa thành **2 Phong cách Độc lập**, **100% trung tính thương hiệu** (không gắn tên tác giả hay tên trường mẫu bên thứ ba — giáo viên toàn quyền đặt hoặc ẩn quyền tác giả riêng của mình):
 
-| Tiêu chí | 🅰️ Phong cách 1: "Thi & Kiểm tra Online" (Mẫu Đề 323) | 🅱️ Phong cách 2: "Bài giảng & Ôn tập Tương tác" (Mẫu Hội Tuyền Lửa) |
+| Tiêu chí | 🅰️ Phong cách 1: "Thi & Kiểm tra Online" | 🅱️ Phong cách 2: "Bài giảng & Ôn tập Tương tác" |
 | :--- | :--- | :--- |
 | **Mục đích sư phạm** | Tổ chức kiểm tra 15p, 1 tiết, thi học kỳ, thi thử tốt nghiệp THPT, giao bài về nhà tính điểm nghiêm túc. | Giáo viên chiếu Smart TV / Bảng tương tác chữa đề trên lớp; hoặc học sinh tự học, tự ôn luyện tại nhà. |
 | **Giao diện & Cấu trúc** | Clean Modern SPA, tinh gọn, thanh lịch. Tách bạch khối dữ liệu `EXAM_DATA` (JSON) và giao diện. | EdTech Interactive Platform, thiết kế nguyên khối (Monolithic), chia đôi cột đề & hình vẽ. |
@@ -32,14 +32,14 @@ Khi giáo viên nói: *"Tôi muốn tạo ra một đề tương tác dạng HTM
 
 ### 🟡 GIAI ĐOẠN 2: KHI GIÁO VIÊN ĐÃ CHỌN PHONG CÁCH
 Khi giáo viên chốt phong cách:
-1. Agent cung cấp **Câu lệnh mẫu (Prompt)** chuyên biệt của phong cách đó để giáo viên nắm được cấu trúc.
+1. Agent cung cấp **Câu lệnh mẫu (Prompt)** chuyên biệt của phong cách đó để giáo viên nắm được cấu trúc, **bắt buộc có sẵn phần hỏi/gợi ý về Quyền tác giả (Bản quyền riêng)** (đặt tên tác giả/đơn vị/dòng bản quyền hay giữ sạch không ghi tên) và **Danh sách các lớp giảng dạy** (nếu dạy nhiều lớp để dựng danh sách chọn lớp chuẩn xác).
 2. Ở cuối câu trả lời, đặt **CÂU GỢI MỞ TINH TẾ**:
-   > *💡 **Mẹo nâng cao dành cho Thầy/Cô**: Sau khi học sinh làm bài xong, nếu Thầy/Cô muốn **điểm số, họ tên, lớp và thời gian làm bài của học sinh tự động nhảy thẳng về bảng tính Google Sheets của mình** (giống hệt Google Forms để tiện theo dõi và vào sổ điểm), Thầy/Cô chỉ cần nhắn: **"Tôi muốn lưu điểm vào Google Sheets"**. Tôi sẽ hướng dẫn Thầy/Cô thiết lập trong đúng 1 phút và tạo sẵn **Câu lệnh Tổng Hợp Trọn Gói** làm từ A đến Z nhé!*
+   > *💡 **Mẹo nâng cao dành cho Thầy/Cô**: Sau khi học sinh làm bài xong, nếu Thầy/Cô muốn **điểm số, họ tên, lớp và thời gian làm bài của học sinh tự động nhảy thẳng về bảng tính Google Sheets của mình — đặc biệt tự động có 1 Tab "Tổng hợp" chung và tách mỗi lớp ra một Tab riêng** (`9A`, `9B`, `9C`...), Thầy/Cô chỉ cần nhắn: **"Tôi muốn lưu điểm vào Google Sheets"**. Tôi sẽ hướng dẫn Thầy/Cô thiết lập trong đúng 1 phút và tạo sẵn **Câu lệnh Tổng Hợp Trọn Gói** làm từ A đến Z nhé!*
 
 ### 🔴 GIAI ĐOẠN 3: KHI GIÁO VIÊN ĐỒNG Ý LƯU ĐIỂM GOOGLE SHEETS
 Khi giáo viên phản hồi *"Có"* hoặc *"Tôi muốn lưu điểm vào Google Sheets"*:
-1. Cung cấp hướng dẫn **1 phút** tạo Google Sheets và dán mã Google Apps Script `doPost(e)` + triển khai Web App (`Anyone`).
-2. Cung cấp **Câu lệnh Tổng Hợp Trọn Gói (All-in-One Prompt)** đã có sẵn chỗ dán link Web App (bắt buộc xuất file chuẩn mobile qua `interactive_exam_builder.py` kèm thư mục `Web_<Ten_De>/index.html`).
+1. Cung cấp hướng dẫn **1 phút** tạo Google Sheets và dán mã **Google Apps Script Phân Lớp Tự Động** (`doPost` + `doGet` + `saveExamScore`: Tab 1 **`Tổng hợp`** + Tab 2, 3... **mỗi lớp một Tab riêng** + `LockService` chống xung đột khi nộp cùng lúc).
+2. Cung cấp **Câu lệnh Tổng Hợp Trọn Gói (All-in-One Prompt)** đã có sẵn chỗ dán: **Quyền tác giả tùy chọn**, **Danh sách các lớp** (`9A, 9B, 9C` để học sinh chỉ việc chọn lớp không gõ sai chính tả) và **Link Web App** (bắt buộc xuất file chuẩn mobile qua `interactive_exam_builder.py` kèm thư mục `Web_<Ten_De>/index.html`).
 3. **Đặt tiếp CÂU GỢI Ý HOÀN THIỆN LINK TRÊN GITHUB PAGES NGAY SAU BƯỚC TẠO GOOGLE SHEETS:**
    - Giải thích rõ: nếu chỉ gửi trực tiếp file `.html` vào nhóm Zalo, học sinh dùng **iPhone/iPad** sẽ bị iOS QuickLook khóa JavaScript (chỉ xem được đề, không bấm chọn đáp án hay nộp bài được).
    - Mời giáo viên nhắn **"Hướng dẫn tôi đưa đề lên GitHub"** (hoặc triển khai tự động nếu máy có công cụ) ngay sau khi tạo xong bảng Google Sheets & file HTML để lấy **đường link web `https://...github.io/...` vĩnh viễn**, giúp công thức toán hiển thị đẹp chuẩn KaTeX + SVG và 100% học sinh iPhone/Android bấm làm bài gửi điểm về Google Sheets mượt mà.
@@ -60,50 +60,216 @@ Khi giáo viên hoàn tất tạo Google Sheets (đã gắn link Web App vào fi
 
 ---
 
-## 💻 3. MÃ NGUỒN GOOGLE APPS SCRIPT WEB APP (CHUẨN LƯU ĐIỂM)
+## 💻 3. MÃ NGUỒN GOOGLE APPS SCRIPT WEB APP (PHÂN LỚP TỰ ĐỘNG: TAB `Tổng hợp` + TAB RIÊNG TỪNG LỚP)
 
-Đoạn mã Google Apps Script sau đây được tối ưu hóa 100% cho Google Sheets, tự động khởi tạo hàng tiêu đề khi bảng còn trống, xử lý UTF-8 tiếng Việt hoàn hảo, và ghi nhận chi tiết bài làm:
+Đoạn mã Google Apps Script sau đây được tối ưu hoàn toàn cho **giáo viên dạy nhiều lớp**:
+* **Tab đầu tiên (`Tổng hợp`)**: Tự động chuyển sheet trống ban đầu thành `Tổng hợp` (luôn đứng ở vị trí số 1), lưu toàn bộ bài nộp của tất cả các lớp kèm dòng thống kê toàn khối và tóm tắt theo từng lớp.
+* **Tab thứ 2, 3, 4... (Mỗi lớp 1 Tab riêng)**: Học sinh chọn lớp nào (`9A`, `9B`, `9C`...), hệ thống tự động tạo đúng Tab tên lớp đó (kèm banner sĩ số + điểm trung bình lớp) và ghi đúng học sinh vào Tab lớp đó.
+* **Chống nghẽn (`LockService`)**: 40–50 học sinh bấm Nộp bài cùng lúc vẫn ghi đủ, không tạo trùng tab.
+* **Tùy chọn tạo sẵn Tab trước**: Nếu muốn nhìn thấy trước các tab `9A`, `9B`, `9C` ngay khi lập Sheet, sửa mảng `DANH_SACH_LOP_MAC_DINH` rồi bấm nút `▶ Run` hàm `khoiTaoTabLopTruoc` 1 lần.
 
 ```javascript
+const SUMMARY_TAB_NAME = "Tổng hợp";
+const CLASS_COLORS = ["#1d4ed8", "#15803d", "#7c3aed", "#b45309", "#0f766e", "#be123c"];
+const DANH_SACH_LOP_MAC_DINH = ["9A", "9B", "9C"]; // Có thể sửa rồi Run khoiTaoTabLopTruoc() nếu muốn tạo sẵn tab
+
+function khoiTaoTabLopTruoc() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sumSheet = getOrCreateSummarySheet_(ss);
+  DANH_SACH_LOP_MAC_DINH.forEach(function(cls) {
+    var cleanCls = normalizeClassName_(cls);
+    if (cleanCls) getOrCreateClassSheet_(ss, cleanCls);
+  });
+  ensureSummaryFirst_(ss, sumSheet);
+  sortClassTabs_(ss);
+}
+
 function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(15000); }
+  catch (err) { return jsonOut_({ result: "busy" }); }
+
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    // Tự động tạo hàng tiêu đề nếu bảng tính đang trống
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        "Thời gian nộp", 
-        "Họ và tên", 
-        "Lớp", 
-        "Điểm tổng", 
-        "Điểm Phần I", 
-        "Điểm Phần II", 
-        "Điểm Phần III", 
-        "Thời gian làm bài", 
-        "Chi tiết làm bài"
-      ]);
-      sheet.getRange(1, 1, 1, 9).setFontWeight("bold").setBackground("#d9ead3");
-    }
-    
-    // Đọc dữ liệu JSON gửi từ file HTML
-    var data = JSON.parse(e.postData.contents);
-    sheet.appendRow([
-      new Date().toLocaleString("vi-VN"),
-      data.studentName || "",
-      data.studentClass || "",
-      data.totalScore !== undefined ? data.totalScore : 0,
-      data.part1Score !== undefined ? data.part1Score : 0,
-      data.part2Score !== undefined ? data.part2Score : 0,
-      data.part3Score !== undefined ? data.part3Score : 0,
-      data.timeSpent || "",
-      JSON.stringify(data.answers || {})
-    ]);
-    
-    return ContentService.createTextOutput(JSON.stringify({result: "success"}))
-      .setMimeType(ContentService.MimeType.JSON);
+    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    var data = JSON.parse(raw);
+    return jsonOut_(recordExamSubmission_(data));
   } catch (error) {
-    return ContentService.createTextOutput(JSON.stringify({result: "error", error: error.toString()}))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonOut_({ result: "error", error: error.toString() });
+  } finally {
+    lock.releaseLock();
   }
+}
+
+function doGet() {
+  try {
+    return HtmlService.createHtmlOutputFromFile("DeThi")
+      .setTitle("Đề kiểm tra tương tác")
+      .addMetaTag("viewport", "width=device-width, initial-scale=1, viewport-fit=cover")
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  } catch (err) {
+    return jsonOut_({ result: "ok", summaryTab: SUMMARY_TAB_NAME });
+  }
+}
+
+function saveExamScore(data) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    return recordExamSubmission_(data || {});
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function recordExamSubmission_(data) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var studentName = String(data.studentName || "Học sinh").trim();
+  var className = normalizeClassName_(data.studentClass || "") || "Chưa rõ lớp";
+  var nowStr = new Date().toLocaleString("vi-VN");
+  var totalScore = Number(data.totalScore !== undefined ? data.totalScore : 0);
+  var p1 = Number(data.part1Score !== undefined ? data.part1Score : 0);
+  var p2 = Number(data.part2Score !== undefined ? data.part2Score : 0);
+  var p3 = Number(data.part3Score !== undefined ? data.part3Score : 0);
+  var timeSpent = String(data.timeSpent || "");
+  var tabSwitches = Number(data.tabSwitches || 0);
+  var answersJson = JSON.stringify(data.answers || {});
+
+  // 1. Tab đầu tiên: "Tổng hợp" mọi lớp
+  var sumSheet = getOrCreateSummarySheet_(ss);
+  var sumStt = Math.max(1, sumSheet.getLastRow() - 2);
+  sumSheet.appendRow([sumStt, nowStr, studentName, className, totalScore, p1, p2, p3, timeSpent, tabSwitches, answersJson]);
+  updateSummaryBanner_(sumSheet);
+
+  // 2. Tab riêng từng lớp (9A, 9B, 9C...)
+  var existedBefore = !!ss.getSheetByName(className);
+  var clsSheet = getOrCreateClassSheet_(ss, className);
+  var clsStt = Math.max(1, clsSheet.getLastRow() - 2);
+  clsSheet.appendRow([clsStt, nowStr, studentName, totalScore, p1, p2, p3, timeSpent, tabSwitches, answersJson]);
+  updateClassBanner_(clsSheet, className);
+
+  ensureSummaryFirst_(ss, sumSheet);
+  if (!existedBefore) sortClassTabs_(ss);
+  return { result: "success", classTab: className };
+}
+
+function normalizeClassName_(raw) {
+  var s = String(raw || "").trim().replace(/\s+/g, " ").replace(/[\\/?*\[\]:]/g, "");
+  s = s.replace(/^(lớp|lop|class)\s+/i, "").trim();
+  if (/^\d+\s*[a-zA-Z]\s*\d*$/.test(s)) s = s.replace(/\s+/g, "").toUpperCase();
+  else if (/^\d+[a-zA-Z].*/.test(s) && s.length <= 12) s = s.toUpperCase();
+  return s.slice(0, 40);
+}
+
+function getOrCreateSummarySheet_(ss) {
+  var sh = ss.getSheetByName(SUMMARY_TAB_NAME);
+  if (!sh) {
+    var first = ss.getSheets()[0];
+    if (first && first.getLastRow() === 0) {
+      first.setName(SUMMARY_TAB_NAME);
+      sh = first;
+    } else {
+      sh = ss.insertSheet(SUMMARY_TAB_NAME, 0);
+    }
+  }
+  if (sh.getLastRow() < 3) {
+    sh.getRange(1, 1, 1, 11).merge();
+    sh.getRange(2, 1, 1, 11).merge();
+    sh.getRange(3, 1, 1, 11).setValues([[
+      "STT", "Thời gian nộp", "Họ và tên", "Lớp", "Điểm tổng",
+      "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Thời gian làm bài", "Chuyển tab", "Chi tiết bài làm"
+    ]]);
+    sh.getRange(3, 1, 1, 11).setBackground("#1e3a8a").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+    sh.setTabColor("#1d4ed8");
+    sh.setFrozenRows(3);
+    [50, 145, 185, 75, 85, 95, 95, 95, 120, 85, 220].forEach(function(w, i) { sh.setColumnWidth(i + 1, w); });
+    updateSummaryBanner_(sh);
+  }
+  return sh;
+}
+
+function getOrCreateClassSheet_(ss, className) {
+  var sh = ss.getSheetByName(className);
+  if (!sh) sh = ss.insertSheet(className, ss.getSheets().length);
+  if (sh.getLastRow() < 3) {
+    var color = CLASS_COLORS[Math.max(0, ss.getSheets().length - 2) % CLASS_COLORS.length];
+    sh.getRange(1, 1, 1, 10).merge();
+    sh.getRange(2, 1, 1, 10).merge();
+    sh.getRange(3, 1, 1, 10).setValues([[
+      "STT", "Thời gian nộp", "Họ và tên", "Điểm tổng",
+      "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Thời gian làm bài", "Chuyển tab", "Chi tiết bài làm"
+    ]]);
+    sh.getRange(3, 1, 1, 10).setBackground(color).setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+    sh.setTabColor(color);
+    sh.setFrozenRows(3);
+    [50, 145, 185, 85, 95, 95, 95, 120, 85, 220].forEach(function(w, i) { sh.setColumnWidth(i + 1, w); });
+    updateClassBanner_(sh, className);
+  }
+  return sh;
+}
+
+function ensureSummaryFirst_(ss, sumSheet) {
+  if (sumSheet.getIndex() !== 1) {
+    ss.setActiveSheet(sumSheet);
+    ss.moveActiveSheet(1);
+  }
+}
+
+function sortClassTabs_(ss) {
+  var classSheets = ss.getSheets().filter(function(s) { return s.getName() !== SUMMARY_TAB_NAME; });
+  classSheets.sort(function(a, b) {
+    return a.getName().localeCompare(b.getName(), "vi", { numeric: true, sensitivity: "base" });
+  });
+  classSheets.forEach(function(sh, idx) {
+    var targetPos = idx + 2; // Tab 1 luôn là "Tổng hợp"; các tab lớp xếp từ Tab 2 trở đi
+    if (sh.getIndex() !== targetPos) {
+      ss.setActiveSheet(sh);
+      ss.moveActiveSheet(targetPos);
+    }
+  });
+}
+
+function updateSummaryBanner_(sh) {
+  var lastRow = sh.getLastRow();
+  sh.getRange(1, 1, 1, 11)
+    .setValue("📊 BẢNG TỔNG HỢP ĐIỂM TẤT CẢ CÁC LỚP — Cập nhật: " + new Date().toLocaleTimeString("vi-VN"))
+    .setBackground("#172554").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+  var r2 = sh.getRange(2, 1, 1, 11).setBackground("#dbeafe").setFontColor("#1e3a8a").setFontWeight("bold").setHorizontalAlignment("center");
+  if (lastRow <= 3) {
+    r2.setValue("Chưa có bài nộp. Mọi lớp sẽ tự động tổng hợp tại đây và tách riêng sang từng tab lớp bên cạnh.");
+    return;
+  }
+  var rows = sh.getRange(4, 4, lastRow - 3, 2).getValues();
+  var sum = 0, byClass = {};
+  rows.forEach(function(r) {
+    var cls = String(r[0] || "Khác"), sc = Number(r[1]) || 0;
+    sum += sc;
+    if (!byClass[cls]) byClass[cls] = 0;
+    byClass[cls]++;
+  });
+  var avg = (sum / rows.length).toFixed(2).replace(".", ",");
+  var clsText = Object.keys(byClass).sort().map(function(c) { return c + ": " + byClass[c] + " bài"; }).join("  •  ");
+  r2.setValue("👥 Tổng bài: " + rows.length + "  |  ⭐ Điểm TB: " + avg + "  |  " + clsText);
+}
+
+function updateClassBanner_(sh, className) {
+  var lastRow = sh.getLastRow();
+  sh.getRange(1, 1, 1, 10)
+    .setValue("🎓 BẢNG ĐIỂM RIÊNG LỚP " + className + " — Cập nhật: " + new Date().toLocaleTimeString("vi-VN"))
+    .setBackground("#064e3b").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
+  var r2 = sh.getRange(2, 1, 1, 10).setBackground("#d1fae5").setFontColor("#065f46").setFontWeight("bold").setHorizontalAlignment("center");
+  if (lastRow <= 3) {
+    r2.setValue("Lớp " + className + " chưa có bài nộp.");
+    return;
+  }
+  var vals = sh.getRange(4, 4, lastRow - 3, 1).getValues();
+  var sum = 0, maxSc = 0;
+  vals.forEach(function(r) { var sc = Number(r[0]) || 0; sum += sc; if (sc > maxSc) maxSc = sc; });
+  var avg = (sum / vals.length).toFixed(2).replace(".", ",");
+  r2.setValue("👥 Đã nộp: " + vals.length + " bài  |  ⭐ Điểm TB lớp: " + avg + "  |  🏆 Cao nhất: " + maxSc.toFixed(2).replace(".", ","));
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 ```
 
@@ -180,7 +346,8 @@ python scripts/interactive_exam_builder.py ^
   --netlify-dir D:\Thu_Muc\Web_De_Kiem_Tra
 ```
 - `--style 1` (`exam_online`): Phong cách Thi & Kiểm tra Online (dùng `templates/de_thi_online_template.html`).
-- `--style 2` (`interactive_board`): Phong cách Bài giảng & Ôn tập Hội Tuyền Lửa (dùng `templates/de_tuong_tac_hoi_tuyen_lua_template.html`).
+- `--style 2` (`interactive_board`): Phong cách Bài giảng & Ôn tập Tương tác (dùng `templates/de_bai_giang_tuong_tac_template.html`).
+- Trong file JSON đầu vào (`meta`): hỗ trợ `author` & `copyright` (để rỗng nếu không muốn hiện tên tác giả, **không bao giờ tự gán tên mẫu bên thứ ba**) và `classes` (`["9A", "9B", "9C"]` để tự dựng ô `<select>` chọn lớp chuẩn xác cho Google Sheets phân tab).
 
 ### 5.2 Tại sao kiến trúc mới chạy mượt 100% trên Điện thoại (iPhone & Android)?
 1. **Chống mất câu hỏi trong Zalo iPhone / Apple QuickLook (`#static` + `body:not(.js)`)**:
@@ -209,23 +376,7 @@ Có **4 cách cực dễ** phù hợp cho từng giáo viên (khuyên dùng **Gi
    * Hệ thống tự đóng gói tạm sạch sẽ (tự chuẩn hóa tên URL tiếng Việt không dấu) đẩy lên Vercel và trả ngay link `https://<ten-de>.vercel.app` để gửi thẳng vào Zalo lớp!
 3. **Cách 3 — Kéo thả 5 giây lên Netlify Drop / Tiiny.host:**
    * Mở [app.netlify.com](https://app.netlify.com) (`Projects → Add new project → Deploy manually`) hoặc [tiiny.host](https://tiiny.host), kéo thả thư mục `Web_<Ten_De>` (chứa `index.html`) vào để nhận ngay link web `https://...`.
-4. **Cách 4 — Phát thẳng qua chính Google Apps Script (`doGet` + `saveExamScore`):**
-   * Không cần tài khoản web ngoài: trong **Apps Script** của bảng tính Google Sheets, bấm `+` tạo thêm tệp HTML tên `DeThi` dán nội dung file `.html` vào; ở `Code.gs` thêm 2 hàm sau:
-     ```javascript
-     function doGet() {
-       return HtmlService.createHtmlOutputFromFile('DeThi')
-         .setTitle('Đề kiểm tra tương tác')
-         .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
-         .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-     }
-     function saveExamScore(data) {
-       var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-       if (sheet.getLastRow() === 0) {
-         sheet.appendRow(["Thời gian nộp", "Họ và tên", "Lớp", "Điểm tổng", "Điểm Phần I", "Điểm Phần II", "Điểm Phần III", "Thời gian làm", "Số lần chuyển tab"]);
-       }
-       sheet.appendRow([new Date().toLocaleString("vi-VN"), data.studentName || "", data.studentClass || "", data.totalScore || 0, data.part1Score || 0, data.part2Score || 0, data.part3Score || 0, data.timeSpent || "", data.tabSwitches || 0]);
-       return true;
-     }
-     ```
-   * Bấm **Triển khai (Web app - Bất kỳ ai / Anyone)** $\rightarrow$ Đường link `https://script.google.com/macros/s/.../exec` vừa là **link làm bài trực tiếp trên điện thoại**, vừa tự động **lưu điểm về Google Sheets**!
+4. **Cách 4 — Phát thẳng qua chính Google Apps Script (`doGet` + `saveExamScore` phân lớp sẵn):**
+   * Không cần tài khoản web ngoài: trong **Apps Script** của bảng tính Google Sheets đã dán mã phân lớp ở Mục 3 phía trên, bấm `+` tạo thêm tệp HTML tên `DeThi` và dán nội dung file `.html` vào.
+   * Bấm **Triển khai (Web app - Bất kỳ ai / Anyone)** $\rightarrow$ Đường link `https://script.google.com/macros/s/.../exec` vừa là **link làm bài trực tiếp trên điện thoại**, vừa tự động **lưu điểm vào Tab `Tổng hợp` và tách riêng từng Tab lớp**!
 
