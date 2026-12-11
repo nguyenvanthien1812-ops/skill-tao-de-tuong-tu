@@ -1378,8 +1378,101 @@ def _draw_delimiter(char: str, target_h: int):
         rgb = img.convert('RGB').resize((out_w, out_h), Image.Resampling.LANCZOS)
         return rgb
 
+    def _draw_paren(is_right: bool, h: int, em_px: int):
+        """Ve ngoac don ( va ) bang hinh luoi liem Bezier 4x supersampled:
+        net thanh manh o 2 dau, phinh nhe chuan MathType/Times, khong bao gio bi dam khi keo cao."""
+        scale = 4
+        out_h = max(8, int(h))
+        # Chieu rong ty le hop ly theo em_px va chieu cao (giong MathType expanding paren)
+        out_w = max(7, min(round(em_px * 0.36 + out_h * 0.04), round(out_h * 0.28)))
+        H = out_h * scale
+        W = out_w * scale
+
+        def mx(x: float) -> float:
+            return (W - 1 - x) if is_right else x
+
+        def cubic(p0, p1, p2, p3, n=40):
+            pts = []
+            for i in range(n + 1):
+                t = i / n
+                mt = 1.0 - t
+                x = (mt**3) * p0[0] + 3 * (mt**2) * t * p1[0] + 3 * mt * (t**2) * p2[0] + (t**3) * p3[0]
+                y = (mt**3) * p0[1] + 3 * (mt**2) * t * p1[1] + 3 * mt * (t**2) * p2[1] + (t**3) * p3[1]
+                pts.append((mx(x), y))
+            return pts
+
+        w = float(W - 1)
+        h2 = float(H - 1)
+        # Do day net giua chuan ~ 0.062 * em_px (khong phong theo H), dau nhon thanh manh
+        belly = max(2.2 * scale, min(w * 0.34, em_px * 0.062 * scale))
+        tip = max(0.8 * scale, belly * 0.32)
+
+        # Duong cong mep ngoai (trai) tu dinh tren -> day duoi
+        outer = cubic(
+            (w * 0.88, h2 * 0.01),
+            (w * 0.14, h2 * 0.22),
+            (w * 0.14, h2 * 0.78),
+            (w * 0.88, h2 * 0.99),
+            n=48,
+        )
+        # Duong cong mep trong (phai) tu day duoi -> dinh tren (lech theo do day belly)
+        inner = cubic(
+            (w * 0.88 + tip * 0.35, h2 * 0.99 - tip * 0.4),
+            (w * 0.14 + belly, h2 * 0.77),
+            (w * 0.14 + belly, h2 * 0.23),
+            (w * 0.88 + tip * 0.35, h2 * 0.01 + tip * 0.4),
+            n=48,
+        )
+        poly = outer + inner
+        img = Image.new("L", (W, H), 255)
+        draw = ImageDraw.Draw(img)
+        draw.polygon(poly, fill=0)
+        return img.convert("RGB").resize((out_w, out_h), Image.Resampling.LANCZOS)
+
+    def _draw_angle(is_right: bool, h: int, em_px: int):
+        """Ve ngoac nhon goc < va > (\\langle, \\rangle) net thanh 4x supersampled."""
+        scale = 4
+        out_h = max(8, int(h))
+        out_w = max(8, min(round(em_px * 0.36 + out_h * 0.04), round(out_h * 0.30)))
+        H, W = out_h * scale, out_w * scale
+        stroke = max(3, round(em_px * 0.048 * scale))
+        def mx(x: float) -> float:
+            return (W - 1 - x) if is_right else x
+        img = Image.new("L", (W, H), 255)
+        draw = ImageDraw.Draw(img)
+        pts = [
+            (mx(W * 0.85), H * 0.02),
+            (mx(W * 0.16), H * 0.50),
+            (mx(W * 0.85), H * 0.98),
+        ]
+        draw.line(pts, fill=0, width=stroke, joint="miter")
+        return img.convert("RGB").resize((out_w, out_h), Image.Resampling.LANCZOS)
+
+    def _draw_square_family(ch: str, h: int, em_px: int):
+        """Ve [, ], ⌊, ⌋, ⌈, ⌉ net thanh 4x supersampled."""
+        scale = 4
+        out_h = max(8, int(h))
+        out_w = max(6, min(round(em_px * 0.24 + out_h * 0.02), round(out_h * 0.20)))
+        H, W = out_h * scale, out_w * scale
+        stroke = max(3, round(em_px * 0.048 * scale))
+        is_right = ch in ("]", "⌋", "⌉")
+        has_top = ch in ("[", "]", "⌈", "⌉")
+        has_bot = ch in ("[", "]", "⌊", "⌋")
+        x_bar = (W - 1 - stroke // 2) if is_right else (stroke // 2)
+        x_end = 0 if is_right else (W - 1)
+        y_top = stroke // 2
+        y_bot = H - 1 - stroke // 2
+        img = Image.new("L", (W, H), 255)
+        draw = ImageDraw.Draw(img)
+        draw.line([(x_bar, y_top), (x_bar, y_bot)], fill=0, width=stroke)
+        if has_top:
+            draw.line([(x_bar, y_top), (x_end, y_top)], fill=0, width=stroke)
+        if has_bot:
+            draw.line([(x_bar, y_bot), (x_end, y_bot)], fill=0, width=stroke)
+        return img.convert("RGB").resize((out_w, out_h), Image.Resampling.LANCZOS)
+
     target_h = max(4, int(target_h))
-    em_px_ref = max(12, round(FULL_PT * _DPI / 72.0))
+    em_px_ref = max(12, round(_active_full_pt() * _DPI / 72.0))
     if char == "|":
         width = max(2, min(round(em_px_ref * 0.065), max(2, round(target_h * 0.022))))
         return Image.new("RGB", (width, target_h), "black")
@@ -1390,17 +1483,14 @@ def _draw_delimiter(char: str, target_h: int):
         img.paste(Image.new("RGB", (bar_w, target_h), "black"), (0, 0))
         img.paste(Image.new("RGB", (bar_w, target_h), "black"), (bar_w + gap, 0))
         return img
-    if char in ("[", "]"):
-        width = max(4, round(target_h * 0.07))
-        stroke = max(1, round(target_h * 0.008))
-        image = Image.new("RGB", (width, target_h), "white")
-        draw = ImageDraw.Draw(image)
-        x = 0 if char == "[" else width - 1
-        other = width - 1 if char == "[" else 0
-        draw.line((x, 0, x, target_h - 1), fill="black", width=stroke)
-        draw.line((x, 0, other, 0), fill="black", width=stroke)
-        draw.line((x, target_h - 1, other, target_h - 1), fill="black", width=stroke)
-        return image
+    if char == "(":
+        return _draw_paren(False, target_h, em_px_ref)
+    if char == ")":
+        return _draw_paren(True, target_h, em_px_ref)
+    if char in ("[", "]", "⌊", "⌋", "⌈", "⌉"):
+        return _draw_square_family(char, target_h, em_px_ref)
+    if char in ("⟨", "⟩"):
+        return _draw_angle(char == "⟩", target_h, em_px_ref)
     if char == '{':
         return _draw_curly(False, target_h)
     if char == '}':
