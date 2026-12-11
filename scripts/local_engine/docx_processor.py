@@ -2269,6 +2269,25 @@ def _require_local_engine_license():
 def convert_docx_latex_to_mathtype(input_path: str, output_path: str, template_path: str = None, use_libreoffice: bool = True, progress_callback=None) -> dict:
     """Process a docx file, convert LaTeX math formulas to MathType OLE and save a new file."""
     _require_local_engine_license()
+
+    # TẦNG 1A (Ưu tiên số 1 - Pure Python MTEF v5 + WMF 100% Offline, KHÔNG CẦN LIBREOFFICE):
+    # Đồng bộ bản nâng cấp v2.0 đầy đủ 100% template MathType 7 (tmVEC, tmARC, tmBAR Symbol 0x7C,
+    # tmDBAR, tmFLOOR, tmCEILING, tmANGLE, tmINTERVAL, MATRIX 0x05, tmINTEG/SUM/PROD/LIM, MT Extra...).
+    if os.environ.get("LOCAL_ENGINE_FORCE_LIBREOFFICE", "").strip() != "1":
+        try:
+            _mtef5_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mtef5_engine")
+            if os.path.isdir(_mtef5_dir):
+                from mtef5_engine import convert_docx_offline
+                _stats = convert_docx_offline(input_path, output_path)
+                if os.path.exists(output_path) and _stats.get("failed", 0) == 0:
+                    return {
+                        "converted": _stats.get("converted", 0),
+                        "errors": 0,
+                        "engine": "mtef5_offline_v2",
+                    }
+        except Exception as _mtef5_err:
+            logging.warning(f"mtef5_engine offline fallback sang LibreOffice: {_mtef5_err}")
+
     # Find XSLT converter (needed for MathML->OMML fallback parsing if ever used, but we default to direct OLE)
     xslt_file = find_mml2omml_xslt()
     xslt_tree = etree.parse(xslt_file)

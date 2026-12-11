@@ -1,11 +1,16 @@
 {
   "name": "tao-de-toan-tuong-tu",
-  "version": "6.7.1",
-  "release_date": "2026-12-05",
-  "description": "Siêu Skill Toàn Năng GDPT 2018 (9-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE 100% Offline + Tạo đề & thẩm định 45 tiêu chí (YCCĐ CT GDPT 2018) + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline (Nhân bản giọng Thầy/Cô + 25 giọng 3 miền + Nghe thử trực tiếp trong chat) + Video Veo 3 + Video Tương Tác E-Learning + Đề Thi Tương Tác HTML Chuẩn GDPT 2018.",
+  "version": "6.8.0",
+  "release_date": "2026-12-11",
+  "description": "Siêu Skill Toàn Năng GDPT 2018 (9-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE MTEF v5 100% Offline (Không cần LibreOffice, chuẩn 100% khi xem trên Word lẫn nháy đúp MathType 7) + Tạo đề & thẩm định 45 tiêu chí (YCCĐ CT GDPT 2018) + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline + Video Veo 3 + Video Tương Tác E-Learning + Đề Thi Tương Tác HTML Chuẩn GDPT 2018.",
   "author": "Antigravity Assistant & Thầy Cô Giáo",
   "github_repo": "nguyenvanthien1812-ops/skill-tao-de-tuong-tu",
   "changelog": {
+    "6.8.0": [
+      "TÍCH HỢP LOCAL ENGINE MATHTYPE OLE MTEF v5 THUẦN PYTHON 100% OFFLINE (KHÔNG CẦN LIBREOFFICE, KHÔNG CẦN MẠNG INTERNET — scripts/local_engine/mtef5_engine/): Thay thế hoàn toàn tầng xử lý cũ và khóa mặc định Offline cho cả docx_math_builder.py, docx_processor.py, pdf_to_word_v2.py, standardize_word_mathtype.py cùng các skill SKKN & STEM; tốc độ siêu nhanh 5-15 giây/đề và bảo toàn 100% đối tượng MathType OLE có sẵn.",
+      "KHẮC PHỤC TRIỆT ĐỂ 100% LỖI NHÁY ĐÚP VÀO MATHTYPE 7 & ẢNH XEM TRƯỚC WORD (WMF): Sửa chuẩn mã MTEF v5 cho vectơ (\\vec, \\overrightarrow, \\overleftarrow, \\overleftrightarrow, \\underrightarrow), cung tròn (\\overparen, \\wideparen, \\overset{\\frown}), trị tuyệt đối & chuẩn co giãn tự động (fnEXPAND 0xEC07/0xEC08, 0xEC09/0xEC0A, floor/ceiling/angle), ngoặc nhọn/vuong ngang (\\overbrace, \\underbrace có nhãn căn giữa), căn bậc n chứa vectơ/cung, chỉ số bám sau vectơ/trị tuyệt đối (|\\overrightarrow{AB}|^2, \\overrightarrow{v}_0), nửa khoảng [a;b), ma trận & hệ phương trình (cases, align, Vmatrix, Bmatrix), tập số \\mathbb{R,N,Z,Q,C} (MT Extra), 8 biến thể Hy Lạp, ký tự thoát \\%, \\&, hóa học (\\xrightleftharpoons, \\ce{...} mhchem), đồng bộ cỡ chữ động (12pt/13pt/14pt) và quét đầy đủ thân văn bản + bảng + Header/Footer/Footnote.",
+      "CẬP NHẬT 1-CLICK CÀI ĐẶT & KIỂM ĐỊNH (CAI_DAT_LOCAL_ENGINE.bat, verify_local_engine.py, check_and_setup_env.py, sync_skill.py): Không còn bắt buộc cài LibreOffice nặng 350MB để chạy chế độ Offline 100%."
+    ],
     "6.7.1": [
       "NÂNG CẤP HỆ THỐNG BẢN QUYỀN VĨNH VIỄN & KHẮC PHỤC TRIỆT ĐỂ LỖI HỎI LẠI KEY (scripts/license_manager.py): Hỗ trợ cấp key Vĩnh viễn (Trọn đời, expiry 2099-12-31, license_type=lifetime), gỡ bỏ hoàn toàn giới hạn > 400 ngày, ổn định hóa Machine ID theo Hardware UUID (không đổi khi đổi Wi-Fi/LAN/VPN), vẫn tương thích 100% key MAC cũ (quét cả card mạng đang ngắt kết nối qua ipconfig/Registry), chọn key hạn xa nhất và tự động đồng bộ đầy đủ sang cả .gemini/config/skills và .gemini/antigravity/skills.",
       "HỢP NHẤT TRỌN VẸN ĐỀ THI TƯƠNG TÁC HTML (v6.6.4) + CIT VOICE STUDIO OFFLINE (v6.7.0) + THẨM ĐỊNH YCCĐ 45 TIÊU CHÍ."

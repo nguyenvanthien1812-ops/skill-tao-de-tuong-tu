@@ -59,13 +59,13 @@ echo [OK] Ban quyen hop le!
 echo.
 
 :: ---------------- BUOC 2: THU VIEN PYTHON ----------------
-echo [*] Buoc 2/4: Cai thu vien cho Local Engine (lxml, olefile, latex2mathml, python-docx, pywin32)...
+echo [*] Buoc 2/3: Cai thu vien cho Local Engine MTEF v5 (lxml, olefile, matplotlib, pillow, python-docx)...
 "%PYTHON_EXE%" -m pip install --upgrade pip --quiet --no-warn-script-location
-"%PYTHON_EXE%" -m pip install lxml olefile latex2mathml python-docx pywin32 --no-warn-script-location
+"%PYTHON_EXE%" -m pip install lxml olefile matplotlib pillow python-docx latex2mathml --no-warn-script-location
 if errorlevel 1 goto :PIP_FAILED
-echo [OK] Thu vien Python da san sang.
+echo [OK] Thu vien Python da san sang (KHONG can cai dat LibreOffice!).
 echo.
-goto :CHECK_LO
+goto :RUN_VERIFY
 
 :PIP_FAILED
 echo.
@@ -75,47 +75,9 @@ echo.
 pause
 exit /b 1
 
-:: ---------------- BUOC 3: LIBREOFFICE ----------------
-:CHECK_LO
-echo [*] Buoc 3/4: Kiem tra LibreOffice (loi xu ly cua Local Engine)...
-call :FIND_LO
-if defined LO_EXE goto :LO_FOUND
-
-echo.
-echo [!] May chua co LibreOffice (mien phi). He thong se tu dong tai va cai dat.
-echo     Neu Windows hoi quyen quan tri, Thay/Co bam "Yes" de cho phep.
-echo     Qua trinh mat khoang 2 - 5 phut tuy toc do mang.
-echo.
-
-where winget >nul 2>nul
-if errorlevel 1 goto :NO_WINGET
-
-winget install --id TheDocumentFoundation.LibreOffice -e --silent --accept-package-agreements --accept-source-agreements
-call :FIND_LO
-if defined LO_EXE goto :LO_FOUND
-
-echo.
-echo [!] Chua cai duoc LibreOffice tu dong.
-goto :NO_WINGET
-
-:NO_WINGET
-echo.
-echo [!] Vui long tai LibreOffice tai trang: https://www.libreoffice.org/download/
-echo     Cai dat binh thuong (Next - Next - Install), sau do chay lai file nay.
-start "" "https://www.libreoffice.org/download/download-libreoffice/"
-echo.
-echo [i] Trong luc chua co LibreOffice, Skill van xuat MathType OLE qua may chu
-echo     Cloud du phong (can mang Internet).
-echo.
-pause
-exit /b 0
-
-:LO_FOUND
-echo [OK] LibreOffice: "%LO_EXE%"
-echo.
-
-:: ---------------- BUOC 4: KIEM DINH ----------------
-echo [*] Buoc 4/4: Chay thu chuyen doi cong thuc mau sang MathType OLE...
+:: ---------------- BUOC 3: KIEM DINH ----------------
+:RUN_VERIFY
+echo [*] Buoc 3/3: Chay thu chuyen doi cong thuc mau sang MathType OLE MTEF v5 (100%% Offline)...
 echo.
 if not exist "%~dp0scripts\local_engine\verify_local_engine.py" goto :NO_ENGINE_FILES
 "%PYTHON_EXE%" "%~dp0scripts\local_engine\verify_local_engine.py"
@@ -123,8 +85,9 @@ if errorlevel 1 goto :VERIFY_FAILED
 
 echo.
 echo ====================================================================
-echo   [HOAN TAT] LOCAL ENGINE DA SAN SANG 100%%!
-echo   Tu nay Skill se uu tien xuat MathType OLE ngay tren may (Offline).
+echo   [HOAN TAT] LOCAL ENGINE MTEF v5 DA SAN SANG 100%% OFFLINE!
+echo   Tu nay Skill xuat MathType OLE ngay tren may, KHONG can LibreOffice
+echo   va KHONG can mang Internet.
 echo ====================================================================
 echo.
 pause

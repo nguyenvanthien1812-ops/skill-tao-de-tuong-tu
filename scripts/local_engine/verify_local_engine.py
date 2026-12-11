@@ -51,9 +51,9 @@ def run_verification():
     py_ver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
     print(f" [1/4] Kiểm tra Python: Python {py_ver} ({sys.executable})")
 
-    # 2. Kiểm tra thư viện Python
-    print(" [2/4] Kiểm tra các thư viện bắt buộc:")
-    required = ["lxml", "olefile", "latex2mathml", "docx"]
+    # 2. Kiểm tra thư viện Python (Engine MTEF v5 thuần Python 100% Offline)
+    print(" [2/4] Kiểm tra các thư viện bắt buộc (MTEF v5 Offline Engine):")
+    required = ["lxml", "olefile", "matplotlib", "PIL", "docx"]
     missing = []
     for pkg in required:
         try:
@@ -61,7 +61,7 @@ def run_verification():
             print(f"       + {pkg:<15}: [OK]")
         except ImportError:
             print(f"       - {pkg:<15}: [THIẾU]")
-            missing.append(pkg)
+            missing.append("pillow" if pkg == "PIL" else ("python-docx" if pkg == "docx" else pkg))
 
     if missing:
         print()
@@ -69,25 +69,33 @@ def run_verification():
         print(f"     Vui lòng chạy: pip install {' '.join(missing)}")
         return False
 
-    # 3. Kiểm tra LibreOffice Engine
-    print(" [3/4] Kiểm tra LibreOffice Headless Engine:")
+    # 3. Kiểm tra Engine MTEF v5 (Tier 1A - KHÔNG cần LibreOffice) & LibreOffice dự phòng (Tier 1B)
+    print(" [3/4] Kiểm tra lõi xử lý cục bộ (Local Engine MTEF v5 — KHÔNG cần LibreOffice):")
+    mtef5_ok = False
+    try:
+        from mtef5_engine import convert_docx_offline  # noqa: F401
+        mtef5_ok = True
+        print("       + Local Engine MTEF v5 (Tier 1A): [SẴN SÀNG 100% OFFLINE]")
+    except Exception as e:
+        print(f"       - Local Engine MTEF v5 (Tier 1A): [LỖI] ({e})")
+
+    lo_python = ""
     try:
         from docx_processor import find_libreoffice_python
         lo_python = find_libreoffice_python()
-    except Exception as e:
+    except Exception:
         lo_python = ""
-        print(f"       Lỗi import docx_processor: {e}")
 
     if lo_python and os.path.exists(lo_python):
-        print(f"       + LibreOffice Python: [OK] -> {lo_python}")
+        print(f"       + LibreOffice dự phòng (Tier 1B): [OK] -> {lo_python}")
+    elif mtef5_ok:
+        print("       + LibreOffice dự phòng (Tier 1B): [Không bắt buộc — đã có MTEF v5 Offline]")
     else:
         print("       - LibreOffice: [CHƯA TÌM THẤY]")
-        print("       -> Cần cài LibreOffice để kích hoạt chế độ Offline 100%.")
-        print("       -> Lệnh cài nhanh: winget install --id TheDocumentFoundation.LibreOffice -e --silent")
         return False
 
-    # 4. Kiểm tra biên dịch thực tế 1 công thức mẫu
-    print(" [4/4] Thử nghiệm biên dịch công thức mẫu: $E = mc^2$ ...")
+    # 4. Kiểm tra biên dịch thực tế bộ công thức Toán - Lý - Hóa mẫu
+    print(" [4/4] Thử nghiệm biên dịch thực tế 4 công thức mẫu (Vectơ, Cung tròn, Trị tuyệt đối, Hóa học)...")
     test_dir = tempfile.mkdtemp(prefix="lo_verify_")
     test_docx = os.path.join(test_dir, "test_input.docx")
     out_docx = os.path.join(test_dir, "test_output.docx")
@@ -96,8 +104,7 @@ def run_verification():
         import docx
         doc = docx.Document()
         p = doc.add_paragraph("Thử nghiệm công thức: ")
-        # Tránh lỗi parsing $ trong một số môi trường shell
-        r = p.add_run("$E = mc^2$")
+        p.add_run(r"$E = mc^2$, $|\overrightarrow{AB}|^2$, $\wideparen{AB}$, $\ce{2H2 + O2 ->[t^\circ] 2H2O}$")
         doc.save(test_docx)
 
         from docx_processor import convert_docx_latex_to_mathtype
@@ -113,11 +120,12 @@ def run_verification():
             ole_objects = [n for n in z.namelist() if "embeddings/oleObject" in n or "embeddings/Microsoft_Equation_3.0" in n]
             ole_count = len(ole_objects)
 
-        if ole_count > 0:
-            print("       + Biên dịch MathType OLE: [THÀNH CÔNG 100%]")
-            print(f"       + Đã nhúng {ole_count} đối tượng OLE (ProgID Equation.DSMT4, mở đúp bằng MathType)")
+        if ole_count >= 4:
+            print("       + Biên dịch MathType OLE MTEF v5: [THÀNH CÔNG 100%]")
+            print(f"       + Đã nhúng {ole_count} đối tượng OLE (ProgID Equation.DSMT4, mở đúp chỉnh sửa chuẩn bằng MathType 7)")
         else:
-            print("       - Biên dịch không tạo được OLE object!")
+            print(f"       - Biên dịch thiếu OLE object ({ole_count}/4)!")
+            return False
             return False
 
     except Exception as e:

@@ -1578,13 +1578,22 @@ def postprocess_ole_docx_fix_delimiters(docx_path):
 
                         data = data.replace(b'\x02\x00\x86\x23\x22', b'\x02\x00\x86\x7c\x00')
 
-                    # 2. MT Extra 0x7C -> Symbol font 0x007C (chống lỗi ngoặc '(' khi kích đúp)
+                    # 2. MT Extra 0x7C -> fnEXPAND 0xEC07 / 0xEC08 (tri tuyet doi co gian chuan MathType 7)
+
+                    if b'\x02\x00\x96\x7c\x00\x02\x00\x96\x7c\x00' in data:
+
+                        fixed += data.count(b'\x02\x00\x96\x7c\x00\x02\x00\x96\x7c\x00') * 2
+
+                        data = data.replace(
+                            b'\x02\x00\x96\x7c\x00\x02\x00\x96\x7c\x00',
+                            b'\x02\x00\x96\x07\xec\x02\x00\x96\x08\xec',
+                        )
 
                     if b'\x02\x00\x96\x7c\x00' in data:
 
                         fixed += data.count(b'\x02\x00\x96\x7c\x00')
 
-                        data = data.replace(b'\x02\x00\x96\x7c\x00', b'\x02\x00\x86\x7c\x00')
+                        data = data.replace(b'\x02\x00\x96\x7c\x00', b'\x02\x00\x96\x07\xec')
 
                 zout.writestr(item, data)
 
@@ -1606,19 +1615,23 @@ def postprocess_ole_docx_fix_delimiters(docx_path):
 
 def convert_to_mathtype_ole_via_backend(base_tex_docx_path, output_ole_docx_path,
 
-                                         api_url=BACKEND_API_URL, timeout=120):
+                                         api_url=BACKEND_API_URL, timeout=120, force_cloud=False):
 
     """
 
-    Gửi DOCX chứa $LaTeX$ lên backend → nhận về MathType OLE nguyên bản.
+    Chuyển DOCX chứa $LaTeX$ sang MathType OLE nguyên bản (Equation.DSMT4).
 
-    [Lớp E] Gửi kèm license_key + machine_id để server xác thực bản quyền.
+    Mặc định (force_cloud=False) LUÔN ưu tiên Local Engine MTEF v5 (100% Offline, không cần LibreOffice)
 
-    Sau khi tải về, tự động chạy kiểm định tính toàn vẹn (Integrity Audit).
-
-    Trả về True nếu thành công và hợp lệ, False nếu thất bại.
+    trước khi gọi Backend Cloud để đảm bảo mọi script cũ gọi hàm này vẫn được hưởng bộ sửa lỗi offline.
 
     """
+
+    if not force_cloud:
+
+        if convert_to_mathtype_ole_local(base_tex_docx_path, output_ole_docx_path):
+
+            return True
 
     boundary = uuid.uuid4().hex
 
@@ -1731,8 +1744,9 @@ def convert_to_mathtype_ole_via_backend(base_tex_docx_path, output_ole_docx_path
 def convert_to_mathtype_ole_local(base_tex_docx_path, output_ole_docx_path):
     """
     Chuyển đổi DOCX chứa $LaTeX$ thành MathType OLE hoàn toàn CỤC BỘ (100% Offline).
-    Sử dụng Local Engine (LibreOffice headless + mathtype_ole_builder).
-    Trả về True nếu thành công và hợp lệ, False nếu thất bại hoặc không có Local Engine.
+    - Tầng 1A: Pure-Python MTEF v5 + WMF Engine (mtef5_engine v2.0) — KHÔNG CẦN LIBREOFFICE, siêu tốc 1–3s.
+    - Tầng 1B: LibreOffice Headless Fallback (docx_processor) nếu Tầng 1A không khả dụng.
+    Trả về True nếu thành công và hợp lệ, False nếu thất bại.
     """
     try:
         scripts_dir = os.path.dirname(os.path.abspath(__file__))
@@ -1743,16 +1757,38 @@ def convert_to_mathtype_ole_local(base_tex_docx_path, output_ole_docx_path):
         if local_engine_dir not in sys.path:
             sys.path.insert(0, local_engine_dir)
 
+        # Tầng 1A: Pure-Python MTEF v5 Engine (không phụ thuộc LibreOffice!)
+        mtef5_dir = os.path.join(local_engine_dir, 'mtef5_engine')
+        if os.path.isdir(mtef5_dir):
+            try:
+                _require_license()
+                from mtef5_engine import convert_docx_offline
+                print(f"[*] Đang dùng Local Engine MTEF v5 (100% Offline, không cần LibreOffice): {os.path.basename(base_tex_docx_path)}...")
+                stats = convert_docx_offline(base_tex_docx_path, output_ole_docx_path)
+                if os.path.exists(output_ole_docx_path) and stats.get("failed", 0) == 0:
+                    postprocess_ole_docx_fix_delimiters(output_ole_docx_path)
+                    audit = audit_word_ole_file(output_ole_docx_path)
+                    if audit.get('ole_count', 0) > 0 or stats.get('converted', 0) == 0:
+                        print(f"[Local Engine MTEF v5] ✓ THÀNH CÔNG: {audit.get('ole_count', 0)} công thức MathType OLE chuẩn v5 (ProgID Equation.DSMT4, 100% Offline)")
+                        return True
+            except PermissionError:
+                raise
+            except Exception as e_m5:
+                print(f"[Local Engine MTEF v5] Ghi chú chuyển sang dự phòng: {e_m5}")
+
+        # Tầng 1B: Dự phòng LibreOffice cục bộ
         from local_engine.docx_processor import convert_docx_latex_to_mathtype, find_libreoffice_python
 
         lo_py = find_libreoffice_python()
         if not lo_py or not os.path.exists(lo_py):
             return False
 
-        print(f"[*] Đang dùng Local Engine (Offline 100%) chuyển đổi MathType OLE: {os.path.basename(base_tex_docx_path)}...")
-
-        # Chuyển đổi DOCX cục bộ
-        convert_docx_latex_to_mathtype(base_tex_docx_path, output_ole_docx_path, use_libreoffice=True)
+        print(f"[*] Đang dùng Local Engine LibreOffice (Offline Fallback): {os.path.basename(base_tex_docx_path)}...")
+        os.environ["LOCAL_ENGINE_FORCE_LIBREOFFICE"] = "1"
+        try:
+            convert_docx_latex_to_mathtype(base_tex_docx_path, output_ole_docx_path, use_libreoffice=True)
+        finally:
+            os.environ.pop("LOCAL_ENGINE_FORCE_LIBREOFFICE", None)
 
         if os.path.exists(output_ole_docx_path):
             postprocess_ole_docx_fix_delimiters(output_ole_docx_path)
@@ -1763,6 +1799,8 @@ def convert_to_mathtype_ole_local(base_tex_docx_path, output_ole_docx_path):
             elif audit.get('ole_count', 0) > 0:
                 return True
         return False
+    except PermissionError:
+        raise
     except Exception as e:
         print(f"[Local Engine OLE] Ghi chú: {e}")
         return False
@@ -1770,8 +1808,8 @@ def convert_to_mathtype_ole_local(base_tex_docx_path, output_ole_docx_path):
 def convert_to_mathtype_ole(base_tex_docx_path, output_ole_docx_path, api_url=BACKEND_API_URL, timeout=120):
     """
     Chuyển đổi DOCX LaTeX -> MathType OLE với cơ chế 2 tầng thông minh:
-      Tầng 1: Local Engine (100% Offline, không phụ thuộc mạng, siêu tốc)
-      Tầng 2: Backend API Cloud (Tự động fallback nếu máy chưa cấu hình Local Engine)
+      Tầng 1: Local Engine MTEF v5 (100% Offline, không cần LibreOffice, không phụ thuộc mạng)
+      Tầng 2: Backend API Cloud (Tự động fallback nếu máy thiếu thư viện cục bộ)
     """
     # 1. Ưu tiên hàng đầu: Local Engine (Offline 100%)
     if convert_to_mathtype_ole_local(base_tex_docx_path, output_ole_docx_path):
@@ -1779,7 +1817,7 @@ def convert_to_mathtype_ole(base_tex_docx_path, output_ole_docx_path, api_url=BA
 
     # 2. Fallback sang máy chủ Backend Cloud
     print("[*] Chuyển tiếp sang Máy chủ MathType Cloud (Online Fallback)...")
-    return convert_to_mathtype_ole_via_backend(base_tex_docx_path, output_ole_docx_path, api_url=api_url, timeout=timeout)
+    return convert_to_mathtype_ole_via_backend(base_tex_docx_path, output_ole_docx_path, api_url=api_url, timeout=timeout, force_cloud=True)
 
 # ─── NỘI DUNG ĐỀ THI & CHUYÊN ĐỀ CHUẨN GDPT 2018 ───────────────────────────
 

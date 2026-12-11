@@ -80,9 +80,10 @@ def verify_scripts_compile(root: Path) -> list[str]:
     import json
     errors = []
     py_files = list((root / "scripts").glob("*.py"))
-    tham_dinh_dir = root / "scripts" / "tham_dinh"
-    if tham_dinh_dir.exists():
-        py_files.extend(tham_dinh_dir.glob("*.py"))
+    for sub in ("tham_dinh", "local_engine", "local_engine/mtef5_engine"):
+        sub_dir = root / "scripts" / sub
+        if sub_dir.exists():
+            py_files.extend(sub_dir.glob("*.py"))
     for py_file in sorted(py_files):
         try:
             py_compile.compile(str(py_file), doraise=True)
