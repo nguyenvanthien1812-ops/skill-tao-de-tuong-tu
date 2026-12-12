@@ -588,7 +588,17 @@ _STRETCHY_DECO_RE = re.compile(
     r"overparen|wideparen|overarc|overbrace|underbrace|overbracket|underbracket)\b"
     r"|\\(?:overset|stackrel)\s*\{\s*\\frown\s*\}"
 )
-_BARE_TALL_BAR_RE = re.compile(r"(?:\||\\lvert|\\lVert).*?\\(?:frac|dfrac|tfrac|cfrac|sum|int)\b")
+_RICH_TRIG_RE = re.compile(
+    r"\\(?:frac|dfrac|cfrac)\b"
+    r"|(?:\||\\lvert|\\lVert).*?\\(?:frac|dfrac|tfrac|cfrac|sum|int)\b"
+)
+_FRAC_OR_DECO_RE = re.compile(
+    r"\\(?:overrightarrow|overleftarrow|overleftrightarrow|underrightarrow|vec|"
+    r"overparen|wideparen|overarc|overbrace|underbrace|overbracket|underbracket|"
+    r"frac|dfrac|cfrac)\b"
+    r"|\\(?:overset|stackrel)\s*\{\s*\\frown\s*\}"
+)
+_MATH_AXIS_EM = 0.255  # Truc giua cua dau '=', '+', gach phan so tren baseline (chuan STIX/Times)
 
 
 def _active_full_pt(full_pt=None) -> float:
@@ -862,25 +872,22 @@ def _tokenize_top_level_stretchy(raw: str):
                     rpos, rd, after = _find_matching_right(raw, inner_start)
                     if rpos >= 0:
                         inner = raw[inner_start:rpos]
-                        if _STRETCHY_DECO_RE.search(inner):
+                        if _FRAC_OR_DECO_RE.search(inner):
                             flush()
                             i = emit_deco(("lr_fence", inner, (ld, rd)), after)
                             continue
-                        # Khong chua trang tri co gian -> giu nguyen ca khoi \left...\right trong buf
+                        # Khong chua trang tri co gian / phan so -> giu nguyen trong buf
                         buf.append(raw[i:after])
                         i = after
                         continue
-                elif cmd in ("frac", "dfrac", "tfrac", "cfrac"):
+                elif cmd in ("frac", "dfrac", "cfrac"):
                     num, end1 = _read_braced_arg(raw, k)
                     if num is not None:
                         den, end2 = _read_braced_arg(raw, end1)
                         if den is not None:
-                            if _STRETCHY_DECO_RE.search(num) or _STRETCHY_DECO_RE.search(den):
-                                flush()
-                                i = emit_deco(("frac_rich", num, den), end2)
-                                continue
-                            buf.append(raw[i:end2])
-                            i = end2
+                            # Dong bo 100% co chu moi phan so cap ngoai qua frac_rich (0.84*pt)
+                            flush()
+                            i = emit_deco(("frac_rich", num, den), end2)
                             continue
                 elif cmd == "sqrt":
                     pos_s = k
@@ -898,7 +905,7 @@ def _tokenize_top_level_stretchy(raw: str):
                         pos_s = p_sq
                     rad, end_r = _read_braced_arg(raw, pos_s)
                     if rad is not None:
-                        if _STRETCHY_DECO_RE.search(rad) or (idx_arg and _STRETCHY_DECO_RE.search(idx_arg)):
+                        if _FRAC_OR_DECO_RE.search(rad) or (idx_arg and _FRAC_OR_DECO_RE.search(idx_arg)):
                             flush()
                             i = emit_deco(("sqrt_rich", rad, idx_arg), end_r)
                             continue
@@ -1033,14 +1040,14 @@ def _render_decorated_token(cmd: str, body: str, label, pt_size: float):
             canvas.paste(sub_img, (sx, max(0, uy)))
         return canvas, float(out_descent)
 
-    # 0A. Ngoac \left<L> ... \right<R> (hoac |...|, \|...\|) boc bieu thuc co vector/cung tron
+    # 0A. Ngoac \left<L> ... \right<R> (hoac |...|, \|...\|) boc bieu thuc co vector/cung/phan so
     if cmd == "lr_fence":
         left_d, right_d = label
         inner_img, inner_depth = _render_rich_row(body, pt_size=pt_size)
         delim_h = max(inner_img.height + round(em_px * 0.08), round(em_px * 1.08))
-        left_im = _draw_delimiter(left_d, delim_h) if left_d else None
-        right_im = _draw_delimiter(right_d, delim_h) if right_d else None
-        side_gap = max(2, round(em_px * 0.08))
+        left_im = _draw_delimiter(left_d, delim_h, em_px=em_px) if left_d else None
+        right_im = _draw_delimiter(right_d, delim_h, em_px=em_px) if right_d else None
+        side_gap = max(2, round(em_px * 0.07))
         out_h = max(inner_img.height, delim_h)
         out_w = inner_img.width + (left_im.width + side_gap if left_im else 0) + (right_im.width + side_gap if right_im else 0)
         canvas = Image.new("RGB", (out_w, out_h), "white")
@@ -1057,13 +1064,13 @@ def _render_decorated_token(cmd: str, body: str, label, pt_size: float):
         extra_bot = out_h - (iy + inner_img.height)
         return canvas, inner_depth + extra_bot
 
-    # 0B. Phan so \frac{num}{den} chua vector/cung tron ben trong
+    # 0B. Phan so \frac{num}{den} dong bo ty le 0.84*pt va can truc toan hoc chinh xac voi dau '='
     if cmd == "frac_rich":
-        num_img, _ = _render_rich_row(body, pt_size=pt_size * 0.86)
-        den_img, _ = _render_rich_row(label, pt_size=pt_size * 0.86)
+        num_img, _ = _render_rich_row(body, pt_size=pt_size * 0.84)
+        den_img, _ = _render_rich_row(label, pt_size=pt_size * 0.84)
         bar_h = max(2, round(em_px * 0.045))
-        vgap = max(3, round(em_px * 0.11))
-        hpad = max(3, round(em_px * 0.08))
+        vgap = max(3, round(em_px * 0.10))
+        hpad = max(3, round(em_px * 0.07))
         out_w = max(num_img.width, den_img.width) + 2 * hpad
         out_h = num_img.height + vgap + bar_h + vgap + den_img.height
         canvas = Image.new("RGB", (out_w, out_h), "white")
@@ -1072,8 +1079,8 @@ def _render_decorated_token(cmd: str, body: str, label, pt_size: float):
         d = ImageDraw.Draw(canvas)
         d.rectangle([(1, bar_y), (out_w - 2, bar_y + bar_h - 1)], fill="black")
         canvas.paste(den_img, ((out_w - den_img.width) // 2, bar_y + bar_h + vgap))
-        # Truc giua phan so (bar_y) nam tren baseline khoang 0.28 * em_px
-        axis_above_base = em_px * 0.28
+        # Truc giua phan so (bar_y) nam dung truc toan hoc 0.255 * em_px tren baseline (khop dau '=')
+        axis_above_base = em_px * _MATH_AXIS_EM
         depth = max(0.0, (out_h - (bar_y + bar_h * 0.5)) - axis_above_base)
         return canvas, depth
 
@@ -1196,7 +1203,7 @@ def _render_rich_row(latex: str, pt_size: float = None):
     raw = normalize_latex_common((latex or "").strip())
     if not raw:
         return Image.new("RGB", (1, 1), "white"), 0.0
-    if _STRETCHY_DECO_RE.search(raw) or _BARE_TALL_BAR_RE.search(raw):
+    if _STRETCHY_DECO_RE.search(raw) or _RICH_TRIG_RE.search(raw):
         tokens = _tokenize_top_level_stretchy(raw)
         has_deco = any(tok[0] != "text" for tok in tokens)
         if has_deco:
@@ -1209,18 +1216,25 @@ def _render_rich_row(latex: str, pt_size: float = None):
             if len(parts) == 1:
                 return parts[0]
             em_px = max(12, round(pt * _DPI / 72.0))
-            h_gap = max(2, round(em_px * 0.06))
+            base_gap = max(2, round(em_px * 0.055))
+            gaps = []
+            for idx in range(len(tokens) - 1):
+                nxt = tokens[idx + 1]
+                if nxt[0] == "text" and nxt[1].lstrip().startswith((",", ";", ".", ")", "]", ":")):
+                    gaps.append(max(1, base_gap // 3))
+                else:
+                    gaps.append(base_gap)
             max_ascent = max(im.height - d for im, d in parts)
-            max_descent = max(d for _, d in parts)
-            total_w = sum(im.width for im, _ in parts) + h_gap * (len(parts) - 1)
+            max_descent = max(0.0, max(d for _, d in parts))
+            total_w = sum(im.width for im, _ in parts) + sum(gaps)
             total_h = max(1, int(round(max_ascent + max_descent)))
             canvas = Image.new("RGB", (total_w, total_h), "white")
             x = 0
-            for im, d in parts:
+            for idx, (im, d) in enumerate(parts):
                 ascent = im.height - d
                 y = int(round(max_ascent - ascent))
                 canvas.paste(im, (x, max(0, y)))
-                x += im.width + h_gap
+                x += im.width + (gaps[idx] if idx < len(gaps) else 0)
             return canvas, float(max_descent)
     return _render_plain_mathtext(raw, pt_size=pt)
 
@@ -1322,7 +1336,7 @@ def _pil_delimiter_font(size_px: int):
     return ImageFont.load_default()
 
 
-def _draw_delimiter(char: str, target_h: int):
+def _draw_delimiter(char: str, target_h: int, em_px: int = None):
     """Ve dau phan cach cho khoi nhieu dong.
 
     Luu y quan trong: khong phong to truc tiep ky tu "{" tu font text,
@@ -1472,7 +1486,7 @@ def _draw_delimiter(char: str, target_h: int):
         return img.convert("RGB").resize((out_w, out_h), Image.Resampling.LANCZOS)
 
     target_h = max(4, int(target_h))
-    em_px_ref = max(12, round(_active_full_pt() * _DPI / 72.0))
+    em_px_ref = max(12, int(em_px)) if em_px else max(12, round(_active_full_pt() * _DPI / 72.0))
     if char == "|":
         width = max(2, min(round(em_px_ref * 0.065), max(2, round(target_h * 0.022))))
         return Image.new("RGB", (width, target_h), "black")
@@ -1617,12 +1631,14 @@ def _render_environment(latex: str, pt_size: float = None):
 
     brace_overhang = max(1, round(em_px * _CASES_BRACE_OVERHANG_EM)) if (left_char in ("{", "}") or right_char in ("{", "}")) else 0
     delimiter_h = content_h + 2 * brace_overhang
-    left = _draw_delimiter(left_char, delimiter_h) if left_char else None
-    right = _draw_delimiter(right_char, delimiter_h) if right_char else None
+    left = _draw_delimiter(left_char, delimiter_h, em_px=em_px) if left_char else None
+    right = _draw_delimiter(right_char, delimiter_h, em_px=em_px) if right_char else None
     side_gap = max(2, round(em_px * _CASES_SIDE_GAP_EM))
 
-    pre_img = _render_cell(prefix, pt_size=pt)[0] if prefix else None
-    suf_img = _render_cell(suffix, pt_size=pt)[0] if suffix else None
+    pre_pair = _render_cell(prefix, pt_size=pt) if prefix else None
+    suf_pair = _render_cell(suffix, pt_size=pt) if suffix else None
+    pre_img, pre_depth = pre_pair if pre_pair else (None, 0.0)
+    suf_img, suf_depth = suf_pair if suf_pair else (None, 0.0)
 
     inner_h = max(
         content.height,
@@ -1643,9 +1659,13 @@ def _render_environment(latex: str, pt_size: float = None):
     out = Image.new("RGB", (width, inner_h + 2 * _PAD_PX), "white")
     content_y = _PAD_PX + (inner_h - content.height) // 2
     delimiter_y = _PAD_PX + (inner_h - delimiter_h) // 2
+    center_y = _PAD_PX + inner_h * 0.5
     x = _PAD_PX
     if pre_img is not None:
-        out.paste(pre_img, (x, _PAD_PX + (inner_h - pre_img.height) // 2))
+        # Can truc toan hoc cua tien to (vd 'f(x) =') trung khop chinh giua dau '{'
+        pre_axis_y = (pre_img.height - pre_depth) - em_px * _MATH_AXIS_EM
+        py = max(0, min(out.height - pre_img.height, int(round(center_y - pre_axis_y))))
+        out.paste(pre_img, (x, py))
         x += pre_img.width + side_gap
     if left is not None:
         out.paste(left, (x, delimiter_y))
@@ -1657,13 +1677,16 @@ def _render_environment(latex: str, pt_size: float = None):
         out.paste(right, (x, delimiter_y))
         x += right.width
     if suf_img is not None:
+        suf_axis_y = (suf_img.height - suf_depth) - em_px * _MATH_AXIS_EM
+        sy = max(0, min(out.height - suf_img.height, int(round(center_y - suf_axis_y))))
         x += side_gap
-        out.paste(suf_img, (x, _PAD_PX + (inner_h - suf_img.height) // 2))
+        out.paste(suf_img, (x, sy))
 
     pt_per_px = 72.0 / float(_DPI)
     width_pt = max(1.0, out.width * pt_per_px)
     height_pt = max(1.0, out.height * pt_per_px)
-    depth_pt = max(0.0, height_pt * 0.5 - 0.15)
+    # Can truc giua cua he/ma tran o dung 0.255 * pt tren baseline (khop truc chu va dau '=')
+    depth_pt = max(0.0, height_pt * 0.5 - pt * _MATH_AXIS_EM)
     return out, width_pt, height_pt, depth_pt
 
 def render_formula(latex: str, full_pt: float = None):

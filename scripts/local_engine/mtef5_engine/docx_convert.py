@@ -53,11 +53,114 @@ def _env_float(name, default):
         return float(default)
 
 
-# Tinh chinh nhe de preview WMF ngang baseline Word hon. Don vi point.
-# Co the thay doi tren Render ma khong sua code.
-BASELINE_EXTRA_PT = _env_float("MATHTYPE_BASELINE_EXTRA_PT", 0.65)
+# Tinh chinh nhe de preview WMF trung khit baseline cua Microsoft Word (don vi point).
+# Matplotlib AGG de du ~1px (0.24pt @ 300dpi) duoi net chu khong chan; 0.25pt cho sai so <= 0.1pt.
+BASELINE_EXTRA_PT = _env_float("MATHTYPE_BASELINE_EXTRA_PT", 0.25)
 OBJECT_WIDTH_SCALE = _env_float("MATHTYPE_OBJECT_WIDTH_SCALE", 1.0)
 OBJECT_HEIGHT_SCALE = _env_float("MATHTYPE_OBJECT_HEIGHT_SCALE", 1.0)
+
+
+def _read_sz_pt(rpr):
+    """Doc co chu (point) tu the <w:rPr>/<w:sz w:val='...'> (don vi half-point)."""
+    if rpr is None:
+        return None
+    sz = rpr.find(f"{{{W}}}sz")
+    if sz is None:
+        sz = rpr.find(f"{{{W}}}szCs")
+    if sz is None:
+        return None
+    val = sz.get(f"{{{W}}}val")
+    try:
+        pt = float(val) / 2.0
+        if 6.0 <= pt <= 72.0:
+            return pt
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
+def _load_style_font_sizes(word_dir):
+    """Doc bang co chu cua cac style va docDefaults tu word/styles.xml."""
+    styles_path = os.path.join(word_dir, "styles.xml")
+    info = {"default": None, "normal": None, "styles": {}}
+    if not os.path.isfile(styles_path):
+        return info
+    try:
+        st_root = etree.parse(styles_path).getroot()
+    except Exception:
+        return info
+    dd_rpr = st_root.find(f".//{{{W}}}docDefaults/{{{W}}}rPrDefault/{{{W}}}rPr")
+    info["default"] = _read_sz_pt(dd_rpr)
+
+    raw_styles = {}
+    for st in st_root.findall(f"{{{W}}}style"):
+        sid = st.get(f"{{{W}}}styleId")
+        if not sid:
+            continue
+        sz_pt = _read_sz_pt(st.find(f"{{{W}}}rPr"))
+        bo_el = st.find(f"{{{W}}}basedOn")
+        based_on = bo_el.get(f"{{{W}}}val") if bo_el is not None else None
+        raw_styles[sid] = (sz_pt, based_on)
+        if st.get(f"{{{W}}}default") == "1" and st.get(f"{{{W}}}type") == "paragraph" and sz_pt is not None:
+            info["normal"] = sz_pt
+
+    def resolve_sid(sid, seen=None):
+        if not sid or sid not in raw_styles:
+            return None
+        seen = seen or set()
+        if sid in seen:
+            return None
+        seen.add(sid)
+        sz_pt, parent = raw_styles[sid]
+        if sz_pt is not None:
+            return sz_pt
+        return resolve_sid(parent, seen)
+
+    for sid in raw_styles:
+        val = resolve_sid(sid)
+        if val is not None:
+            info["styles"][sid] = val
+    if info["normal"] is None:
+        info["normal"] = info["styles"].get("Normal")
+    return info
+
+
+def _resolve_formula_pt(explicit_pt, rpr, spans, para, style_info):
+    """Tu dong xac dinh dung co chu cua dong van ban bao quanh cong thuc (Word OOXML)."""
+    if explicit_pt is not None:
+        return max(6.0, min(72.0, float(explicit_pt)))
+    env_pt = os.getenv("MATHTYPE_FULL_PT", "").strip()
+    if env_pt:
+        try:
+            return max(6.0, min(72.0, float(env_pt)))
+        except ValueError:
+            pass
+    # 1. Run chua cong thuc
+    pt = _read_sz_pt(rpr)
+    if pt is not None:
+        return pt
+    # 2. Cac run lien ke cung doan (neu run $...$ khong ghi rieng w:sz)
+    for _, _, rp in spans:
+        pt = _read_sz_pt(rp)
+        if pt is not None:
+            return pt
+    # 3. Paragraph pPr/rPr va pPr/pStyle
+    ppr = para.find(f"{{{W}}}pPr")
+    if ppr is not None:
+        pt = _read_sz_pt(ppr.find(f"{{{W}}}rPr"))
+        if pt is not None:
+            return pt
+        ps = ppr.find(f"{{{W}}}pStyle")
+        if ps is not None:
+            sid = ps.get(f"{{{W}}}val")
+            if sid and sid in style_info["styles"]:
+                return style_info["styles"][sid]
+    # 4. Normal style -> docDefaults -> 13pt chuan
+    if style_info["normal"] is not None:
+        return style_info["normal"]
+    if style_info["default"] is not None:
+        return style_info["default"]
+    return 13.0
 
 
 # ----------------------------------------------------------------------
@@ -207,6 +310,7 @@ def convert_docx(in_path, out_path, log=print, header=None, template=None, full_
 
     existing_bins = set(os.listdir(emb_dir)) if os.path.isdir(emb_dir) else set()
     existing_imgs = set(os.listdir(med_dir)) if os.path.isdir(med_dir) else set()
+    style_info = _load_style_font_sizes(word_dir)
     state = {"converted": 0, "failed": 0, "seq": 0}
 
     for part_name in _collect_story_xml_parts(word_dir):
@@ -231,13 +335,13 @@ def convert_docx(in_path, out_path, log=print, header=None, template=None, full_
             while f"rId{n}" in used_ids: n += 1
             used_ids.add(f"rId{n}"); return f"rId{n}"
 
-        def make_object(latex, rpr):
+        def make_object(latex, rpr, eff_pt):
             """LaTeX -> mot <w:r> object run (kem ghi file). Co the nem loi."""
             nonlocal part_has_shapetype, part_modified
             ast = latex_to_ast(latex)
-            eqn = wrap_equation_native(encode_body(ast, header=header, full_pt=full_pt))
+            eqn = wrap_equation_native(encode_body(ast, header=header, full_pt=eff_pt))
             ole_bin = build_mathtype_ole(eqn, template=template)
-            img_bytes, w_pt, h_pt, depth_pt = _preview_wmf(latex, full_pt=full_pt)
+            img_bytes, w_pt, h_pt, depth_pt = _preview_wmf(latex, full_pt=eff_pt)
             state["seq"] += 1
             k = state["seq"]
             while f"oleObject{k}.bin" in existing_bins or f"image{k}.wmf" in existing_imgs:
@@ -301,8 +405,10 @@ def convert_docx(in_path, out_path, log=print, header=None, template=None, full_
                     if m.start() > cursor:
                         emit_text(cursor, m.start())
                     latex = (m.group(1) or m.group(2) or "").strip()
+                    run_rpr = rpr_at(m.start())
+                    eff_pt = _resolve_formula_pt(full_pt, run_rpr, spans, para, style_info)
                     try:
-                        new_nodes.append(make_object(latex, rpr_at(m.start())))
+                        new_nodes.append(make_object(latex, run_rpr, eff_pt))
                         state["converted"] += 1
                     except Exception as e:
                         log(f"  [bo qua] ${latex}$  ({e})")

@@ -1,11 +1,15 @@
 {
   "name": "tao-de-toan-tuong-tu",
-  "version": "6.8.1",
+  "version": "6.8.2",
   "release_date": "2026-12-12",
-  "description": "Siêu Skill Toàn Năng GDPT 2018 (9-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE MTEF v5 100% Offline (Không cần LibreOffice, chuẩn 100% khi xem trên Word lẫn nháy đúp MathType 7) + Tạo đề & thẩm định 45 tiêu chí (YCCĐ CT GDPT 2018) + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline + Video Veo 3 + Video Tương Tác E-Learning + Đề Thi Tương Tác HTML Chuẩn GDPT 2018.",
+  "description": "Siêu Skill Toàn Năng GDPT 2018 (9-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE MTEF v5 100% Offline (Tự động đồng bộ cỡ chữ 12/13/14pt & căn thẳng baseline chuẩn Microsoft Word, không cần LibreOffice) + Tạo đề & thẩm định 45 tiêu chí + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline + Video Veo 3 + Video Tương Tác E-Learning + Đề Thi Tương Tác HTML Chuẩn GDPT 2018.",
   "author": "Antigravity Assistant & Thầy Cô Giáo",
   "github_repo": "nguyenvanthien1812-ops/skill-tao-de-tuong-tu",
   "changelog": {
+    "6.8.2": [
+      "ĐỒNG BỘ TỰ ĐỘNG 100% CỠ CHỮ CÔNG THỨC THEO DÒNG CHỮ WORD (scripts/local_engine/mtef5_engine/docx_convert.py): Tự đọc cỡ chữ thực tế (w:sz của run / đoạn văn / style / docDefaults trong word/styles.xml) để xuất khớp 1:1 cả ảnh xem trước WMF lẫn MTEF v5 (12pt ra 12pt, 13pt ra 13pt, 14pt ra 14pt), chấm dứt tình trạng công thức to/nhỏ lệch với văn bản.",
+      "ĐỒNG NHẤT TỶ LỆ PHÂN SỐ & CĂN THẲNG HÀNG BASELINE CHUẨN MICROSOFT WORD (scripts/local_engine/mtef5_engine/render.py & docx_convert.py): Thống nhất toàn bộ phân số cấp ngoài về cùng 1 tỷ lệ rõ nét (0.84*pt) và cùng trục toán học 0.255*em khớp dấu '='; hiệu chỉnh BASELINE_EXTRA_PT=0.25pt và trục giữa hệ phương trình/ma trận (\\begin{cases}) để mọi công thức, phân số, hệ phương trình nằm thẳng hàng tuyệt đối với dòng chữ Word."
+    ],
     "6.8.1": [
       "KHẮC PHỤC TRIỆT ĐỂ LỖI BẢN QUYỀN KHI CẬP NHẬT & ĐỒNG BỘ ĐA THƯ MỤC (scripts/updater.py, scripts/license_manager.py, SKILL.md): Gỡ bỏ rào cản kiểm tra bản quyền trước khi tải cập nhật để các máy đang ở bản cũ (kể cả lỗi key 'ALL' hoặc đổi MAC/card mạng) vẫn tự động cập nhật lên bản mới nhất qua 1 câu chat hoặc cap_nhat_tu_dong.bat.",
       "TỰ ĐỘNG KIỂM TRA, XÁC MINH & KÍCH HOẠT ĐỒNG BỘ BẢN QUYỀN SAU KHI CẬP NHẬT: Ngay sau khi tải bản mới, updater.py tự động nạp lại license_manager.py mới, tìm key hợp lệ tốt nhất trên toàn máy (hỗ trợ cả key 'ALL', key MAC cũ và Hardware ID mới) và đồng bộ chính xác sang cả .gemini/config/skills, .gemini/antigravity/skills và thư mục dự án hiện tại; tuyệt đối không chép nhầm license.key sai máy khi đồng bộ."
