@@ -1,11 +1,14 @@
 {
   "name": "tao-de-toan-tuong-tu",
-  "version": "6.8.2",
+  "version": "6.8.3",
   "release_date": "2026-12-12",
   "description": "Siêu Skill Toàn Năng GDPT 2018 (9-in-1): Chùm Đề Song Song Độc Lập 100% Không Trùng Lặp + Bảng đối sánh chùm đề Excel + Local Engine MathType OLE MTEF v5 100% Offline (Tự động đồng bộ cỡ chữ 12/13/14pt & căn thẳng baseline chuẩn Microsoft Word, không cần LibreOffice) + Tạo đề & thẩm định 45 tiêu chí + MP3 Tiếng Anh + Soạn giáo án NLS & AI + Slide PPTX 16:9 + Lồng tiếng CIT Voice Studio Offline + Video Veo 3 + Video Tương Tác E-Learning + Đề Thi Tương Tác HTML Chuẩn GDPT 2018.",
   "author": "Antigravity Assistant & Thầy Cô Giáo",
   "github_repo": "nguyenvanthien1812-ops/skill-tao-de-tuong-tu",
   "changelog": {
+    "6.8.3": [
+      "SỬA TRIỆT ĐỂ LỖI XEM TRƯỚC WMF RA DÒNG CHỮ LI TI KHI CÓ NHIỀU HỆ PHƯƠNG TRÌNH / MA TRẬN NỐI TIẾP TRONG CÙNG 1 CÔNG THỨC (scripts/local_engine/mtef5_engine/render.py): Hỗ trợ đệ quy _render_environment() trong _render_cell(), tách đúng dấu \\\\ và & ngoài môi trường lồng nhau (_split_top_level + _find_first_environment()), căn trục toán học đồng đều giữa các hệ nhiều dòng, và thay thế font fallback 10px trên Windows bằng Times New Roman/Arial đúng cỡ chữ."
+    ],
     "6.8.2": [
       "ĐỒNG BỘ TỰ ĐỘNG 100% CỠ CHỮ CÔNG THỨC THEO DÒNG CHỮ WORD (scripts/local_engine/mtef5_engine/docx_convert.py): Tự đọc cỡ chữ thực tế (w:sz của run / đoạn văn / style / docDefaults trong word/styles.xml) để xuất khớp 1:1 cả ảnh xem trước WMF lẫn MTEF v5 (12pt ra 12pt, 13pt ra 13pt, 14pt ra 14pt), chấm dứt tình trạng công thức to/nhỏ lệch với văn bản.",
       "ĐỒNG NHẤT TỶ LỆ PHÂN SỐ & CĂN THẲNG HÀNG BASELINE CHUẨN MICROSOFT WORD (scripts/local_engine/mtef5_engine/render.py & docx_convert.py): Thống nhất toàn bộ phân số cấp ngoài về cùng 1 tỷ lệ rõ nét (0.84*pt) và cùng trục toán học 0.255*em khớp dấu '='; hiệu chỉnh BASELINE_EXTRA_PT=0.25pt và trục giữa hệ phương trình/ma trận (\\begin{cases}) để mọi công thức, phân số, hệ phương trình nằm thẳng hàng tuyệt đối với dòng chữ Word."

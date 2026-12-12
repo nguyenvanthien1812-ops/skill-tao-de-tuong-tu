@@ -1256,21 +1256,27 @@ def _render_math_row(latex: str, pt_size: float = None):
 
 
 def _split_top_level(text: str, separator: str) -> list[str]:
-    """Tach chuoi theo separator o ngoai cac nhom { }."""
+    """Tach chuoi theo separator o ngoai cac nhom { } va cac moi truong \\begin{...}...\\end{...}."""
     parts, current = [], []
     depth = 0
+    env_depth = 0
     i = 0
-    while i < len(text):
+    n = len(text)
+    while i < n:
         c = text[i]
         if c == "{":
             depth += 1
         elif c == "}" and depth:
             depth -= 1
-        if depth == 0 and text.startswith(separator, i):
+        elif c == "\\" and text.startswith(r"\begin{", i):
+            env_depth += 1
+        elif c == "\\" and text.startswith(r"\end{", i) and env_depth > 0:
+            env_depth -= 1
+        if depth == 0 and env_depth == 0 and text.startswith(separator, i):
             parts.append("".join(current).strip())
             current = []
             i += len(separator)
-            if separator == r"\\" and i < len(text) and text[i] == "[":
+            if separator == r"\\" and i < n and text[i] == "[":
                 close = text.find("]", i + 1)
                 if close >= 0:
                     i = close + 1
@@ -1281,28 +1287,45 @@ def _split_top_level(text: str, separator: str) -> list[str]:
     return parts
 
 
+def _load_fallback_font(size_px: int):
+    """Tai font du phong dung co chu (uu tien Times New Roman / Arial tren Windows)."""
+    from PIL import ImageFont
+    for candidate in (
+        "times.ttf",
+        r"C:\Windows\Fonts\times.ttf",
+        "Times New Roman.ttf",
+        "Tinos-Regular.ttf",
+        "LiberationSerif-Regular.ttf",
+        "DejaVuSerif.ttf",
+        "arial.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
+        "segoeui.ttf",
+    ):
+        try:
+            return ImageFont.truetype(candidate, size_px)
+        except Exception:
+            pass
+    try:
+        return ImageFont.load_default(size=size_px)
+    except TypeError:
+        return ImageFont.load_default()
+
+
 def _render_cell(latex: str, pt_size: float = None):
-    """Dung chinh renderer TNR13/dynamic pt cho tung o cua he/matrix."""
+    """Dung chinh renderer TNR13/dynamic pt cho tung o cua he/matrix (ho tro ca moi truong long/noi tiep)."""
     pt = _active_full_pt(pt_size)
+    if _ENV_RE.search(latex or ""):
+        env_res = _render_environment(latex, pt_size=pt)
+        if env_res is not None:
+            img, _w_pt, _h_pt, depth_pt = env_res
+            return img, float(depth_pt) * float(_DPI) / 72.0
     try:
         return _render_math_row(latex, pt_size=pt)
     except Exception:
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image, ImageDraw
 
         size_px = max(12, round(pt * _DPI / 72.0))
-        font = None
-        for candidate in (
-            "Tinos-Regular.ttf",
-            "LiberationSerif-Regular.ttf",
-            "DejaVuSerif.ttf",
-        ):
-            try:
-                font = ImageFont.truetype(candidate, size_px)
-                break
-            except Exception:
-                pass
-        if font is None:
-            font = ImageFont.load_default()
+        font = _load_fallback_font(size_px)
         text = latex or ""
         tmp = Image.new("RGB", (10, 10), "white")
         box = ImageDraw.Draw(tmp).textbbox((0, 0), text, font=font)
@@ -1529,21 +1552,56 @@ def _draw_delimiter(char: str, target_h: int, em_px: int = None):
     return glyph
 
 
+_SUPPORTED_ENVS = (
+    "cases|aligned|alignedat|align\\*?|gather\\*?|split|array|matrix|smallmatrix|"
+    "pmatrix|bmatrix|vmatrix|Vmatrix|Bmatrix"
+)
+_BEGIN_ENV_RE = re.compile(rf"\\begin\{{(?P<env>{_SUPPORTED_ENVS})\}}")
+
+
+def _find_first_environment(latex: str):
+    """Tim moi truong \\begin{env}...\\end{env} dau tien, ho tro ca long cung ten."""
+    s = latex or ""
+    m = _BEGIN_ENV_RE.search(s)
+    if not m:
+        return None
+    env = m.group("env")
+    begin_tok = f"\\begin{{{env}}}"
+    end_tok = f"\\end{{{env}}}"
+    pos = m.end()
+    depth = 1
+    while pos < len(s):
+        nb = s.find(begin_tok, pos)
+        ne = s.find(end_tok, pos)
+        if ne < 0:
+            return None
+        if nb != -1 and nb < ne:
+            depth += 1
+            pos = nb + len(begin_tok)
+        else:
+            depth -= 1
+            if depth == 0:
+                return env, m.start(), m.end(), ne, ne + len(end_tok)
+            pos = ne + len(end_tok)
+    return None
+
+
 def _render_environment(latex: str, pt_size: float = None):
     """Render rieng cases/aligned/align/gather/split/matrix/Vmatrix/Bmatrix/array,
     co bao toan tien to/hau to (vd 'f(x) = \\begin{cases}...') va ngoac \\left/\\right ngoai."""
+    import math
     from PIL import Image
 
     pt = _active_full_pt(pt_size)
-    match = _ENV_RE.search(latex or "")
-    if not match:
+    found = _find_first_environment(latex or "")
+    if not found:
         return None
 
-    raw_env = match.group("env")
+    raw_env, env_start, body_start, body_end, env_end = found
     env = raw_env.rstrip("*").lower()
-    body = match.group("body")
-    prefix = (latex or "")[:match.start()].strip()
-    suffix = (latex or "")[match.end():].strip()
+    body = (latex or "")[body_start:body_end]
+    prefix = (latex or "")[:env_start].strip()
+    suffix = (latex or "")[env_end:].strip()
 
     # Kiem tra ngoac \left<L> ... \right<R> boc ngay ngoai moi truong (vd he phuong trinh array)
     outer_left = None
@@ -1640,12 +1698,20 @@ def _render_environment(latex: str, pt_size: float = None):
     pre_img, pre_depth = pre_pair if pre_pair else (None, 0.0)
     suf_img, suf_depth = suf_pair if suf_pair else (None, 0.0)
 
-    inner_h = max(
-        content.height,
-        delimiter_h,
-        pre_img.height if pre_img else 0,
-        suf_img.height if suf_img else 0,
+    env_h = max(content.height, delimiter_h)
+    pre_axis_y = ((pre_img.height - pre_depth) - em_px * _MATH_AXIS_EM) if pre_img is not None else 0.0
+    suf_axis_y = ((suf_img.height - suf_depth) - em_px * _MATH_AXIS_EM) if suf_img is not None else 0.0
+    above_h = max(
+        env_h * 0.5,
+        pre_axis_y if pre_img is not None else 0.0,
+        suf_axis_y if suf_img is not None else 0.0,
     )
+    below_h = max(
+        env_h * 0.5,
+        (pre_img.height - pre_axis_y) if pre_img is not None else 0.0,
+        (suf_img.height - suf_axis_y) if suf_img is not None else 0.0,
+    )
+    inner_h = max(1, int(math.ceil(above_h + below_h)))
     width = content.width + 2 * _PAD_PX
     if pre_img is not None:
         width += pre_img.width + side_gap
@@ -1657,14 +1723,12 @@ def _render_environment(latex: str, pt_size: float = None):
         width += suf_img.width + side_gap
 
     out = Image.new("RGB", (width, inner_h + 2 * _PAD_PX), "white")
-    content_y = _PAD_PX + (inner_h - content.height) // 2
-    delimiter_y = _PAD_PX + (inner_h - delimiter_h) // 2
-    center_y = _PAD_PX + inner_h * 0.5
+    axis_y = _PAD_PX + above_h
+    content_y = max(0, min(out.height - content.height, int(round(axis_y - content.height * 0.5))))
+    delimiter_y = max(0, min(out.height - delimiter_h, int(round(axis_y - delimiter_h * 0.5))))
     x = _PAD_PX
     if pre_img is not None:
-        # Can truc toan hoc cua tien to (vd 'f(x) =') trung khop chinh giua dau '{'
-        pre_axis_y = (pre_img.height - pre_depth) - em_px * _MATH_AXIS_EM
-        py = max(0, min(out.height - pre_img.height, int(round(center_y - pre_axis_y))))
+        py = max(0, min(out.height - pre_img.height, int(round(axis_y - pre_axis_y))))
         out.paste(pre_img, (x, py))
         x += pre_img.width + side_gap
     if left is not None:
@@ -1677,16 +1741,15 @@ def _render_environment(latex: str, pt_size: float = None):
         out.paste(right, (x, delimiter_y))
         x += right.width
     if suf_img is not None:
-        suf_axis_y = (suf_img.height - suf_depth) - em_px * _MATH_AXIS_EM
-        sy = max(0, min(out.height - suf_img.height, int(round(center_y - suf_axis_y))))
+        sy = max(0, min(out.height - suf_img.height, int(round(axis_y - suf_axis_y))))
         x += side_gap
         out.paste(suf_img, (x, sy))
 
     pt_per_px = 72.0 / float(_DPI)
     width_pt = max(1.0, out.width * pt_per_px)
     height_pt = max(1.0, out.height * pt_per_px)
-    # Can truc giua cua he/ma tran o dung 0.255 * pt tren baseline (khop truc chu va dau '=')
-    depth_pt = max(0.0, height_pt * 0.5 - pt * _MATH_AXIS_EM)
+    baseline_y = axis_y + em_px * _MATH_AXIS_EM
+    depth_pt = max(0.0, (out.height - baseline_y) * pt_per_px)
     return out, width_pt, height_pt, depth_pt
 
 def render_formula(latex: str, full_pt: float = None):
@@ -1723,22 +1786,10 @@ def render_formula(latex: str, full_pt: float = None):
 
     except Exception:
         # Fallback chi de khong lam hong ca file khi gap LaTeX MathText chua ho tro.
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image, ImageDraw
 
         size_px = max(12, round(pt * _DPI / 72.0))
-        font = None
-        for candidate in (
-            "Tinos-Regular.ttf",
-            "LiberationSerif-Regular.ttf",
-            "DejaVuSerif.ttf",
-        ):
-            try:
-                font = ImageFont.truetype(candidate, size_px)
-                break
-            except Exception:
-                pass
-        if font is None:
-            font = ImageFont.load_default()
+        font = _load_fallback_font(size_px)
 
         text = latex or ""
         tmp = Image.new("RGB", (10, 10), "white")
