@@ -659,18 +659,24 @@ Agent xuất ngay phản hồi:
 
 ---
 
-#### 1️⃣5️⃣ KHI GIÁO VIÊN NÓI: "cập nhật tính năng mới" (hoặc "cập nhật tiện ích", "cập nhật skill", "update skill")
+#### 1️⃣5️⃣ KHI GIÁO VIÊN NÓI: "cập nhật tính năng mới" (hoặc "cập nhật phiên bản mới", "cập nhật tiện ích", "cập nhật skill", "update skill")
 
-Agent tự động thực thi tiến trình cập nhật từ GitHub:
-1. Chạy ngầm lệnh:
+Agent tự động thực thi tiến trình cập nhật từ GitHub **ngay lập tức (kể cả khi bản cũ đang báo lỗi bản quyền)**:
+1. Chạy lệnh cập nhật:
    ```bash
-   python scripts/updater.py --force
-   python scripts/sync_skill.py
+   python "<ĐƯỜNG_DẪN_SKILL>/scripts/updater.py" --force
    ```
-2. Xuất thông báo hoàn tất:
-   > "🎉 **ĐÃ CẬP NHẬT LÊN PHIÊN BẢN v6.3.6 THÀNH CÔNG!**  
-   > - Đã tải toàn bộ tính năng mới nhất từ GitHub về máy tính.  
-   > - Đã cập nhật tính năng Tạo file nghe MP3 Tiếng Anh chuẩn phòng thi (khớp 100% câu hỏi), Soạn giáo án chuẩn Phụ lục III / PPCT và các công cụ bổ trợ.  
+   *(Nếu `updater.py` bản cũ trên máy bị lỗi bản quyền chặn không cho tải, hãy tải trực tiếp ZIP từ `https://github.com/nguyenvanthien1812-ops/skill-tao-de-tuong-tu/archive/refs/heads/main.zip` bằng PowerShell/Python hoặc `git pull origin main`, giải nén đè vào thư mục skill nhưng **giữ nguyên `license.key` và `config.json`**).*
+2. Chạy tiếp kiểm tra & tự động kích hoạt/đồng bộ bản quyền bằng bộ mã vừa cập nhật:
+   ```bash
+   python "<ĐƯỜNG_DẪN_SKILL>/scripts/license_manager.py" --check
+   ```
+   - Nếu `license_manager.py --check` trả về hợp lệ (exit code `0`): chạy tiếp `python "<ĐƯỜNG_DẪN_SKILL>/scripts/sync_skill.py"` và thông báo đã cập nhật thành công + tự động kích hoạt bản quyền xong!
+   - Nếu máy chưa có key hợp lệ: chạy `python "<ĐƯỜNG_DẪN_SKILL>/scripts/license_manager.py" --machine-id`, hiển thị Mã máy và mời Thầy/Cô dán mã License Key vào khung chat để kích hoạt ngay.
+3. Xuất thông báo hoàn tất:
+   > "🎉 **ĐÃ CẬP NHẬT LÊN PHIÊN BẢN MỚI NHẤT THÀNH CÔNG & TỰ ĐỘNG KIỂM TRA BẢN QUYỀN!**  
+   > - Đã tải toàn bộ tính năng mới nhất từ GitHub về máy tính và đồng bộ vào Google Antigravity.  
+   > - Trạng thái bản quyền: `<Hiển thị kết quả từ license_manager.py --check>`  
    > 
    > ⚠️ **LƯU Ý QUAN TRỌNG:** Để Antigravity nạp ngay các tính năng và kịch bản mới này, Thầy/Cô vui lòng **mở một cuộc trò chuyện mới (bấm dấu '+' hoặc phím tắt Ctrl + N)** trên Antigravity nhé ạ!"
 

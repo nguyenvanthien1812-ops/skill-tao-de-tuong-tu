@@ -23,25 +23,6 @@ import tempfile
 import zipfile
 import argparse
 
-
-def _require_license():
-    """Kiểm tra bản quyền truoc khi su dung chuc nang nay."""
-    try:
-        import os as _os, sys as _sys
-        _scripts_dir = _os.path.dirname(_os.path.abspath(__file__))
-        if _scripts_dir not in _sys.path:
-            _sys.path.insert(0, _scripts_dir)
-        import license_manager
-        return license_manager.require_valid_license()
-    except ImportError:
-        raise PermissionError(
-            "LOI BAN QUYEN: Khong tim thay he thong xac minh ban quyen (license_manager.py).\n"
-            "Vui long kich hoat ban quyen truoc khi su dung. Lien he tac gia de duoc ho tro."
-        )
-
-
-_require_license()
-
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except Exception:
@@ -175,6 +156,7 @@ def main():
     parser = argparse.ArgumentParser(description="Cập nhật Skill Tạo Đề Toán & Vật Lý từ GitHub")
     parser.add_argument("--check-only", action="store_true", help="Chỉ kiểm tra phiên bản, không cập nhật")
     parser.add_argument("--force",      action="store_true", help="Buộc cập nhật dù đang là phiên bản mới nhất")
+    parser.add_argument("-y", "--yes",  action="store_true", help="Tự động đồng ý cập nhật không cần hỏi xác nhận")
     parser.add_argument("--user",       type=str, default=None, help="Tài khoản GitHub")
     args = parser.parse_args()
 
@@ -254,7 +236,7 @@ def main():
         for item in changelog:
             print(f"    ⭐ {item}")
 
-    if not args.force:
+    if not (args.force or args.yes) and sys.stdin.isatty():
         confirm = input("\n  Cập nhật ngay bây giờ? [Y/n] (Nhấn Enter để đồng ý): ").strip().upper()
         if confirm and confirm not in ("Y", "YES"):
             print("  Đã hủy tiến trình cập nhật.")
@@ -263,18 +245,30 @@ def main():
     # Thực hiện cập nhật
     updated_files, skipped_files = download_zip_and_update(zip_url, SKILL_DIR)
     print(f"\n[✓] Đã cập nhật thành công {len(updated_files)} tệp mã nguồn và tài liệu.")
-    # ─── KIEM TRA THU HOI BAN QUYEN SAU KHI CAP NHAT (AN TOAN) ─────────────
-    # Chi thu hoi neu license_id nam chinh xac trong danh sach den cung (HARDCODED).
-    # TUYET DOI KHONG tu dong xoa file license.key vi bat ky ly do nao khac
-    # (ket noi mang cham, mac dinh ho, reload loi, card mang doi) de tranh
-    # mat ban quyen cua giao vien sau khi ho cap nhat tinh nang moi.
+
+    # Dọn thư mục rác lồng nhau nếu có (tránh xung đột bản cũ)
+    for junk in (
+        os.path.join(SKILL_DIR, ".agents"),
+        os.path.join(SKILL_DIR, "tao-de-toan-tuong-tu"),
+        os.path.join(SKILL_DIR, "scripts", ".agents"),
+        os.path.join(SKILL_DIR, "scripts", "tao-de-toan-tuong-tu"),
+    ):
+        if os.path.isdir(junk):
+            shutil.rmtree(junk, ignore_errors=True)
+
+    # ─── KIỂM TRA & TỰ ĐỘNG KÍCH HOẠT / ĐỒNG BỘ BẢN QUYỀN SAU CẬP NHẬT ────
+    # Dùng chính license_manager.py vừa tải về để xác minh & đồng bộ key hợp lệ
+    # (hỗ trợ cả key "ALL", key MAC cũ lẫn key HWID mới, và chỉ xóa key bị thu hồi đích danh).
     try:
         import importlib as _importlib
+        import base64 as _b64, json as _json
+        if SCRIPT_DIR not in sys.path:
+            sys.path.insert(0, SCRIPT_DIR)
         _lm_name = "license_manager"
         if _lm_name in sys.modules:
             _importlib.reload(sys.modules[_lm_name])
         import license_manager as _lm_mod
-        import base64 as _b64, json as _json
+
         for _lp in _lm_mod.get_all_license_paths():
             try:
                 if not _lp.exists():
@@ -293,23 +287,34 @@ def main():
                         print(f"  License ID: {_lid}")
                         print("  Vui long lien he Tac gia de duoc cap ban quyen chinh thuc.")
                         print("=" * 66)
-                        for _lp2 in _lm_mod.get_all_license_paths():
-                            try:
-                                if _lp2.exists():
-                                    _lp2.unlink(missing_ok=True)
-                            except Exception:
-                                pass
-                        sys.exit(1)
-                break
-            except (SystemExit, KeyboardInterrupt):
-                raise
+                        _lp.unlink(missing_ok=True)
             except Exception:
-                break
+                continue
+
+        is_valid, payload, lic_err = _lm_mod.check_current_license()
+        if is_valid:
+            valid_tok = _lm_mod.get_license_token()
+            _lm_mod.sync_skill_to_antigravity(valid_tok)
+            print("  [✓] Đã đồng bộ bản cập nhật và bản quyền vào Google Antigravity Global!")
+            print("  [✓] TỰ ĐỘNG KIỂM TRA & KÍCH HOẠT BẢN QUYỀN THÀNH CÔNG!")
+            print(f"      • Chủ sở hữu : {payload.get('name', '')} ({payload.get('email', '')})")
+            if _lm_mod.is_lifetime_payload(payload):
+                print("      • Hạn sử dụng: VĨNH VIỄN (Trọn đời)")
+            else:
+                print(f"      • Hết hạn    : {payload.get('expiry', '')}")
+            print(f"      • Gói mở khóa: {_lm_mod.format_features_summary(payload)}")
+        else:
+            _lm_mod.sync_skill_to_antigravity(None)
+            print("  [✓] Đã đồng bộ mã nguồn mới nhất vào Google Antigravity Global.")
+            print("  [!] CHƯA TÌM THẤY BẢN QUYỀN HỢP LỆ TRÊN MÁY:")
+            print(f"      {lic_err}")
+            print(f"      Machine ID hiện tại: {_lm_mod.get_machine_id()}")
+            print("      -> Thầy/Cô dán mã License Key vào khung chat hoặc chạy KICH_HOAT_BAN_QUYEN.bat.")
     except (SystemExit, KeyboardInterrupt):
         raise
-    except Exception:
-        pass  # Khong de loi phu lam hong qua trinh cap nhat chinh
-    # ─────────────────────────────────────────────────────────────────────────────
+    except Exception as _e:
+        print(f"  [!] Cảnh báo kiểm tra bản quyền sau cập nhật: {_e}")
+    # ─────────────────────────────────────────────────────────────────────────
 
     # Tự động triển khai bộ 3 file cấu hình MathType ra Desktop của giáo viên
     try:
@@ -320,15 +325,6 @@ def main():
                 if f.endswith(".eqp"):
                     shutil.copy2(os.path.join(pref_src, f), os.path.join(desktop_dir, f))
             print("  [✓] Đã tự động đặt sẵn bộ file cấu hình MathType chuẩn 14pt (Times_14pt_Chuan_BGD.eqp) ngay trên Desktop!")
-    except Exception:
-        pass
-
-    
-    # Tự động đồng bộ bản mới và license.key sang Google Antigravity Global (config + antigravity)
-    try:
-        import license_manager as _lm_sync
-        _lm_sync.sync_skill_to_antigravity(_lm_sync.get_license_token())
-        print("  [✓] Đã đồng bộ bản cập nhật và bản quyền vào Google Antigravity Global!")
     except Exception:
         pass
 
