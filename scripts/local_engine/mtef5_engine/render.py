@@ -589,13 +589,13 @@ _STRETCHY_DECO_RE = re.compile(
     r"|\\(?:overset|stackrel)\s*\{\s*\\frown\s*\}"
 )
 _RICH_TRIG_RE = re.compile(
-    r"\\(?:frac|dfrac|cfrac)\b"
+    r"\\(?:frac|dfrac|tfrac|cfrac)\b"
     r"|(?:\||\\lvert|\\lVert).*?\\(?:frac|dfrac|tfrac|cfrac|sum|int)\b"
 )
 _FRAC_OR_DECO_RE = re.compile(
     r"\\(?:overrightarrow|overleftarrow|overleftrightarrow|underrightarrow|vec|"
     r"overparen|wideparen|overarc|overbrace|underbrace|overbracket|underbracket|"
-    r"frac|dfrac|cfrac)\b"
+    r"frac|dfrac|tfrac|cfrac)\b"
     r"|\\(?:overset|stackrel)\s*\{\s*\\frown\s*\}"
 )
 _MATH_AXIS_EM = 0.255  # Truc giua cua dau '=', '+', gach phan so tren baseline (chuan STIX/Times)
@@ -880,12 +880,12 @@ def _tokenize_top_level_stretchy(raw: str):
                         buf.append(raw[i:after])
                         i = after
                         continue
-                elif cmd in ("frac", "dfrac", "cfrac"):
+                elif cmd in ("frac", "dfrac", "tfrac", "cfrac"):
                     num, end1 = _read_braced_arg(raw, k)
                     if num is not None:
                         den, end2 = _read_braced_arg(raw, end1)
                         if den is not None:
-                            # Dong bo 100% co chu moi phan so cap ngoai qua frac_rich (0.84*pt)
+                            # Dong bo 100% co chu moi phan so cap ngoai qua frac_rich (1.00*pt khop MathType Full)
                             flush()
                             i = emit_deco(("frac_rich", num, den), end2)
                             continue
@@ -911,6 +911,16 @@ def _tokenize_top_level_stretchy(raw: str):
                             continue
                         buf.append(raw[i:end_r])
                         i = end_r
+                        continue
+                elif cmd in ("overline", "underline"):
+                    arg, end_i = _read_braced_arg(raw, k)
+                    if arg is not None:
+                        if _FRAC_OR_DECO_RE.search(arg):
+                            flush()
+                            i = emit_deco((f"{cmd}_rich", arg, None), end_i, attach_scripts=True)
+                            continue
+                        buf.append(raw[i:end_i])
+                        i = end_i
                         continue
                 elif cmd in (
                     "overrightarrow", "overleftarrow", "overleftrightarrow", "underrightarrow", "vec",
@@ -1064,10 +1074,10 @@ def _render_decorated_token(cmd: str, body: str, label, pt_size: float):
         extra_bot = out_h - (iy + inner_img.height)
         return canvas, inner_depth + extra_bot
 
-    # 0B. Phan so \frac{num}{den} dong bo ty le 0.84*pt va can truc toan hoc chinh xac voi dau '='
+    # 0B. Phan so \frac/\dfrac/\tfrac/\cfrac{num}{den} dong bo 100% co chu Full (1.00*pt) khop MathType tmFRACT va can truc toan hoc voi dau '='
     if cmd == "frac_rich":
-        num_img, _ = _render_rich_row(body, pt_size=pt_size * 0.84)
-        den_img, _ = _render_rich_row(label, pt_size=pt_size * 0.84)
+        num_img, _ = _render_rich_row(body, pt_size=pt_size)
+        den_img, _ = _render_rich_row(label, pt_size=pt_size)
         bar_h = max(2, round(em_px * 0.045))
         vgap = max(3, round(em_px * 0.10))
         hpad = max(3, round(em_px * 0.07))
@@ -1158,6 +1168,24 @@ def _render_decorated_token(cmd: str, body: str, label, pt_size: float):
         canvas.paste(arc_img, ((out_w - arc_img.width) // 2, 0))
         canvas.paste(body_img, ((out_w - body_img.width) // 2, arc_img.height + gap))
         return canvas, body_depth
+
+    # 2B. Gach ngang tren / duoi \overline{...} / \underline{...} chua phan so / deco (giu 100% co chu)
+    if cmd in ("overline_rich", "underline_rich"):
+        bar_h = max(2, round(em_px * 0.045))
+        bar_gap = max(2, round(em_px * 0.07))
+        out_w = body_img.width
+        out_h = body_img.height + bar_gap + bar_h
+        canvas = Image.new("RGB", (out_w, out_h), "white")
+        d = ImageDraw.Draw(canvas)
+        if cmd == "overline_rich":
+            d.rectangle([(0, 0), (out_w - 1, bar_h - 1)], fill="black")
+            canvas.paste(body_img, (0, bar_h + bar_gap))
+            return canvas, body_depth
+        else:
+            canvas.paste(body_img, (0, 0))
+            by = body_img.height + bar_gap
+            d.rectangle([(0, by), (out_w - 1, by + bar_h - 1)], fill="black")
+            return canvas, body_depth + bar_gap + bar_h
 
     # 3. Ngoac nhon / ngoac vuong ngang tren/duoi + nhan can giua
     is_over = cmd in ("overbrace", "overbracket")

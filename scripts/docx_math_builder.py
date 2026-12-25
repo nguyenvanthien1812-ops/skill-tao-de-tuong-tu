@@ -918,7 +918,11 @@ def add_aligned_choices(doc, choices, mode='omml'):
 
             r.bold = True
 
-            add_math_content(p, text, mode=mode)
+            r.font.name = 'Times New Roman'
+
+            r.font.size = Pt(14)
+
+            add_math_content(p, text, mode=mode, font_size=14)
 
     elif max_len <= 52:
 
@@ -944,7 +948,11 @@ def add_aligned_choices(doc, choices, mode='omml'):
 
             run.bold = True
 
-            add_math_content(p, text, mode=mode)
+            run.font.name = 'Times New Roman'
+
+            run.font.size = Pt(14)
+
+            add_math_content(p, text, mode=mode, font_size=14)
 
     else:
 
@@ -960,7 +968,11 @@ def add_aligned_choices(doc, choices, mode='omml'):
 
             run.bold = True
 
-            add_math_content(p, text, mode=mode)
+            run.font.name = 'Times New Roman'
+
+            run.font.size = Pt(14)
+
+            add_math_content(p, text, mode=mode, font_size=14)
 
     if max_len <= 52:
 
@@ -1979,7 +1991,7 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                 r_a.font.name = 'Times New Roman'
 
-                r_a.font.size = Pt(13)
+                r_a.font.size = Pt(14)
 
                 r_a.font.color.rgb = RGBColor(192, 57, 43)
 
@@ -2003,11 +2015,11 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                 r_s.font.name = 'Times New Roman'
 
-                r_s.font.size = Pt(13)
+                r_s.font.size = Pt(14)
 
                 r_s.font.color.rgb = RGBColor(26, 82, 118)
 
-                add_math_content(p_sol, sol, mode=mode, font_size=13.5)
+                add_math_content(p_sol, sol, mode=mode, font_size=14)
 
     # 3. PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI
 
@@ -2099,7 +2111,7 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                     r_t.font.name = 'Times New Roman'
 
-                    r_t.font.size = Pt(13)
+                    r_t.font.size = Pt(14)
 
                     r_t.font.color.rgb = color
 
@@ -2121,11 +2133,11 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                 r_s.font.name = 'Times New Roman'
 
-                r_s.font.size = Pt(13)
+                r_s.font.size = Pt(14)
 
                 r_s.font.color.rgb = RGBColor(26, 82, 118)
 
-                add_math_content(p_sol, sol, mode=mode, font_size=13.5)
+                add_math_content(p_sol, sol, mode=mode, font_size=14)
 
     # 4. PHẦN III: TRẢ LỜI NGẮN
 
@@ -2195,7 +2207,7 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                 r_a.font.name = 'Times New Roman'
 
-                r_a.font.size = Pt(13)
+                r_a.font.size = Pt(14)
 
                 r_a.font.color.rgb = RGBColor(26, 130, 60)
 
@@ -2217,11 +2229,11 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                 r_s.font.name = 'Times New Roman'
 
-                r_s.font.size = Pt(13)
+                r_s.font.size = Pt(14)
 
                 r_s.font.color.rgb = RGBColor(26, 82, 118)
 
-                add_math_content(p_sol, sol, mode=mode, font_size=13.5)
+                add_math_content(p_sol, sol, mode=mode, font_size=14)
 
     # 5. PHẦN IV / TỰ LUẬN / BÀI TOÁN THỰC TẾ
 
@@ -2297,7 +2309,7 @@ def _write_exam_body(doc, exam_data, mode='tex', show_answers=False, show_soluti
 
                 p_sol.paragraph_format.line_spacing = 1.2
 
-                add_math_content(p_sol, sol, mode=mode, font_size=13.5)
+                add_math_content(p_sol, sol, mode=mode, font_size=14)
 
 # ─── PIPELINE XUẤT 3 ẤN PHẨM ────────────────────────────────────────────────
 

@@ -265,7 +265,7 @@ def process_page(doc, page, page_num, img_dir, pix_full):
                     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
                     run = p.add_run(line_text)
                     run.font.name = 'Times New Roman'
-                    run.font.size = Pt(12)
+                    run.font.size = Pt(14)
                     run.font.bold = True
                     if line_color:
                         run.font.color.rgb = line_color
@@ -274,7 +274,8 @@ def process_page(doc, page, page_num, img_dir, pix_full):
                     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
                     run = p.add_run(line_text)
                     run.font.name = 'Times New Roman'
-                    run.font.size = Pt(max(10.0, line_size))
+                    # Dong bo 14pt cho toan bo van ban & cong thuc MathType OLE sau chuyen doi PDF -> Word
+                    run.font.size = Pt(14)
                     run.font.bold = line_bold
                     if line_color:
                         run.font.color.rgb = line_color
@@ -341,7 +342,7 @@ def convert_pdf_to_word(
     sec.left_margin   = Cm(2.5)
     sec.right_margin  = Cm(2.5)
     doc.styles['Normal'].font.name = 'Times New Roman'
-    doc.styles['Normal'].font.size = Pt(12)
+    doc.styles['Normal'].font.size = Pt(14)
 
     # Xử lý từng trang
     for page_num in range(n):
